@@ -64,7 +64,11 @@ const triage = load('review-triage.json')
 const contexts = new Set(triage.context.map(r=>r.id))
 const blockedQuiz = new Set(payload.quiz.filter(r=>r.quizDisposition==='requires_context').map(r=>r.id))
 const affected = new Set(payload.quiz.map(r=>r.id))
-const cards = [...sourceCards.cards.filter(c=>!affected.has(c.id)),...triage.preparedCards]
+const preparedCards = triage.preparedCards.map(card => {
+  const lesson = phase.get(card.sourceIds[0]).source_lesson
+  return {...card,lessons:lesson?[lesson]:[]}
+})
+const cards = [...sourceCards.cards.filter(c=>!affected.has(c.id)),...preparedCards]
 const refs = payload.language.filter(r=>['pattern','reference','hold'].includes(r.decision))
 const allNew = []
 function add(row) {
@@ -91,7 +95,7 @@ function add(row) {
 payload.language.filter(r=>['ready','revise','split'].includes(r.decision)).forEach(add)
 payload.quiz.forEach(add)
 const canonical = index(cards)
-assert.ok(cards.every(c=>c.approval==='pending' && !c.approvedForQuiz && c.sourceIds.every(id=>phase.has(id)&&!contexts.has(id))))
+assert.ok(cards.every(c=>Array.isArray(c.lessons) && c.approval==='pending' && !c.approvedForQuiz && c.sourceIds.every(id=>phase.has(id)&&!contexts.has(id))))
 const groupIds = index(sourceCards.groups)
 assert.ok(cards.every(c=>(c.groupCandidates??[]).every(id=>groupIds.has(id))))
 const normalize = s => s?.trim().replace(/\s+/gu,' ').replace(/[‘’]/gu,"'").replace(/^\.\s+/u,'').replace(/\.$/u,'') ?? ''
@@ -112,7 +116,7 @@ const oldById = index(old,'legacyId')
 const prev = new Map([...old,...previousExtras].map(r=>[r.legacyId,r]))
 assert.equal(prev.size,4976)
 assert.equal([...prev.values()].filter(r=>r.canonicalId).length,1301)
-const previousCards = index([...sourceCards.cards,...triage.preparedCards])
+const previousCards = index([...sourceCards.cards,...preparedCards])
 const occupied = new Set([...prev.values()].flatMap(r=>r.canonicalId?[r.canonicalId]:[]))
 const newBySource = Map.groupBy(allNew.filter(x=>!quizTarget.has(x.row.id)&&x.row.decision!=='split'),x=>x.row.sourceBlockId)
 const oldCards = read('src/data/cards.json')
@@ -122,7 +126,9 @@ const proposals = oldCards.map(c=>{
   if (prior.canonicalId) {
     const priorCard = previousCards.get(prior.canonicalId), nextCard = canonical.get(prior.canonicalId)
     const unchanged = nextCard && priorCard && nextCard.expression === priorCard.expression && nextCard.meaning === priorCard.meaning
-    return {...prior,legacyKey:c.id,status:unchanged?'prior_candidate':'prior_candidate_review_hold',migrationApproved:false}
+    return {...prior,legacyKey:c.id,canonicalId:unchanged?prior.canonicalId:null,
+      ...(!unchanged?{heldCandidateId:prior.canonicalId}:{}),
+      status:unchanged?'prior_candidate':'prior_candidate_review_hold',migrationApproved:false}
   }
   const refs = new Set([...(oldById.get(c.id)?.sourceCandidates??[]),...(prior.choices??[]).map(x=>x.sourceId)])
   const hits = [...refs].flatMap(id=>newBySource.get(id)??[]).filter(({card,row})=>
@@ -143,7 +149,7 @@ for (const r of proposals) {
   delete r.candidate
 }
 assert.equal(index(proposals,'legacyId').size,4976)
-assert.equal(new Set(proposals.map(r=>r.canonicalId).filter(Boolean)).size,1301+additional)
+assert.equal(new Set(proposals.map(r=>r.canonicalId??r.heldCandidateId).filter(Boolean)).size,1301+additional)
 const report = {attachmentSha256:sha(attachment),sourceSha256:payload.sourceSha256, sourceBlocks:phase.size,
   language:tally(payload.language,'decision'),quizReviewed:payload.quiz.length,cards:cards.length,
   integratedPairs:allNew.length,newQuizCandidates:quiz.length-23,quizCandidates:quiz.length,approvedForQuiz:0,

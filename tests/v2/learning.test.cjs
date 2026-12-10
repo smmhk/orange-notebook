@@ -22,3 +22,16 @@ test('AT10 hint, uncertainty, error, invalid rating and future due do not progre
 test('AT13 release blocks empty, pending and fixture catalogs',()=>{assert.throws(()=>core.validateRelease({cards:[],groups:[]}));assert.throws(()=>core.validateRelease(catalog));assert.deepEqual(core.browse(catalog,p,{tab:'learn'}),[]);const approved={...c('FIX-C04'),fixtureOnly:false};assert.doesNotThrow(()=>core.validateRelease({cards:[approved],groups:[]}));assert.throws(()=>core.validateRelease({cards:[approved,approved],groups:[]}));assert.throws(()=>core.validateRelease({cards:[{...approved,primaryGroupId:'missing'}],groups:[]}))})
 test('calendar arithmetic across DST, year and leap day',()=>{assert.equal(core.addDays('2026-03-07',2),'2026-03-09');assert.equal(core.addDays('2026-12-31',1),'2027-01-01');assert.equal(core.addDays('2028-02-28',1),'2028-02-29');assert.throws(()=>core.addDays('2026-02-30',1))})
 test('statistics only eligible unique cards and valid attempts; no fake denominator',()=>{const card=c('FIX-C05'),old=p[card.id],a=attempt(card,old);const stats=core.statistics(catalog,p,[a,a,{...a,id:'err',outcome:'error'}],[],true);assert.equal(stats.total,5);assert.equal(stats.known,1);assert.equal(stats.speakingAttempts,1);assert.equal(stats.speakingSuccessRate,1);assert.equal(core.statistics(catalog,p,[],[]).completionRate,null)})
+
+test('pending review cards support isolated study without opening release or quiz gates', () => {
+  const card = { ...catalog.cards[0], approval: 'pending', fixtureOnly: false, primaryGroupId: null }
+  const preview = { cards: [card], groups: [] }
+  assert.equal(core.browse(preview, {}, { tab: 'learn' }).length, 0)
+  assert.equal(core.browse(preview, {}, { tab: 'learn', preview: true, query: card.id }).length, 1)
+  assert.throws(() => core.classify(card, core.initialProgress(), 'known', day))
+  const learned = core.classify(card, core.initialProgress(), 'known', day, false, true)
+  assert.equal(learned.state, 'known')
+  assert.equal(core.browse(preview, { [card.id]: learned }, { tab: 'done', preview: true }).length, 1)
+  assert.deepEqual(core.dueCards(preview, { [card.id]: learned }, core.addDays(day, 1)), [])
+  assert.throws(() => core.validateRelease(preview))
+})

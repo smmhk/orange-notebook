@@ -55,15 +55,19 @@ export function validateRelease(catalog: Catalog): void {
   }
 }
 export type ProgressMap = Readonly<Record<string, Progress>>
-export type BrowseFilter = { tab: 'learn' | 'done'; query?: string; lesson?: string; state?: State; fixture?: boolean }
+export type BrowseFilter = { tab: 'learn' | 'done'; query?: string; lesson?: string; state?: State; fixture?: boolean; preview?: boolean }
 export type Bucket = { key: string; groupId: string | null; label: string; cards: Card[]; known: number; total: number }
 const normalize = (text: string) => text.normalize('NFKC').toLowerCase().replace(/[’‘]/g, "'").trim()
+function canStudy(card: Card, fixture = false, preview = false) {
+  return eligible(card, fixture) || preview && card.approval === 'pending' &&
+    !card.fixtureOnly && !!card.expression.trim() && !!card.meaning.trim()
+}
 export function browse(catalog: Catalog, progress: ProgressMap, filter: BrowseFilter): Bucket[] {
   const groups = new Map(catalog.groups.filter(g => g.approved).map(g => [g.id, g]))
   const all = new Map<string, Bucket>(), visible = new Map<string, Bucket>(), seen = new Set<string>()
   const term = normalize(filter.query ?? '')
   for (const card of catalog.cards) {
-    if (!eligible(card, filter.fixture) || seen.has(card.id)) continue
+    if (!canStudy(card, filter.fixture, filter.preview) || seen.has(card.id)) continue
     seen.add(card.id)
     const g = card.primaryGroupId ? groups.get(card.primaryGroupId) : undefined
     const key = g ? `group:${g.id}` : `card:${card.id}`
@@ -73,13 +77,13 @@ export function browse(catalog: Catalog, progress: ProgressMap, filter: BrowseFi
     bucket.total++; if (state === 'known') bucket.known++
     if ((filter.tab === 'done') !== (state === 'known') || (filter.state && filter.state !== state)) continue
     if (filter.lesson && !card.lessons.includes(filter.lesson)) continue
-    if (term && ![card.expression, card.original, card.meaning, card.number ?? '', g?.labelKo ?? '', ...card.lessons].some(s => normalize(s).includes(term))) continue
+    if (term && ![card.expression, card.original, card.meaning, card.number ?? '', card.id, g?.labelKo ?? '', ...card.lessons].some(s => normalize(s).includes(term))) continue
     bucket.cards.push(card); visible.set(key, bucket)
   }
   return [...visible.values()].sort((a,b) => Number(b.groupId !== null) - Number(a.groupId !== null))
 }
-export function classify(card: Card, p: Progress, state: 'learning' | 'known', day: Day, fixture = false): Progress {
-  if (!eligible(card, fixture)) throw new Error('Card is not eligible')
+export function classify(card: Card, p: Progress, state: 'learning' | 'known', day: Day, fixture = false, preview = false): Progress {
+  if (!canStudy(card, fixture, preview)) throw new Error('Card is not eligible')
   assertDay(day)
   if (p.state === state) return p
   if (state === 'known') return { ...p, state, revision: p.revision + 1, stage: 0, nextReview: addDays(day, 1) }

@@ -373,6 +373,7 @@ function App() {
     <header className="top"><div className="shell top-inner">
       <button className="brand" disabled={busy} onClick={() => void navigate('home')}><Fruit /><span>Orange<span className="brand-light"> Notebook</span></span></button>
       <nav aria-label="Main menu">
+        {import.meta.env.DEV && <a href="/tests/v2/index.html?catalog=real">V2 학습 미리보기</a>}
         <button disabled={busy} aria-current={screen === 'home' || screen === 'practice' ? 'page' : undefined} onClick={() => void navigate('home')}>Today’s practice</button>
         <button disabled={busy} aria-current={screen === 'review' ? 'page' : undefined} onClick={() => void navigate('review')}>Review</button>
         <button disabled={busy} aria-current={screen === 'recordings' ? 'page' : undefined} onClick={() => void navigate('recordings')}>My recordings</button>

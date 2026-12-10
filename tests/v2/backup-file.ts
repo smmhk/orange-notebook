@@ -20,20 +20,21 @@ export async function downloadFixtureBackup(db: IDBDatabase) {
     return { key, value: { ...value, audio: { type: audio.type, base64 } } }
   }))
   const file = new Blob([JSON.stringify({
-    format: 'orange-note-v2-fixture', schemaVersion: 1, exportedAt: new Date().toISOString(),
+    format: db.name, schemaVersion: 1, exportedAt: new Date().toISOString(),
     snapshot: { ...snapshot, recordings }
   })], { type: 'application/json' })
   const url = URL.createObjectURL(file)
   const link = document.createElement('a')
   link.href = url
-  link.download = 'orange-note-v2-fixture-backup.json'
+  link.download = db.name + '-backup.json'
   link.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-export async function readFixtureBackup(file: Blob): Promise<Snapshot> {
+export async function readFixtureBackup(file: Blob, expectedFormat = 'orange-notebook-v2-fixture'): Promise<Snapshot> {
   const data: unknown = JSON.parse(await file.text())
-  if (!object(data) || data.format !== 'orange-note-v2-fixture' || data.schemaVersion !== 1 || !object(data.snapshot)) {
+  if (!object(data) || (data.format !== expectedFormat &&
+      !(expectedFormat === 'orange-notebook-v2-fixture' && data.format === 'orange-note-v2-fixture')) || data.schemaVersion !== 1 || !object(data.snapshot)) {
     throw new Error('Unsupported fixture backup')
   }
   const snapshot: Snapshot = { recordings: [], progress: [], learning: [] }

@@ -1,6 +1,15 @@
 import type { Progress } from './learning'
 
-export function openFixtureDatabase(name: 'orange-notebook-v2-fixture') {
+export type DevelopmentDatabaseName = 'orange-notebook-v2-fixture' | 'orange-notebook-v2-preview'
+
+function assertDevelopmentName(name: string): asserts name is DevelopmentDatabaseName {
+  if (name !== 'orange-notebook-v2-fixture' && name !== 'orange-notebook-v2-preview') {
+    throw new Error('Unsupported development database')
+  }
+}
+
+export function openFixtureDatabase(name: DevelopmentDatabaseName) {
+  assertDevelopmentName(name)
   return new Promise<IDBDatabase>((resolve, reject) => {
     const request = indexedDB.open(name, 2)
     request.onupgradeneeded = event => {
@@ -21,6 +30,7 @@ export function openFixtureDatabase(name: 'orange-notebook-v2-fixture') {
 }
 
 export async function fixtureProgress(db: IDBDatabase) {
+  assertDevelopmentName(db.name)
   const tx = db.transaction('learning')
   const store = tx.objectStore('learning')
   const keys = store.getAllKeys()
@@ -37,6 +47,7 @@ function completed(tx: IDBTransaction) {
 }
 
 export function saveFixtureProgress(db: IDBDatabase, id: string, value: Progress) {
+  assertDevelopmentName(db.name)
   const tx = db.transaction('learning', 'readwrite')
   tx.objectStore('learning').put(value, id)
   return completed(tx)
@@ -46,6 +57,7 @@ const stores = ['recordings', 'progress', 'learning'] as const
 type Snapshot = Record<typeof stores[number], { key: IDBValidKey; value: unknown }[]>
 
 export async function backupFixture(db: IDBDatabase): Promise<Snapshot> {
+  assertDevelopmentName(db.name)
   const tx = db.transaction([...stores])
   const requests = stores.map(name => {
     const store = tx.objectStore(name)
@@ -57,6 +69,7 @@ export async function backupFixture(db: IDBDatabase): Promise<Snapshot> {
 }
 
 export async function restoreFixture(db: IDBDatabase, snapshot: Snapshot) {
+  assertDevelopmentName(db.name)
   const tx = db.transaction([...stores], 'readwrite')
   const done = completed(tx)
   try {
