@@ -1,6 +1,11 @@
 import approvedQuiz from '../../docs/onv2-02/quiz-approved.json'
 import { backupFixture, restoreFixture } from '../../src/v2/fixture-storage'
 
+async function digest(value: unknown) {
+  const bytes = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value)))
+  return Array.from(new Uint8Array(bytes),byte=>byte.toString(16).padStart(2,'0')).join('')
+}
+
 type Snapshot = Awaited<ReturnType<typeof backupFixture>>
 
 function object(value: unknown): value is Record<string, unknown> {
@@ -20,9 +25,11 @@ export async function downloadFixtureBackup(db: IDBDatabase) {
     })
     return { key, value: { ...value, audio: { type: audio.type, base64 } } }
   }))
+  const payload = { ...snapshot, recordings }
   const file = new Blob([JSON.stringify({
-    format: db.name, schemaVersion: 1, exportedAt: new Date().toISOString(),
-    snapshot: { ...snapshot, recordings }
+    format: db.name, schemaVersion: 2, exportedAt: new Date().toISOString(),
+    catalogVersion: 'reviewed-v2-65', counts:Object.fromEntries(Object.entries(payload).map(([k,v])=>[k,v.length])),
+    sha256:await digest(payload), snapshot:payload
   })], { type: 'application/json' })
   const url = URL.createObjectURL(file)
   const link = document.createElement('a')
@@ -35,13 +42,15 @@ export async function downloadFixtureBackup(db: IDBDatabase) {
 export async function readFixtureBackup(file: Blob, expectedFormat = 'orange-notebook-v2-fixture'): Promise<Snapshot> {
   const data: unknown = JSON.parse(await file.text())
   if (!object(data) || (data.format !== expectedFormat &&
-      !(expectedFormat === 'orange-notebook-v2-fixture' && data.format === 'orange-note-v2-fixture')) || data.schemaVersion !== 1 || !object(data.snapshot)) {
+      !(expectedFormat === 'orange-notebook-v2-fixture' && data.format === 'orange-note-v2-fixture')) || ![1,2].includes(Number(data.schemaVersion)) || !object(data.snapshot)) {
     throw new Error('Unsupported fixture backup')
   }
-  const snapshot: Snapshot = { recordings: [], progress: [], learning: [], attempts: [], rewards: [] }
-  for (const name of ['recordings', 'progress', 'learning', 'attempts', 'rewards'] as const) {
-    const rows = data.snapshot[name] ?? (name === 'attempts' || name === 'rewards' ? [] : undefined)
-    if (!Array.isArray(rows)) throw new Error('Missing fixture store')
+  if (data.schemaVersion === 2 && (typeof data.sha256 !== 'string' || data.sha256 !== await digest(data.snapshot) ||
+      !object(data.counts) || data.catalogVersion !== 'reviewed-v2-65')) throw new Error('Backup integrity verification failed')
+  const snapshot: Snapshot = { recordings: [], progress: [], learning: [], attempts: [], rewards: [], realLifeUses: [], scenarios: [] }
+  for (const name of ['recordings', 'progress', 'learning', 'attempts', 'rewards', 'realLifeUses', 'scenarios'] as const) {
+    const rows = data.snapshot[name] ?? (data.schemaVersion === 1 && !['recordings','progress','learning'].includes(name) ? [] : undefined)
+    if (!Array.isArray(rows) || data.schemaVersion === 2 && (!object(data.counts) || data.counts[name] !== rows.length)) throw new Error('Missing fixture store')
     const keys = new Set<string>()
     for (const row of rows) {
       if (!object(row) || typeof row.key !== 'string' || !row.key || keys.has(row.key) || !object(row.value)) {
@@ -67,6 +76,13 @@ export async function readFixtureBackup(file: Blob, expectedFormat = 'orange-not
             (value.id !== row.key || typeof value.cardId !== 'string' || !(expectedFormat === 'orange-notebook-v2-fixture' ? value.cardId.startsWith('FIX-') :
               approvedQuiz.some(card=>card.approvedForQuiz && card.id===value.cardId)))) {
           throw new Error('Invalid fixture history')
+        }
+        if (name === 'realLifeUses' && (row.key!==value.id || typeof value.day!=='string' ||
+            !/^\d{4}-\d{2}-\d{2}$/u.test(value.day) || [value.situation,value.utterance,value.note].some(x=>typeof x!=='string'||x.length>1200))) {
+          throw new Error('Invalid use record')
+        }
+        if (name === 'scenarios' && [value.id,value.scenario,value.token].some(x=>typeof x!=='string'||!x||x.length>6000)) {
+          throw new Error('Invalid scenario')
         }
         snapshot[name].push({ key: row.key, value })
       }

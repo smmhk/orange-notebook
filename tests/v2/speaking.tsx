@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRecorder, maxSeconds, openMicrophone } from '../../src/recorder'
 import { audioLimitMessage, maxAudioBytes } from '../../src/audioFormat'
-import { isCoaching } from '../../src/v2/coaching'
+import { fallbackScenario, isCoaching } from '../../src/v2/coaching'
 import type { Coaching } from '../../src/v2/coaching'
 import { localDay } from '../../src/v2/learning'
 import type { Card, Mode, Progress } from '../../src/v2/learning'
-import { saveDevelopmentRecording, saveDevelopmentAttempt } from '../../src/v2/fixture-storage'
+import type { SavedScenario } from '../../src/v2/fixture-storage'
+import { readDevelopmentScenario, saveDevelopmentRecording, saveDevelopmentAttempt, writeDevelopmentRecord } from '../../src/v2/fixture-storage'
 
 async function api(path: string, body: BodyInit, contentType: string) {
   const response = await fetch(path, { method: 'POST', headers: { 'Content-Type': contentType }, body })
@@ -20,8 +21,9 @@ export function Speaking({
   db, card, progress, review, fixture, quiz, onSaved
 }: { db: IDBDatabase; card: Card; progress: Progress; review: boolean; fixture: boolean; quiz: boolean; onSaved: (failedReview: boolean) => void }) {
   const [mode, setMode] = useState<Mode>(review ? 'target' : 'free')
-  const [scenario, setScenario] = useState(review || quiz ? '알맞은 영어 표현으로 상황을 말해 보세요. ' + card.meaning :
-    '친구와 일상 대화를 나눈다고 생각하고 다음 뜻을 영어로 전달해 보세요. ' + card.meaning)
+  const scenarioKey = card.id + (quiz ? ':quiz' : ':practice')
+  const [snapshot, setSnapshot] = useState<SavedScenario>()
+  const scenario = snapshot?.scenario ?? fallbackScenario(card.meaning)
   const [text, setText] = useState('')
   const [audio, setAudio] = useState<Blob>()
   const [audioUrl, setAudioUrl] = useState('')
@@ -47,6 +49,12 @@ export function Speaking({
       current?.stream.getTracks().forEach(track => track.stop())
     }
   }, [])
+  useEffect(() => {
+    let live = true
+    readDevelopmentScenario(db,scenarioKey).then(value=>{if(live) setSnapshot(value)})
+      .catch(()=>{if(live)setError('저장된 상황을 불러오지 못했습니다.')})
+    return ()=>{live=false}
+  },[db,scenarioKey])
   useEffect(() => {
     if (!audio) return
     const url = URL.createObjectURL(audio)
@@ -117,7 +125,7 @@ export function Speaking({
         korean: meaning ? '연습 답변이 의도한 의미를 전달합니다.' : '같은 뜻을 다시 전달해 보세요.',
         alternative: card.id === 'FIX-C05' ? 'We really clicked.' : card.expression, uncertain: false }
     } else {
-      result = await json('/api/dev-v2/coach', { cardId: card.id, mode, transcript: answer, situation: scenario, quiz })
+      result = await json('/api/dev-v2/coach', { cardId: card.id, mode, transcript: answer, scenarioToken:snapshot?.token, quiz })
     }
     if (!active.current) return
     if (!isCoaching(result)) throw new Error('피드백 형식이 올바르지 않습니다.')
@@ -129,7 +137,7 @@ export function Speaking({
     if (fixture || quiz) {
       const saved = await saveDevelopmentAttempt(db, card, progress, {
         id: crypto.randomUUID(), cardId:card.id, kind:review?'review':'speak', mode, day:localDay(),
-        hinted, outcome:'evaluated', meaning:result.meaning, naturalness:result.naturalness,
+        hinted, scenarioId:snapshot?.id, outcome:'evaluated', meaning:result.meaning, naturalness:result.naturalness,
         target:result.target, expectedRevision:progress.revision
       })
       setNotice(!saved.accepted ? '학습 상태가 바뀌었습니다. 다시 열어 주세요.' :
@@ -151,8 +159,19 @@ export function Speaking({
     <p>{scenario}</p>
     <button disabled={busy || recording} onClick={() => void run(async () => {
       const result = await json('/api/dev-v2/scenario', {cardId:card.id, mode, quiz})
-      if (active.current) { setScenario(result.scenario); setFeedback(undefined); setNotice('') }
+      if (typeof result.id!=='string' || typeof result.scenario!=='string' || typeof result.token!=='string') {
+        throw new Error('상황 응답 형식이 올바르지 않습니다.')
+      }
+      const saved = {id:result.id,scenario:result.scenario,token:result.token}
+      if (active.current) {
+        await writeDevelopmentRecord(db,'scenarios',scenarioKey,saved)
+        setSnapshot(saved);setFeedback(undefined);setNotice('')
+      }
     })}>AI 상황 만들기</button>
+    {snapshot && <button disabled={busy || recording} onClick={() => void run(async()=>{
+      await writeDevelopmentRecord(db,'scenarios',scenarioKey)
+      setSnapshot(undefined);setFeedback(undefined);setNotice('')
+    })}>기본 상황 사용</button>}
     {!review && !quiz && mode === 'target' && <p lang="en">{card.expression}</p>}
     {(review || quiz) && <button disabled={busy || recording} onClick={() => setHinted(true)}>목표 표현 힌트</button>}
     {(review || quiz) && hinted && <p lang="en">{card.expression}</p>}
@@ -162,7 +181,7 @@ export function Speaking({
     {audio && audioUrl && <audio controls src={audioUrl} />}
     {audio && <button disabled={busy || recording} onClick={() => void run(async () => {
       if (audio.size > maxAudioBytes) throw new Error(audioLimitMessage)
-      const result = await api('/api/transcribe', audio, audio.type)
+      const result = await api('/api/dev-v2/transcribe', audio, audio.type)
       if (active.current) { setText(result.text); setFeedback(undefined); setNotice('') }
     })}>음성 텍스트 변환</button>}
     <label>확인한 영어 전사 <textarea value={text} maxLength={3000} disabled={busy || recording} onChange={event => {

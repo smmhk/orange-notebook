@@ -35,3 +35,23 @@ test('pending review cards support isolated study without opening release or qui
   assert.deepEqual(core.dueCards(preview, { [card.id]: learned }, core.addDays(day, 1)), [])
   assert.throws(() => core.validateRelease(preview))
 })
+
+test('activity summary excludes pending cards and counts review milestones and unique days', () => {
+  const card = c('FIX-C01')
+  const pending = { ...c('FIX-C02'), approval: 'pending' }
+  const currentDay = '2026-12-10'
+  const progress = { [card.id]: {...core.initialProgress(),state:'known',lastStudyDay:currentDay},
+    [pending.id]: {...core.initialProgress(),state:'known'} }
+  const scored = attempt(card,progress[card.id],{id:'r',kind:'review',day:'2026-12-09'})
+  const reward = {id:'r',kind:'review',stage:2,cardId:card.id}
+  const stats = core.activitySummary({cards:[card,pending],groups:[]},progress,
+    [scored,scored,{...scored,id:'p',cardId:pending.id}],
+    [reward,{...reward,id:'ignored',cardId:pending.id}],currentDay,true)
+  assert.equal(stats.total,1)
+  assert.equal(stats.known,1)
+  assert.equal(stats.reviewAttempts,1)
+  assert.equal(stats.reviewSuccesses,1)
+  assert.equal(stats.longTerm,1)
+  assert.equal(stats.streak,2)
+  assert.equal(stats.oranges,1)
+})

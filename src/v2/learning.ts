@@ -11,11 +11,11 @@ export type Card = {
 }
 export type Group = { id: string; labelKo: string; approved: boolean }
 export type Catalog = { cards: readonly Card[]; groups: readonly Group[] }
-export type Progress = { state: State; stage: number; nextReview: Day | null; revision: number; lastReview?: Day }
+export type Progress = { state: State; stage: number; nextReview: Day | null; revision: number; lastReview?: Day; lastStudyDay?: Day }
 export type Reward = { id: string; cardId: string; day: Day; kind: 'speak' | 'review' | 'legacy'; stage?: number }
 export type Attempt = {
   id: string; cardId: string; kind: 'speak' | 'review'; day: Day; mode: Mode;
-  hinted: boolean; outcome: 'evaluated' | 'uncertain' | 'error'; meaning?: Rating;
+  hinted: boolean; scenarioId?: string; outcome: 'evaluated' | 'uncertain' | 'error'; meaning?: Rating;
   naturalness?: Rating; target?: Rating; expectedRevision: number
 }
 export type Result = { progress: Progress; reward?: Reward; accepted: boolean; passed: boolean }
@@ -86,8 +86,8 @@ export function classify(card: Card, p: Progress, state: 'learning' | 'known', d
   if (!canStudy(card, fixture, preview)) throw new Error('Card is not eligible')
   assertDay(day)
   if (p.state === state) return p
-  if (state === 'known') return { ...p, state, revision: p.revision + 1, stage: 0, nextReview: addDays(day, 1) }
-  return { ...p, state, revision: p.revision + 1, stage: 0, nextReview: null }
+  if (state === 'known') return { ...p, state, revision: p.revision + 1, stage: 0, nextReview: addDays(day, 1), lastStudyDay: day }
+  return { ...p, state, revision: p.revision + 1, stage: 0, nextReview: null, lastStudyDay: day }
 }
 export function dueCards(catalog: Catalog, progress: ProgressMap, day: Day, fixture = false): Card[] {
   assertDay(day)
@@ -124,4 +124,24 @@ export function statistics(catalog: Catalog, progress: ProgressMap, attempts: re
   const known = [...ids].filter(id => progress[id]?.state === 'known').length
   const success = [...unique.values()].filter(a => !a.hinted && successful(a)).length
   return { total: ids.size, known, completionRate: ids.size ? known / ids.size : null, speakingAttempts: unique.size, speakingSuccesses: success, speakingSuccessRate: unique.size ? success / unique.size : null, oranges: new Set(rewards.map(r=>r.id)).size }
+}
+
+export function activitySummary(catalog: Catalog, progress: ProgressMap, attempts: readonly Attempt[],
+                                rewards: readonly Reward[], today: Day, fixture = false) {
+  const ids = new Set(catalog.cards.filter(card=>eligible(card,fixture)).map(card=>card.id))
+  const validAttempts = [...new Map(attempts.filter(a=>ids.has(a.cardId) && a.outcome==='evaluated' &&
+    [a.meaning,a.naturalness,a.target].every(r=>r==='good'||r==='polish'||r==='retry')).map(a=>[a.id,a])).values()]
+  const review = validAttempts.filter(a=>a.kind==='review')
+  const earned = rewards.filter(r=>ids.has(r.cardId))
+  const days = new Set(validAttempts.map(a=>a.day))
+  for (const id of ids) if (progress[id]?.lastStudyDay) days.add(progress[id].lastStudyDay!)
+  let cursor = new Date(today+'T00:00:00Z')
+  const previousDay = () => { cursor.setUTCDate(cursor.getUTCDate()-1); return cursor.toISOString().slice(0,10) }
+  let day = today
+  if (!days.has(day)) day = previousDay()
+  let streak = 0
+  while (days.has(day)) { streak++;day = previousDay() }
+  return { ...statistics(catalog,progress,validAttempts,earned,fixture),
+    reviewAttempts:review.length,reviewSuccesses:review.filter(a=>!a.hinted&&successful(a)).length,
+    longTerm:new Set(earned.filter(r=>r.kind==='review'&&(r.stage??-1)>=2).map(r=>r.cardId)).size,streak }
 }

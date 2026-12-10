@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { browse, classify, dueCards, initialProgress, localDay, statistics, successful } from '../../src/v2/learning'
+import { activitySummary, browse, classify, dueCards, initialProgress, localDay } from '../../src/v2/learning'
 import type { Attempt, Card, Catalog, Progress, ProgressMap, Reward, State } from '../../src/v2/learning'
 import { developmentHistory, fixtureProgress, openFixtureDatabase, saveFixtureProgress } from '../../src/v2/fixture-storage'
 import fixture from './fixture.json'
+import { ActivityLog } from './activity-log'
 import { Speaking } from './speaking'
 import approvedQuiz from '../../docs/onv2-02/quiz-approved.json'
 import reviewCatalog from '../../docs/onv2-02/integrated-learning.json'
@@ -40,7 +41,7 @@ const lessons = [...new Set(catalog.cards.flatMap(card => card.lessons))]
 
 function Preview({ db, saved }: { db: IDBDatabase; saved: ProgressMap }) {
   const [progress, setProgress] = useState<ProgressMap>({ ...startingProgress, ...saved })
-  const [tab, setTab] = useState<'learn' | 'done' | 'review' | 'due' | 'quiz'>('learn')
+  const [tab, setTab] = useState<'learn' | 'done' | 'review' | 'due' | 'quiz' | 'activity'>('learn')
   const [query, setQuery] = useState('')
   const [lesson, setLesson] = useState('')
   const [state, setState] = useState<State | ''>('')
@@ -51,13 +52,12 @@ function Preview({ db, saved }: { db: IDBDatabase; saved: ProgressMap }) {
   const [pendingRestore, setPendingRestore] = useState<Awaited<ReturnType<typeof readFixtureBackup>>>()
   const [group, setGroup] = useState('')
   const [limit, setLimit] = useState(20)
+  const [usedExpression,setUsedExpression] = useState('')
   const [session, setSession] = useState<{card: Card; review: boolean; quiz?: boolean}>()
   const [history, setHistory] = useState<{attempts: Attempt[]; rewards: Reward[]}>({attempts:[],rewards:[]})
   const assessmentCatalog = real ? quizCatalog : catalog
   const due = dueCards(assessmentCatalog, progress, localDay(), !real)
-  const stats = statistics(assessmentCatalog, progress, history.attempts, history.rewards, !real)
-  const reviewAttempts = history.attempts.filter(attempt=>attempt.kind === 'review')
-  const reviewSuccesses = reviewAttempts.filter(attempt=>!attempt.hinted && successful(attempt)).length
+  const stats = activitySummary(assessmentCatalog, progress, history.attempts, history.rewards, localDay(), !real)
   const showCards = tab === 'learn' || tab === 'done'
   useEffect(() => {
     let live = true
@@ -143,9 +143,30 @@ function Preview({ db, saved }: { db: IDBDatabase; saved: ProgressMap }) {
       {real && <button aria-pressed={tab === 'quiz'} onClick={() => setTab('quiz')}>승인 퀴즈 ({quizCatalog.cards.length})</button>}
       <button aria-pressed={tab === 'due'} onClick={() => {setTab('due');setMessage('')}}>복습 ({due.length})</button>
       <button aria-pressed={tab === 'review'} onClick={() => setTab('review')}>검수 자료</button>
+      <button aria-pressed={tab==='activity'} onClick={()=>{setUsedExpression('');setTab('activity')}}>활동 기록</button>
     </nav>
     {real && <p>개발 학습 완료 {catalog.cards.filter(card=>progress[card.id]?.state==='known').length}개</p>}
-    <p>채점 대상 완료 {stats.known}/{stats.total} · 말하기 성공 {stats.speakingSuccesses}/{stats.speakingAttempts} · 복습 성공 {reviewSuccesses}/{reviewAttempts.length} · 오렌지 {stats.oranges}개</p>
+    <p>채점 대상 완료 {stats.known}/{stats.total} · 말하기 성공 {stats.speakingSuccesses}/{stats.speakingAttempts} · 복습 성공 {stats.reviewSuccesses}/{stats.reviewAttempts} · 오렌지 {stats.oranges}개</p>
+    {tab==='activity' && <>
+      <ActivityLog db={db} expression={usedExpression} />
+      <section aria-label="학습 통계">
+        <h2>학습 통계</h2>
+        <p>채점 대상 완료율 {stats.completionRate===null?'—':Math.round(stats.completionRate*100)+'%'} · 연속 학습 {stats.streak}일 · 장기 기억 {stats.longTerm}장</p>
+        <p>말하기 성공률 {stats.speakingSuccessRate===null?'—':Math.round(stats.speakingSuccessRate*100)+'%'} · 복습 성공률 {stats.reviewAttempts?Math.round(stats.reviewSuccesses/stats.reviewAttempts*100)+'%':'—'}</p>
+        <details>
+          <summary>그룹별 진도</summary>
+          <p>완료 수는 통계에서 카드마다 한 그룹에만 표시합니다. 미승인 카드의 개발 진도는 별도로 표시합니다.</p>
+          <ul>{(real ? groups : fixtureCatalog.groups).map(group=>{
+            const members = catalog.cards.filter(card=>real?membership[card.id]?.[0]===group.id:card.primaryGroupId===group.id)
+            const approved = assessmentCatalog.cards.filter(card=>members.some(member=>member.id===card.id) && card.approval==='approved')
+            return <li key={group.id}>{group.labelKo} · 채점 대상 {approved.filter(card=>progress[card.id]?.state==='known').length}/{approved.length}
+              {real && ' · 개발 진도 '+members.filter(card=>progress[card.id]?.state==='known').length+'/'+members.length}</li>
+          })}</ul>
+        </details>
+        <details><summary>오렌지 지급 이력</summary><ul>{history.rewards.map(reward=>
+          <li key={reward.id}>{reward.day} · {reward.cardId} · {reward.kind==='review'?'복습 단계 '+((reward.stage??0)+1):'최초 말하기'}</li>)}</ul></details>
+      </section>
+    </>}
     {real && tab === 'quiz' && <section aria-label="승인 퀴즈">
       <h2>한국어 뜻으로 영어 말하기</h2>
       <ul>{quizCatalog.cards.map(card=><li key={card.id}>
@@ -171,12 +192,12 @@ function Preview({ db, saved }: { db: IDBDatabase; saved: ProgressMap }) {
       {pendingRestore && <div>
         <p>녹음 {pendingRestore.recordings.length}개 · 기존 진도 {pendingRestore.progress.length}개 · 학습 상태 {pendingRestore.learning.length}개</p>
         <button disabled={busy} onClick={() => void backupAction(async () => {
-          await restoreFixture(db, pendingRestore)
+          const restored = await restoreFixture(db, pendingRestore)
           setProgress({ ...startingProgress, ...await fixtureProgress(db) })
           setPendingRestore(undefined)
           setUndo(undefined)
           setHistory(await developmentHistory(db))
-          setMessage('테스트 백업을 복원했습니다.')
+          setMessage('테스트 백업을 복원했습니다. 추가 ' + restored.inserted + '개 · 동일 ' + restored.unchanged + '개')
         })}>테스트 복원 적용</button>
         <button disabled={busy} onClick={() => setPendingRestore(undefined)}>취소</button>
       </div>}
@@ -218,6 +239,7 @@ function Preview({ db, saved }: { db: IDBDatabase; saved: ProgressMap }) {
       <ul>{bucket.cards.map(card => <li key={card.id}>
         <span lang="en">{card.expression}</span> · {card.meaning}{' '}
         <button disabled={busy} onClick={() => setSession({card,review:false})}>말하기 연습</button>
+        <button onClick={()=>{setUsedExpression(card.expression);setTab('activity')}}>오늘 실제로 썼어요</button>
         {real && <details>
           <summary>원문 및 출처 · {card.id}</summary>
           <p>{card.original}</p>

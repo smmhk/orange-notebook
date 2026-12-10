@@ -30,9 +30,30 @@ test('development coaching validates card, provider output, and scenario answer 
     result = {...result, naturalness:'made-up'}
     assert.equal((await handleDevelopmentCoaching(request(path,body),env)).status,502)
     result = {scenario:'친구에게 왜 잠깐 집중을 놓쳤는지 이야기하세요.'}
-    assert.equal((await handleDevelopmentCoaching(request('/api/dev-v2/scenario',body),env)).status,200)
+    const signed = await (await handleDevelopmentCoaching(request('/api/dev-v2/scenario',body),env)).json()
+    assert.ok(signed.id && signed.token)
+    assert.equal(signed.scenario,result.scenario)
+    const signedText = signed.scenario
+    result = {meaning:'good',naturalness:'good',target:'retry',feedback:'Clear.',korean:'명확해요.',alternative:'I zoned out.',uncertain:false}
+    const fakeProvider = globalThis.fetch
+    globalThis.fetch = (url,init) => {
+      const content = JSON.parse(JSON.parse(init.body).contents[0].parts[0].text)
+      assert.equal(content.situation,signedText)
+      return fakeProvider(url,init)
+    }
+    assert.equal((await handleDevelopmentCoaching(request(path,{...body,scenarioToken:signed.token}),env)).status,200)
+    assert.equal((await handleDevelopmentCoaching(request(path,{...body,cardId:'FIX-C02',scenarioToken:signed.token}),env)).status,400)
+    assert.equal((await handleDevelopmentCoaching(request(path,{...body,scenarioToken:signed.token+'A'}),env)).status,400)
+    globalThis.fetch = fakeProvider
     result = {scenario:'Say I spaced out.'}
     assert.equal((await handleDevelopmentCoaching(request('/api/dev-v2/scenario',body),env)).status,502)
+    const statuses = []
+    for(let i=0;i<8;i++) statuses.push((await handleDevelopmentCoaching(request('/api/dev-v2/scenario',body),env)).status)
+    assert.equal(statuses.filter(status=>status===429).length,2)
+    globalThis.fetch = async () => new Response(null,{status:429})
+    assert.equal((await handleDevelopmentCoaching(request(path,body),env)).status,429)
+    globalThis.fetch = async () => { throw new DOMException('Timed out','TimeoutError') }
+    assert.equal((await handleDevelopmentCoaching(request(path,body),env)).status,502)
     globalThis.fetch = async (url, init) => {
       assert.equal(url,'https://api.openai.com/v1/audio/transcriptions')
       assert.equal(init.headers.Authorization,'Bearer mock-stt')

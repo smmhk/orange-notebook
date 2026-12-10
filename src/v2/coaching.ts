@@ -30,3 +30,7 @@ export function isCoaching(value: unknown): value is Coaching {
     [r.feedback, r.korean, r.alternative].every(s => typeof s === 'string' && !!s.trim() && s.length <= 2000) &&
     typeof r.uncertain === 'boolean'
 }
+
+export function fallbackScenario(meaning: string) {
+  return '친구와 일상 대화를 나눈다고 생각하고 다음 뜻을 영어로 전달해 보세요. ' + meaning
+}

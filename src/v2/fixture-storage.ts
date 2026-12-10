@@ -13,7 +13,7 @@ function assertDevelopmentName(name: string): asserts name is DevelopmentDatabas
 export function openFixtureDatabase(name: DevelopmentDatabaseName) {
   assertDevelopmentName(name)
   return new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open(name, 3)
+    const request = indexedDB.open(name, 4)
     request.onupgradeneeded = event => {
       const db = request.result
       if (event.oldVersion < 1) {
@@ -24,6 +24,10 @@ export function openFixtureDatabase(name: DevelopmentDatabaseName) {
       if (event.oldVersion < 3) {
         db.createObjectStore('attempts')
         db.createObjectStore('rewards')
+      }
+      if (event.oldVersion < 4) {
+        db.createObjectStore('realLifeUses')
+        db.createObjectStore('scenarios')
       }
     }
     request.onerror = () => reject(request.error)
@@ -64,7 +68,7 @@ export function saveFixtureProgress(db: IDBDatabase, id: string, value: Progress
   return completed(tx)
 }
 
-const stores = ['recordings', 'progress', 'learning', 'attempts', 'rewards'] as const
+const stores = ['recordings', 'progress', 'learning', 'attempts', 'rewards', 'realLifeUses', 'scenarios'] as const
 type Snapshot = Record<typeof stores[number], { key: IDBValidKey; value: unknown }[]>
 
 export async function backupFixture(db: IDBDatabase): Promise<Snapshot> {
@@ -79,32 +83,133 @@ export async function backupFixture(db: IDBDatabase): Promise<Snapshot> {
     [name, keys.result.map((key, index) => ({ key, value: values.result[index] }))])) as Snapshot
 }
 
-export async function restoreFixture(db: IDBDatabase, snapshot: Snapshot) {
+function requestResult<T>(request: IDBRequest<T>) {
+  return new Promise<T>((resolve,reject)=>{
+    request.onsuccess = () => resolve(request.result)
+    request.onerror = () => reject(request.error)
+  })
+}
+
+async function sameValue(left: unknown, right: unknown): Promise<boolean> {
+  if (Object.is(left,right)) return true
+  if (left instanceof Blob && right instanceof Blob) {
+    if (left.size !== right.size || left.type !== right.type) return false
+    const [a,b] = await Promise.all([left.arrayBuffer(),right.arrayBuffer()])
+    const bytes = new Uint8Array(b)
+    return new Uint8Array(a).every((value,index)=>value===bytes[index])
+  }
+  if (!left || !right || typeof left !== 'object' || typeof right !== 'object' ||
+      Object.getPrototypeOf(left) !== Object.getPrototypeOf(right) ||
+      ![Object.prototype,Array.prototype].includes(Object.getPrototypeOf(left))) return false
+  const a = Object.entries(left), b = Object.keys(right)
+  if (a.length !== b.length) return false
+  const other = right as Record<string,unknown>
+  for (const [key,value] of a) {
+    if (!Object.hasOwn(other,key) || !await sameValue(value,other[key])) return false
+  }
+  return true
+}
+
+export async function restoreFixture(db: IDBDatabase, snapshot: Partial<Snapshot>, legacyFallback?: { nextReview: string | null; practiceStep: string; reviewRound: number; earned: boolean }) {
   assertDevelopmentName(db.name)
-  const tx = db.transaction([...stores], 'readwrite')
-  const done = completed(tx)
+  const tx = db.transaction([...stores], 'readwrite'), done = completed(tx)
+  let running = true
+  let pending: (()=>void) | undefined
+  // Each queued operation starts in an IndexedDB callback, even after Blob I/O.
+  function keepAlive() {
+    if (!running) return
+    const next = pending
+    pending = undefined
+    next?.()
+    tx.objectStore('recordings').getKey('__backup_compare__').onsuccess = keepAlive
+  }
+  function enqueue<T>(operation: ()=>IDBRequest<T>) {
+    const result = new Promise<T>((resolve,reject)=>{
+      pending = ()=>{
+        try { requestResult(operation()).then(resolve,reject) }
+        catch (failure) { reject(failure) }
+      }
+    })
+    return Promise.race([result,done.then(()=>{throw new Error('Backup transaction closed early')})])
+  }
+  let inserted = 0, unchanged = 0
   try {
+    keepAlive()
     for (const name of stores) {
       const store = tx.objectStore(name)
       for (const { key, value } of snapshot[name] ?? []) {
-        if (name === 'recordings') {
-          if (!value || typeof value !== 'object' || !('id' in value) || value.id !== key) {
-            throw new Error('Invalid fixture recording key')
-          }
-          store.add(value)
-        } else {
-          store.add(value, key)
+        if (name === 'recordings' && (!value || typeof value !== 'object' || !('id' in value) || value.id !== key)) {
+          throw new Error('Invalid development recording key')
         }
+        const existing = await enqueue(()=>store.get(key))
+        if (existing !== undefined) {
+          if (!await sameValue(existing,value)) throw new Error('Backup conflicts with an existing record')
+          unchanged++
+          continue
+        }
+        await enqueue(()=>name === 'recordings' ? store.add(value) : store.add(value,key))
+        inserted++
       }
     }
-  } catch (error) {
-    tx.abort()
-    await done.catch(() => undefined)
-    throw error
+    if (legacyFallback) {
+      const progress = tx.objectStore('progress')
+      if (await enqueue(()=>progress.getKey('607'))===undefined) {
+        await enqueue(()=>progress.add(legacyFallback,'607'))
+        inserted++
+      } else unchanged++
+    }
+  } catch (failure) {
+    try { tx.abort() } catch { /* Already aborted by IndexedDB. */ }
+    await done.catch(()=>undefined)
+    throw failure
+  } finally {
+    running = false
   }
   await done
+  return { inserted, unchanged }
 }
 
+export function stageLegacyFixture(db: IDBDatabase, v1: Pick<Snapshot,'recordings'|'progress'>,
+                                   legacy607?: { step?: number; earned?: boolean; nextReview?: string | null }) {
+  if (db.name !== 'orange-notebook-v2-fixture') throw new Error('Fixture database required')
+  const original = {recordings:v1.recordings,progress:v1.progress}
+  if (legacy607 && !v1.progress.some(row=>row.key==='607')) {
+    const nextReview = legacy607.nextReview ?? null
+    if (nextReview !== null && !/^\d{4}-\d{2}-\d{2}$/u.test(nextReview)) throw new Error('Invalid legacy 607 date')
+    return restoreFixture(db,original,{nextReview,practiceStep:legacy607.step===2?'transfer':'practice',
+      reviewRound:0,earned:legacy607.earned===true})
+  }
+  return restoreFixture(db,original)
+}
+
+export type RealLifeUse = { id: string; day: string; situation: string; utterance: string; note: string }
+export type SavedScenario = { id: string; scenario: string; token: string }
+
+export async function developmentRecords(db: IDBDatabase) {
+  const snapshot = await backupFixture(db)
+  return { logs: snapshot.realLifeUses.map(row=>row.value as RealLifeUse),
+    recordings: snapshot.recordings.map(row=>row.value).filter((record): record is {id:string;cardId?:string;audio:Blob} =>
+      !!record && typeof record==='object' && 'id' in record && typeof record.id==='string' &&
+      'audio' in record && record.audio instanceof Blob),
+    legacyOranges: snapshot.progress.filter(row=>!!row.value && typeof row.value==='object' &&
+      'earned' in row.value && row.value.earned===true).length }
+}
+
+export async function writeDevelopmentRecord(db: IDBDatabase, store: 'realLifeUses'|'recordings'|'scenarios',
+                                             key: string, value?: RealLifeUse | SavedScenario) {
+  assertDevelopmentName(db.name)
+  const tx = db.transaction(store,'readwrite')
+  const table = tx.objectStore(store)
+  if (value && store === 'recordings') { tx.abort(); throw new Error('Use the recording handler') }
+  if (value) table.put(value,key)
+  else table.delete(key)
+  await completed(tx)
+}
+
+export async function readDevelopmentScenario(db: IDBDatabase, key: string) {
+  assertDevelopmentName(db.name)
+  return requestResult<SavedScenario|undefined>(db.transaction('scenarios').objectStore('scenarios').get(key))
+}
 export async function saveDevelopmentRecording(db: IDBDatabase, value: {id: string; cardId: string; audio: Blob}) {
   assertDevelopmentName(db.name)
   const tx = db.transaction('recordings', 'readwrite')

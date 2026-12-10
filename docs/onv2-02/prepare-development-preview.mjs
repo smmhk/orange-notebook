@@ -46,8 +46,12 @@ const quiz = catalog.quiz.map(row=>{
 assert.equal(quiz.length,72)
 assert.equal(new Set(quiz.map(row=>row.id)).size,72)
 assert.ok(!quiz.some(row=>row.id===held.heldCandidateId))
+const sources = new Map(load('block-review.json').map(row=>[row.id,row.rawText]))
 const grouping = Object.fromEntries(catalog.cards.flatMap(card => {
-  const ids = [...new Set([...(card.groupCandidates??[]),...(memberGroups.get(card.sourceIds[0])??[])])]
+  assert.ok(card.sourceIds.every(id=>sources.has(id)))
+  const originalSourceIds = card.sourceIds.filter(id=>sources.get(id)===card.original)
+  assert.ok(originalSourceIds.length, card.id)
+  const ids = [...new Set([...(card.groupCandidates??[]),...originalSourceIds.flatMap(id=>[...(memberGroups.get(id)??[])])])]
   return ids.length ? [[card.id,ids]] : []
 }))
 assert.ok(Object.values(grouping).flat().every(id=>semanticGroups.some(group=>group.id===id)))
