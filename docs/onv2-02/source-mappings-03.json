@@ -1,0 +1,67 @@
+[
+  {
+    "legacyId": "p001-075-v1",
+    "canonicalId": "ONV2-p001-075-v1",
+    "sourceId": "ON00038",
+    "markdownLines": [
+      80,
+      81
+    ],
+    "original": "in so many ways.",
+    "originalGloss": "많은 면에서",
+    "reason": "많은 면에서라는 바로 앞 뜻과 줄바꿈된 영어 부사구가 함께 대응한다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p004-003-v1",
+    "canonicalId": "ONV2-p004-003-v1",
+    "sourceId": "ON00118",
+    "markdownLines": [
+      256,
+      256
+    ],
+    "original": "be tried for",
+    "originalGloss": "로 재판 받다",
+    "reason": "구분자 뒤의 수동태 어휘 틀과 한국어 로 재판 받다가 일치한다. 인용문 전체와 구분했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p005-048-v2",
+    "canonicalId": "ONV2-p005-048-v2",
+    "sourceId": "ON00178",
+    "markdownLines": [
+      385,
+      385
+    ],
+    "original": "kinda have a fat, rounder face.",
+    "originalGloss": "유치원은 지방, 둥근 얼굴을 가지고 있습니다.",
+    "reason": "질문 뒤의 응답 구간에 해당한다. 연결된 ON00177에는 얼굴에 관한 응답이 있으며, 기존 카드의 유치원은 오역이다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p003-080",
+    "canonicalId": "ONV2-p003-080",
+    "sourceId": "ON00117",
+    "markdownLines": [
+      254,
+      254
+    ],
+    "original": ". I didn’t know what to expect from this experiment, but by the next day, the wall was entirely filled out, and it kept growing.",
+    "originalGloss": "저는 이 실험으로부터 무엇을 기대해야 할 지 몰랐습니다. 그러나 그 다음날, 그 벽은 완전히 채워졌고 지금도 채워지고 있습니다",
+    "reason": "문두 마침표를 제외하면 영어 발화 전체가 일치한다. ON00116은 이 발화의 한국어 연결 블록이다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p005-056-v1",
+    "canonicalId": "ONV2-p005-056-v1",
+    "sourceId": "ON00181",
+    "markdownLines": [
+      391,
+      391
+    ],
+    "original": "I think",
+    "originalGloss": "나는 생각한다",
+    "reason": "등호 뒤 I think에 해당한다. 의견 도입 표현으로서의 쓰임은 독립적으로 식별되며 모든 문맥에서 I would say와 호환되는 것은 아니다.",
+    "approvedForQuiz": false
+  }
+]
