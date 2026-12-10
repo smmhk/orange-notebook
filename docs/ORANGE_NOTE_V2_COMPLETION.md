@@ -1,0 +1,17 @@
+# Orange Note V2 · 개발 완료 및 운영 인계
+
+Orange Note V2의 구현과 운영 인계 준비가 완료됐다. Mandy의 디자인 인수 **9/9 PASS**와 Vercel Preview 인수 **9/9 PASS**를 기록했다. 운영 서비스 전환은 별도 최종 승인 대기다.
+
+| 항목 | 상태 |
+| --- | --- |
+| 개인 학습 서비스 | My English Notebook 디자인, 학습 4,511장, 승인 자동 채점 65장, 학습 전용 4,446장 |
+| 개발과 데이터 | ONV2-01~09C 개발 및 격리 검증 기록, UI-00~06 디자인 인수 기록 유지. V1 원본과 녹음·오렌지·607 보존 경계, 승인된 이전 매핑 0개 유지. |
+| ONV2-09D | Preview 사용자 인수 완료. Mandy 결정에 따라 모의 AI 검증으로 이번 범위 완료. 실제 공급자 호출, 과금 및 실물 마이크는 미검증. |
+| ONV2-09E | 출시 전 회귀와 사용자 가이드, V1 사전 백업 및 Vercel 복구 절차 준비 완료. 운영 데이터 접근·이전, main 병합, Production 배포 및 출시 후 검증은 대기. |
+
+검증 기준은 `6a317b742bf987e6b8ada333dc01f8f2423c025c`이다. 단위·API 18개, TypeScript·기본/V2 빌드, 격리 Chrome 출시 회귀와 화면·폭 조합 65개, 합성 DB 백업·복원 및 V1 안전 보관본 검증을 재실행했다.
+
+운영 승인 전에는 Preview의 기존 학습 기능을 사용할 수 있다. 실제 AI 활성화 전에는 전용 계정의 한도·비용 승인과 최소 실호출이 필요하다. 운영 뒤에는 Mandy의 학습 흐름과 백업·복구를 우선한다. 유지보수 항목은 STT 모델 종료 전 전사 호환 확인, 공급자 비용·한도 확인, 실제 기기·브라우저·보조기기에서 발견되는 문제 대응이다.
+
+- [디자인 완료 기록](design/UI_RENEWAL_COMPLETION.md) · [카탈로그 통합](ONV2-09C_CATALOG_INTEGRATION_REPORT.md)
+- [Preview 및 AI 검증](ONV2-09D_PREVIEW_VALIDATION_REPORT.md) · [운영 출시·복구](ONV2-09E_RELEASE_REPORT.md) · [Mandy 사용자 가이드](ORANGE_NOTE_V2_USER_GUIDE.md)
