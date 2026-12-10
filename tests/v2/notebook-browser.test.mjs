@@ -38,8 +38,9 @@ const wait=async s=>{try{return await eventually(()=>has(s))}catch(error){throw 
 const click=async s=>assert.equal(await js('Array.from(document.querySelectorAll("button")).find(e=>e.textContent.trim()==='+JSON.stringify(s)+')?.click() ?? Array.from(document.querySelectorAll("button")).some(e=>e.textContent.trim()==='+JSON.stringify(s)+')'),true)
 
 const before = process.env.ORANGE_NOTEBOOK_BASELINE === '1'
+const screenshots = before || process.env.ORANGE_NOTEBOOK_SCREENSHOTS === '1'
 const output = new URL('../../docs/design/ui-04/'+(before?'before/':'after/'),import.meta.url)
-await mkdir(output,{recursive:true})
+if(screenshots)await mkdir(output,{recursive:true})
 await cdp('Network.enable')
 await cdp('Network.setBlockedURLs',{urls:['https://fonts.googleapis.com/*','https://fonts.gstatic.com/*']})
 await cdp('Page.enable')
@@ -85,7 +86,7 @@ const shot=async (name,width)=>{
  if(!before){
   assert.deepEqual(await js(`[innerWidth,document.documentElement.scrollWidth<=document.documentElement.clientWidth,document.querySelectorAll('main h1').length,[...document.querySelectorAll('.v2-shell button,.v2-shell summary,.v2-shell nav a')].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().height<44).map(e=>e.textContent)]`),[width,true,1,[]],name)
  }
- if(width===390||width===1440){
+ if(screenshots&&(width===390||width===1440)){
   const {result:{data}}=await cdp('Page.captureScreenshot',{format:'png',fromSurface:true})
   await writeFile(new URL(name+'-'+width+'.png',output),Buffer.from(data,'base64'))
  }
@@ -104,7 +105,7 @@ for(const width of before?[1440,390]:[1440,1024,768,390,320]){
  if(!before){await focusCheck();await js('document.activeElement.blur()')}
  await shot('home',width)
  await click('Learn')
- await wait('학습 카드 64개')
+ await wait(before?'학습 카드 64개':'학습 카드 4510개')
  await shot('learn',width)
  await click('Done')
  await wait('완료 카드 1개')
@@ -175,7 +176,7 @@ if(!before){
  await input('input[type=search]','impossible-ui-test-query-0104')
  await wait('조건에 맞는 표현이 없습니다.')
  await click('검색 및 필터 지우기')
- await wait('학습 카드 64개')
+ await wait(before?'학습 카드 64개':'학습 카드 4510개')
  const contrast=await js(`(()=>{
    const styles=getComputedStyle(document.querySelector('.notebook'));
    const luminance=name=>styles.getPropertyValue('--notebook-'+name).trim().slice(1).match(/../g).map(n=>parseInt(n,16)/255).reduce((sum,v,i)=>sum+[.2126,.7152,.0722][i]*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4),0);
@@ -187,5 +188,5 @@ if(!before){
  assert.ok(contrast.every(pair=>pair.ratio>=pair.min),JSON.stringify(contrast))
  console.log('PASS 12 rendered-token contrast pairs, search recovery, existing recording playback and deletion confirmations')
 }
-console.log(before?'PASS 26 baseline screenshots':'PASS 65 screen/width checks, keyboard skip and focus, mock feedback, 26 screenshots')
+console.log(before?'PASS 26 baseline screenshots':'PASS 65 screen/width checks, keyboard skip and focus, mock feedback'+(screenshots?', 26 screenshots':''))
 } finally {ws?.close();child.kill();server.kill()}

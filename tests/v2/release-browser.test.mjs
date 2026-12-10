@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {spawn} from 'node:child_process'
-import {mkdtemp} from 'node:fs/promises'
+import {mkdtemp,readFile} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -9,24 +9,36 @@ if (!chrome) throw new Error('Set ORANGE_TEST_CHROME to your Chrome executable p
 import {setTimeout as delay} from 'node:timers/promises'
 const profile = await mkdtemp(join(tmpdir(),'orange-baseline-'))
 const origin = 'http://127.0.0.1:4192'
-const server = spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4192','--strictPort'],{cwd:fileURLToPath(new URL('../../',import.meta.url)),stdio:'inherit',env:{...process.env,ORANGE_V2_ORIGIN:origin,ORANGE_V2_ACCESS_TOKEN:'synthetic-access-code-only',ORANGE_V2_PROVIDER_BUDGET_CONFIRMED:'1',OPENAI_API_KEY:'',GEMINI_API_KEY:''}}); const child = spawn(chrome,['--headless','--disable-background-networking','--no-first-run','--no-default-browser-check','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--remote-debugging-port=4183','--user-data-dir='+profile,origin],{windowsHide:true})
+const server = spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','4192','--strictPort'],{cwd:fileURLToPath(new URL('../../',import.meta.url)),stdio:'inherit',env:{...process.env,ORANGE_V2_ORIGIN:origin,ORANGE_V2_ACCESS_TOKEN:'synthetic-access-code-only',ORANGE_V2_PROVIDER_BUDGET_CONFIRMED:'1',OPENAI_API_KEY:'',GEMINI_API_KEY:''}}); const child = spawn(chrome,['--headless','--disable-background-networking','--no-first-run','--no-default-browser-check','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--remote-debugging-port=4183','--user-data-dir='+profile,'about:blank'],{windowsHide:true})
 const eventually=async fn=>{for(let i=0;i<100;i++){try{const result=await fn();if(result)return result}catch{}await delay(150)}throw Error('Timed out: '+fn)}
 let ws
 try{
 await eventually(async()=> (await fetch(origin)).ok)
-console.log('API no key / method', (await fetch(origin+'/api/feedback',{method:'POST'})).status, (await fetch(origin+'/api/transcribe')).status); const target=await eventually(async()=> (await (await fetch('http://127.0.0.1:4183/json/list')).json()).find(x=>x.url.startsWith(origin)))
+console.log('API no key / method', (await fetch(origin+'/api/feedback',{method:'POST'})).status, (await fetch(origin+'/api/transcribe')).status); const target=await eventually(async()=> (await (await fetch('http://127.0.0.1:4183/json/list')).json()).find(x=>x.type==='page'))
 ws=new WebSocket(target.webSocketDebuggerUrl)
 await new Promise((ok,fail)=>{ws.onopen=ok;ws.onerror=fail})
 let sequence=0
 const pending=new Map()
 ws.onmessage=e=>{const x=JSON.parse(e.data);if(pending.has(x.id)){pending.get(x.id)(x);pending.delete(x.id)}}
-const cdp=(method,params={})=>new Promise(ok=>{const id=++sequence;pending.set(id,ok);ws.send(JSON.stringify({id,method,params}))})
+const cdp=(method,params={})=>new Promise((resolve,reject)=>{
+  const id=++sequence
+  const timer=setTimeout(()=>{pending.delete(id);reject(Error('Chrome timed out: '+method))},20000)
+  pending.set(id,response=>{
+    clearTimeout(timer)
+    if(response.error) reject(Error(JSON.stringify(response.error)))
+    else resolve(response)
+  })
+  ws.send(JSON.stringify({id,method,params}))
+})
 const js=async expression=>{const x=await cdp('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(x.error||x.result.exceptionDetails)throw Error(JSON.stringify(x));return x.result.result.value}
 const has=s=>js('document.body.innerText.includes('+JSON.stringify(s)+')')
 const wait=async s=>{try{return await eventually(()=>has(s))}catch(error){throw Error(s+' | '+await js('document.body.innerText'),{cause:error})}}
 const click=async s=>assert.equal(await js('Array.from(document.querySelectorAll("button")).find(e=>e.textContent.trim()==='+JSON.stringify(s)+')?.click() ?? Array.from(document.querySelectorAll("button")).some(e=>e.textContent.trim()==='+JSON.stringify(s)+')'),true)
 const search=q=>js('(()=>{const e=document.querySelector("#card-search");Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set.call(e,'+JSON.stringify(q)+');e.dispatchEvent(new Event("input",{bubbles:true}));})()')
-await js('location.reload()')
+await cdp('Network.enable')
+await cdp('Network.setBlockedURLs',{urls:['https://fonts.googleapis.com/*','https://fonts.gstatic.com/*']})
+await cdp('Page.navigate',{url:origin})
+
 await wait('Find a card')
 await click('Show more cards')
 await eventually(()=>js('document.querySelectorAll(".catalog-list li").length===40'))
@@ -105,37 +117,130 @@ await js(`(()=>{document.querySelector('details[aria-label="백업 및 복원"]'
 await click('백업 다운로드')
 await eventually(()=>js('Boolean(window.releaseBackup)'))
 assert.deepEqual(await js(`window.releaseBackup.text().then(text=>{const d=JSON.parse(text);return [d.schemaVersion,d.counts.recordings,d.counts.progress,d.snapshot.progress.find(r=>r.key==='607').value.earned,d.snapshot.recordings[0].value.audio.base64,Boolean(d.sha256)]})`),[2,1,2,true,btoa('original audio'),true])
-const choose=backup=>js(`(async()=>{const input=document.querySelector('input[type=file]'),transfer=new DataTransfer();let file=window.releaseBackup;if(${JSON.stringify(backup)}){
+const choose=mode=>js(`(async()=>{const input=document.querySelector('details[aria-label="백업 및 복원"] input[type=file]'),transfer=new DataTransfer();let file=window.releaseBackup;const mode=${JSON.stringify(mode)};if(mode==="conflict"){
   const obj=JSON.parse(await file.text());obj.snapshot.recordings.push({key:'abort',value:{id:'abort',audio:{type:'audio/webm',base64:'YQ=='}}});obj.snapshot.progress[0].value.earned=false;
   obj.counts.recordings++;obj.sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(obj.snapshot)))),b=>b.toString(16).padStart(2,'0')).join('');
-  file=new Blob([JSON.stringify(obj)])
-}transfer.items.add(new File([file],'release.json',{type:'application/json'}));input.files=transfer.files;input.dispatchEvent(new Event('change',{bubbles:true}))})()`)
-await choose(false)
+   file=new Blob([JSON.stringify(obj)])
+} else if(mode==="old" || mode==="unknown") {
+ const obj=JSON.parse(await file.text());
+ obj.catalogVersion=mode==="old"?'reviewed-v2-65':'unknown-catalog';
+ file=new Blob([JSON.stringify(obj)])
+}
+transfer.items.add(new File([file],'release.json',{type:'application/json'}));input.files=transfer.files;input.dispatchEvent(new Event('change',{bubbles:true}))})()`)
+await choose('old')
 await wait('확인 후 복원')
 await click('확인 후 복원')
 await wait('추가 0개 · 동일 4개')
-await choose(true)
+await choose('unknown')
+await wait('백업 작업을 완료하지 못했습니다.')
+assert.equal(await has('확인 후 복원'),false)
+await choose('conflict')
 await wait('확인 후 복원')
 await click('확인 후 복원')
 await wait('백업 작업을 완료하지 못했습니다.')
 await wait('오렌지 3개 · V1 2개 · V2 1개')
 const restored = await js(`new Promise(ok=>{const r=indexedDB.open('orange-notebook-v2');r.onsuccess=()=>{const d=r.result;const q=d.transaction('recordings').objectStore('recordings').count();q.onsuccess=()=>{ok(q.result);d.close()}}})`)
 assert.equal(restored,1)
+const searchLearning=query=>js(`(()=>{const el=document.querySelector('.notebook-search input');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(el,${JSON.stringify(query)});el.dispatchEvent(new Event('input',{bubbles:true}))})()`)
+const idInfo=()=>js('document.querySelector("article[aria-label=\'선택한 표현\'] summary")?.textContent')
+const savedStudy=()=>js(`new Promise((ok,fail)=>{const req=indexedDB.open('orange-notebook-v2');req.onerror=()=>fail(req.error);req.onsuccess=()=>{
+ const db=req.result,tx=db.transaction(['learning','attempts','rewards']);
+ const p=tx.objectStore('learning').get('ON00005-01'),a=tx.objectStore('attempts').count(),r=tx.objectStore('rewards').count();
+ tx.oncomplete=()=>{ok([p.result,a.result,r.result]);db.close()};tx.onabort=()=>fail(tx.error)
+}})`)
+const startBrowse=performance.now()
 await click('Learn')
-await wait('학습 카드 65개')
+await wait('학습 카드 4511개')
+const browseMs=Math.round(performance.now()-startBrowse)
+assert.equal(await js('document.querySelectorAll(".notebook-index-panel li").length'),20)
+const startPage=performance.now()
+await click('카드 더 보기')
+await eventually(()=>js('document.querySelectorAll(".notebook-index-panel li").length===40'))
+const pageMs=Math.round(performance.now()-startPage)
+const startSearch=performance.now()
+await searchLearning('And what else?')
+await wait('And what else?')
+assert.match(await idInfo(),/ON00005-01/)
+const searchMs=Math.round(performance.now()-startSearch)
+const catalog=JSON.parse(await readFile(new URL('../../src/v2/catalog/learning-catalog.json',import.meta.url),'utf8'))
+const setFilter=(label,value)=>js(`(()=>{
+ const control=[...document.querySelectorAll('.notebook-fields select')].find(select=>select.parentElement.firstChild.textContent.trim()===${JSON.stringify(label)});
+ control.value=${JSON.stringify(value)};control.dispatchEvent(new Event('change',{bubbles:true}))
+})()`)
+await searchLearning('')
+await js('document.querySelector(".notebook-filters").open=true')
+await setFilter('의미 그룹','G01')
+await wait('학습 카드 '+Object.values(catalog.membership).filter(groups=>groups.includes('G01')).length+'개')
+await setFilter('의미 그룹','')
+const course=catalog.cards.find(card=>card.id==='ON00005-01').lessons[0]
+await setFilter('강의',course)
+await wait('학습 카드 '+catalog.cards.filter(card=>card.lessons.includes(course)).length+'개')
+await setFilter('강의','')
+await searchLearning('또 뭐 있더라')
+await wait('또 뭐 있더라')
+assert.match(await idInfo(),/ON00005-01/)
+await searchLearning('ON02442-review-1')
+await wait('퀴즈 보류 표현입니다.')
+await searchLearning('ON00071-01')
+await wait('조건에 맞는 표현이 없습니다.')
+await searchLearning('ON00005-01')
+await wait('퀴즈 미승인 표현은 AI 상황 생성')
+assert.equal(await has('말하기 연습'),false)
+const beforeStudy=await savedStudy()
 await click('완료')
-await wait('학습 카드 64개')
+await wait('학습 카드 0개')
+let [studyProgress, attempts, rewards]=await savedStudy()
+assert.equal(studyProgress.state,'known')
+assert.equal(studyProgress.nextReview,null)
+assert.deepEqual([attempts,rewards],beforeStudy.slice(1))
+await click('실행 취소')
+await wait('학습 카드 1개')
+assert.equal((await savedStudy())[0].state,'new')
+await click('완료')
+await wait('학습 카드 0개')
 await click('Done')
 await wait('완료 카드 1개')
+await click('다시 학습')
+await wait('완료 카드 0개')
+await click('실행 취소')
+await wait('완료 카드 1개')
+await js('location.reload()')
+await wait('오늘의 영어 학습')
+await click('Learn')
+await wait('학습 카드 4510개')
+await click('Done')
+await wait('완료 카드 1개')
+assert.match(await idInfo(),/ON00005-01/)
+;[studyProgress,attempts,rewards]=await savedStudy()
+assert.deepEqual([studyProgress.state,studyProgress.nextReview,attempts,rewards],['known',null,...beforeStudy.slice(1)])
+await click('Review')
+await wait('오늘 복습할 카드가 없습니다.')
+await click('학습 통계')
+await wait('1/4511')
+await wait('0/65')
+await js('document.querySelectorAll("main details")[0].open=true')
+assert.equal(await js('document.querySelectorAll("main details:first-of-type li").length'),129)
+await click('설정')
+await js(`(()=>{document.querySelector('details[aria-label="백업 및 복원"]').open=true;const original=URL.createObjectURL.bind(URL);URL.createObjectURL=blob=>{window.releaseBackup=blob;return original(blob)};HTMLAnchorElement.prototype.click=function(){}})()`)
+await click('백업 다운로드')
+await eventually(()=>js('Boolean(window.releaseBackup)'))
+assert.deepEqual(await js(`window.releaseBackup.text().then(text=>{const d=JSON.parse(text);return [d.catalogVersion,d.counts.learning,d.snapshot.learning[0].key,d.snapshot.learning[0].value.nextReview]})`),['reviewed-v2-4511',1,'ON00005-01',null])
+await choose('new')
+await wait('확인 후 복원')
+await click('확인 후 복원')
+await wait('추가 0개 · 동일 5개')
+console.log(`Catalog navigation sample (local Chrome): 4,511-card Learn ${browseMs} ms; 20→40 rows ${pageMs} ms; English search ${searchMs} ms`)
 await click('Speak')
 await wait('한국어 뜻으로 영어 말하기')
 assert.equal(await js(`document.querySelectorAll('section[aria-label="승인 퀴즈"] li').length`),65)
 assert.ok(!(await js('document.body.innerText')).includes('검수 자료'))
+assert.equal(await has('쉬는 시간을 알리는 종소리를 얼마나 간절히 기다리는지 몰라.'),true)
+assert.equal(await has('또 뭐 있더라'),false)
 await click('학습 통계')
 await wait('그룹별 진도')
 await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true})
 assert.ok(await js('document.documentElement.scrollWidth<=innerWidth'))
 const check=await js(`(async()=>{const post=(url,access,cardId)=>fetch(url,{method:'POST',headers:{'content-type':'application/json','x-orange-access':access},body:JSON.stringify({cardId,mode:'free',transcript:'Hello there.'})});return [(await post('/api/dev-v2/coach','', 'FIX-C01')).status,(await post('/api/v2?action=coach','wrong','ON00608-review-1')).status,(await post('/api/v2?action=coach','synthetic-access-code-only','ON00069-review-1')).status,(await post('/api/v2?action=coach','synthetic-access-code-only','ON00608-review-1')).status]})()`)
 assert.deepEqual(check,[404,401,400,503])
-console.log('PASS production-built V1 regression, 65-card V2, phased legacy import/no-op, Blob backup, conflict rollback, groups, 390 px, gated AI and disabled fixture API')
+console.log('PASS V1 regression, 4,511/65 split, study-only persistence and Undo, group counts, old/new backup and rollback, 390px, API and fixture gates')
 } finally {ws?.close();child.kill();server.kill()}

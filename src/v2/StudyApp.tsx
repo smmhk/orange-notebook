@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
-import { activitySummary, browse, classify, dueCards, initialProgress, localDay } from './learning'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { activitySummary, browse, canStudy, classify, dueCards, eligible, initialProgress, localDay } from './learning'
 import type { Card, Catalog, Progress, ProgressMap, State } from './learning'
 import { ActivityLog } from './activity-log'
 import { Speaking } from './speaking'
-import approvedQuiz from '../../docs/onv2-02/quiz-approved.json'
 import { downloadBackupFile, downloadFixtureBackup, readFixtureBackup, restoreFixture } from './backup-file'
 
 
@@ -17,17 +16,15 @@ const titles = {
 } as const
 type StudyTab = keyof typeof titles
 
-export function StudyApp({db,saved,variant,catalog,groups,membership,startingProgress,reviewCardsSource=catalog.cards}: {
-  db:IDBDatabase; saved:ProgressMap; variant:'fixture'|'preview'|'release'; catalog:Catalog
+export function StudyApp({db,saved,variant,catalog,assessmentCatalog,groups,membership,startingProgress,reviewCardsSource=catalog.cards}: {
+  db:IDBDatabase; saved:ProgressMap; variant:'fixture'|'preview'|'release'; catalog:Catalog; assessmentCatalog:Catalog
   groups:readonly {id:string; labelKo:string}[]; membership:Readonly<Record<string,readonly string[]>>
   startingProgress:ProgressMap; reviewCardsSource?:readonly Card[]
 }) {
   const real = variant!=='fixture', release = variant==='release'
-  const quizCatalog: Catalog = {
-    groups: [],
-    cards:approvedQuiz.filter(card=>card.approvedForQuiz).map(card=>({...card,approval:'approved'}))
-  }
-  const lessons = [...new Set(catalog.cards.flatMap(card=>card.lessons))]
+  const studyCards = useMemo(() => catalog.cards.filter(card=>canStudy(card,!real)), [catalog,real])
+  const lessons = useMemo(() => [...new Set(studyCards.flatMap(card=>card.lessons))], [studyCards])
+  const assessmentIds = useMemo(() => new Set(assessmentCatalog.cards.map(card=>card.id)), [assessmentCatalog])
   const [progress, setProgress] = useState<ProgressMap>({ ...startingProgress, ...saved })
   const [tab, setTab] = useState<StudyTab>(release?'home':'learn')
   const main = useRef<HTMLElement>(null)
@@ -52,7 +49,6 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
   const [usedExpression,setUsedExpression] = useState('')
   const [session, setSession] = useState<{card: Card; review: boolean; quiz?: boolean}>()
   const [history, setHistory] = useState<Awaited<ReturnType<typeof developmentHistory>>>({attempts:[],rewards:[],legacyRewardKeys:[]})
-  const assessmentCatalog = real ? quizCatalog : catalog
   const due = dueCards(assessmentCatalog, progress, localDay(), !real)
   const v2Rewards = history.rewards.filter(reward=>reward.kind!=='legacy')
   const stats = activitySummary(assessmentCatalog, progress, history.attempts, v2Rewards, localDay(), !real)
@@ -88,6 +84,7 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
   }
 
   function openSession(card: Card, review: boolean, quiz = false) {
+    if (!eligible(card,!real) || !assessmentIds.has(card.id)) return
     focusScreen.current = true
     setSession({card, review, quiz})
   }
@@ -123,8 +120,31 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
   const reviewCards = tab === 'review' ? reviewCardsSource.filter(card =>
     (!group || membership[card.id]?.includes(group)) &&
     (card.expression + ' ' + card.meaning + ' ' + card.id).toLowerCase().includes(query.trim().toLowerCase())) : []
-  const groupCards = real && group ? catalog.cards.filter(card => membership[card.id]?.includes(group)) : catalog.cards
-  const buckets = browse({ ...catalog, cards: groupCards }, progress, { tab: tab === 'done' ? 'done' : 'learn', query, lesson: lesson || undefined, state: tab === 'learn' && state ? state : undefined, fixture: !real, preview: variant==='preview' })
+  const groupCards = useMemo(() => real && group ? studyCards.filter(card=>membership[card.id]?.includes(group)) : studyCards,
+    [real,group,studyCards,membership])
+  const learningTab = tab === 'done' ? 'done' : 'learn'
+  const buckets = useMemo(() => showCards ? browse({ ...catalog, cards: groupCards }, progress, {
+    tab:learningTab, query, lesson:lesson || undefined, state:learningTab === 'learn' && state ? state : undefined, fixture:!real,
+  }) : [], [showCards,catalog,groupCards,progress,learningTab,query,lesson,state,real])
+  const learningStats = useMemo(() => {
+    let known = 0
+    const groupCounts = new Map<string,{total:number; known:number; assessed:number; assessedKnown:number}>()
+    for (const card of studyCards) {
+      const done = Number(progress[card.id]?.state === 'known')
+      known += done
+      const id = membership[card.id]?.[0] ?? card.primaryGroupId
+      if (!id) continue
+      const counts = groupCounts.get(id) ?? {total:0,known:0,assessed:0,assessedKnown:0}
+      counts.total++
+      counts.known += done
+      if (assessmentIds.has(card.id)) {
+        counts.assessed++
+        counts.assessedKnown += done
+      }
+      groupCounts.set(id,counts)
+    }
+    return {known,total:studyCards.length,groupCounts}
+  }, [assessmentIds,membership,progress,studyCards])
 
   async function persist(id: string, value: Progress, previous?: Progress) {
     setBusy(true)
@@ -158,13 +178,15 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
 
   function change(card: Card, state: 'known' | 'learning') {
     const previous = progress[card.id] ?? initialProgress()
-    void persist(card.id, classify(card, previous, state, localDay(), !real, variant==='preview'), previous)
+    void persist(card.id, classify(card, previous, state, localDay(), !real), previous)
   }
 
   const shown = real ? buckets.slice(0, limit) : buckets
   const visibleCards = shown.flatMap(bucket => bucket.cards)
+  const visibleCount = buckets.reduce((total,bucket)=>total+bucket.cards.length,0)
   const selected = visibleCards.find(card => card.id === selectedId) ?? visibleCards[0]
-  const todayCard = catalog.cards.find(card => progress[card.id]?.state !== 'known')
+  const todayCard = studyCards.find(card => progress[card.id]?.state !== 'known')
+  const selectedCanAssess = selected && eligible(selected,!real) && assessmentIds.has(selected.id)
   const hasFilters = Boolean(query || group || lesson || state)
   const activeStudy = tab === 'learn' || tab === 'done'
   const tabButton = (target: StudyTab, label: string, pressed = tab === target) =>
@@ -217,7 +239,7 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
           <p className="notebook-expression" lang="en">{todayCard.expression}</p>
           <p className="notebook-meaning">{todayCard.meaning}</p>
         </>}
-        <p className="notebook-muted">{real ? '승인된 표현 '+quizCatalog.cards.length+'장 · ' : ''}오늘 복습 {due.length}장</p>
+        <p className="notebook-muted">{real ? '승인된 표현 '+assessmentCatalog.cards.length+'장 · 학습 표현 '+learningStats.total+'장 · ' : ''}오늘 복습 {due.length}장</p>
         <button className="notebook-primary" onClick={()=>navigate(due.length?'due':'learn')}>{due.length?'오늘 복습하기':'학습 시작'}</button>
       </section>
       {real && <section className="notebook-rule"><h2>말하기</h2><p>한국어 뜻을 보고 영어로 말해 보세요.</p><button onClick={()=>navigate('quiz')}>말하기 퀴즈</button></section>}
@@ -267,7 +289,7 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
         <h2>학습 진도</h2>
         <dl className="notebook-ratings">
           <div><dt>채점 대상 완료율</dt><dd>{stats.completionRate===null?'대상 없음':Math.round(stats.completionRate*100)+'% · '+stats.known+'/'+stats.total}</dd></div>
-          {variant==='preview' && <div><dt>개발 카탈로그 학습 완료</dt><dd>{catalog.cards.filter(card=>progress[card.id]?.state==='known').length}/{catalog.cards.length}</dd></div>}
+          <div><dt>전체 학습 완료율</dt><dd>{learningStats.total ? Math.round(learningStats.known/learningStats.total*100)+'% · '+learningStats.known+'/'+learningStats.total : '대상 없음'}</dd></div>
           <div><dt>연속 학습</dt><dd>{stats.streak}일</dd></div>
           <div><dt>장기 기억</dt><dd>{stats.longTerm}장</dd></div>
           <div><dt>말하기 성공률</dt><dd>{stats.speakingSuccessRate===null?'시도 없음':Math.round(stats.speakingSuccessRate*100)+'% · '+stats.speakingSuccesses+'/'+stats.speakingAttempts}</dd></div>
@@ -277,10 +299,8 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
           <summary>그룹별 진도</summary>
           <p>완료 수는 통계에서 카드마다 한 그룹에만 표시합니다.</p>
           <ul>{groups.map(group=>{
-            const members = catalog.cards.filter(card=>real?membership[card.id]?.[0]===group.id:card.primaryGroupId===group.id)
-            const approved = assessmentCatalog.cards.filter(card=>members.some(member=>member.id===card.id) && card.approval==='approved')
-            return <li key={group.id}>{group.labelKo} · 채점 대상 {approved.filter(card=>progress[card.id]?.state==='known').length}/{approved.length}
-              {variant==='preview' && ' · 개발 진도 '+members.filter(card=>progress[card.id]?.state==='known').length+'/'+members.length}</li>
+            const counts = learningStats.groupCounts.get(group.id)
+            return <li key={group.id}>{group.labelKo} · 학습 {counts?.known ?? 0}/{counts?.total ?? 0} · 채점 대상 {counts?.assessedKnown ?? 0}/{counts?.assessed ?? 0}</li>
           })}</ul>
         </details>
         {release && <p><span className="notebook-orange" aria-hidden="true" /> 누적 {rewardBreakdown}</p>}
@@ -290,8 +310,8 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
           <li key={reward.id}>{reward.day} · {reward.cardId} · {reward.kind==='review'?'복습 단계 '+((reward.stage??0)+1):'최초 말하기'}</li>)}</ul></details>
       </section>}
     {real && tab === 'quiz' && <section className="notebook-rule" aria-label="승인 퀴즈">
-      <p>승인된 표현 {quizCatalog.cards.length}장 중 연습할 한국어 뜻을 선택하세요.</p>
-      <ul className="notebook-index">{quizCatalog.cards.map(card=><li key={card.id}>
+      <p>승인된 표현 {assessmentCatalog.cards.length}장 중 연습할 한국어 뜻을 선택하세요.</p>
+      <ul className="notebook-index">{assessmentCatalog.cards.map(card=><li key={card.id}>
         <button onClick={() => openSession(card, false, true)}>{card.meaning}</button>
       </li>)}</ul>
     </section>}
@@ -356,7 +376,7 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
     </select></label>}
     </div>{hasFilters && <button onClick={clearFilters}>검색 및 필터 지우기</button>}</details>}
     {showCards && undo && <button disabled={busy} onClick={() => void persist(undo.id, undo.value)}>실행 취소</button>}
-    {showCards && <p role="status">{tab === 'done' ? '완료' : '학습'} 카드 {buckets.flatMap(bucket => bucket.cards).length}개</p>}
+    {showCards && <p role="status">{tab === 'done' ? '완료' : '학습'} 카드 {visibleCount}개</p>}
     {showCards && !selected && <section className="notebook-rule">
       <h2>{hasFilters ? '조건에 맞는 표현이 없습니다.' : tab === 'done' ? '아직 완료한 표현이 없습니다.' : '학습할 표현이 없습니다.'}</h2>
       {hasFilters ? <button onClick={clearFilters}>검색 및 필터 지우기</button> :
@@ -366,15 +386,20 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
       <article className="notebook-sheet" aria-label="선택한 표현">
         <h2 className="notebook-expression" ref={expressionHeading} tabIndex={-1} lang="en">{selected.expression}</h2>
         <p className="notebook-meaning">{selected.meaning}</p>
+        {!selectedCanAssess && <p className="notebook-muted">학습 전용 · 퀴즈 미승인 표현은 AI 상황 생성, 자동 채점·복습, 오렌지 지급 대상에서 제외됩니다.</p>}
+        {selected.quizHold && <p className="notebook-alert">퀴즈 보류 표현입니다. 의미와 쓰임은 문맥을 함께 확인하세요.</p>}
         <div className="notebook-actions">
-          <button className="notebook-primary" disabled={busy} onClick={() => openSession(selected, false)}>말하기 연습</button>
+          {selectedCanAssess && <button className="notebook-primary" disabled={busy} onClick={() => openSession(selected, false)}>말하기 연습</button>}
           {real && tab === 'learn' && (progress[selected.id]?.state ?? 'new') === 'new' &&
             <button disabled={busy} onClick={() => change(selected, 'learning')}>학습 시작</button>}
-          <button disabled={busy} onClick={() => change(selected, tab === 'learn' ? 'known' : 'learning')}>{tab === 'learn' ? '완료' : '다시 학습'}</button>
+          <button className={!selectedCanAssess ? 'notebook-primary' : undefined} disabled={busy} onClick={() => change(selected, tab === 'learn' ? 'known' : 'learning')}>{tab === 'learn' ? '완료' : '다시 학습'}</button>
         </div>
         <details key={selected.id} className="notebook-rule">
           <summary>원문 및 출처 · {selected.id}</summary>
-          <p lang="en">{selected.original}</p>
+                    <p>{selected.original}</p>
+          {selected.originalEnglish && <p lang="en">{selected.originalEnglish}</p>}
+          {selected.originalGloss && <p>기존 한국어 뜻 · {selected.originalGloss}</p>}
+          {selected.priorMeaning && <p>퀴즈 수정 전 학습 뜻 · {selected.priorMeaning}</p>}
           <p>{selected.sourceIds.join(', ')} · {selected.lessons.join(', ')}</p>
         </details>
         <button onClick={()=>{navigate('activity');setUsedExpression(selected.expression)}}>오늘 실제로 썼어요</button>

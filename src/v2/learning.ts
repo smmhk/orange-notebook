@@ -7,7 +7,8 @@ export const INTERVALS = [1, 3, 7, 14, 30] as const
 export type Card = {
   id: string; expression: string; meaning: string; original: string;
   sourceIds: readonly string[]; lessons: readonly string[]; primaryGroupId: string | null;
-  number?: string; approval: 'approved' | 'pending'; fixtureOnly?: boolean
+  number?: string; approval: 'approved' | 'pending'; fixtureOnly?: boolean; studyOnly?: boolean
+  originalEnglish?: string; originalGloss?: string; priorMeaning?: string; quizHold?: boolean
 }
 export type Group = { id: string; labelKo: string; approved: boolean }
 export type Catalog = { cards: readonly Card[]; groups: readonly Group[] }
@@ -38,7 +39,7 @@ export function localDay(date = new Date()): Day {
   return `${date.getFullYear()}-${two(date.getMonth()+1)}-${two(date.getDate())}`
 }
 export function eligible(card: Card, fixture = false): boolean {
-  return card.approval === 'approved' && (fixture || !card.fixtureOnly) && !!card.expression.trim() && !!card.meaning.trim()
+  return card.approval === 'approved' && !card.studyOnly && (fixture || !card.fixtureOnly) && !!card.expression.trim() && !!card.meaning.trim()
 }
 /** Release gate: no pending or fixture cards, valid IDs and approved group references. */
 export function validateRelease(catalog: Catalog): void {
@@ -55,11 +56,11 @@ export function validateRelease(catalog: Catalog): void {
   }
 }
 export type ProgressMap = Readonly<Record<string, Progress>>
-export type BrowseFilter = { tab: 'learn' | 'done'; query?: string; lesson?: string; state?: State; fixture?: boolean; preview?: boolean }
+export type BrowseFilter = { tab: 'learn' | 'done'; query?: string; lesson?: string; state?: State; fixture?: boolean }
 export type Bucket = { key: string; groupId: string | null; label: string; cards: Card[]; known: number; total: number }
 const normalize = (text: string) => text.normalize('NFKC').toLowerCase().replace(/[’‘]/g, "'").trim()
-function canStudy(card: Card, fixture = false, preview = false) {
-  return eligible(card, fixture) || preview && card.approval === 'pending' &&
+export function canStudy(card: Card, fixture = false) {
+  return eligible(card, fixture) || card.studyOnly === true && card.approval === 'pending' &&
     !card.fixtureOnly && !!card.expression.trim() && !!card.meaning.trim()
 }
 export function browse(catalog: Catalog, progress: ProgressMap, filter: BrowseFilter): Bucket[] {
@@ -67,7 +68,7 @@ export function browse(catalog: Catalog, progress: ProgressMap, filter: BrowseFi
   const all = new Map<string, Bucket>(), visible = new Map<string, Bucket>(), seen = new Set<string>()
   const term = normalize(filter.query ?? '')
   for (const card of catalog.cards) {
-    if (!canStudy(card, filter.fixture, filter.preview) || seen.has(card.id)) continue
+    if (!canStudy(card, filter.fixture) || seen.has(card.id)) continue
     seen.add(card.id)
     const g = card.primaryGroupId ? groups.get(card.primaryGroupId) : undefined
     const key = g ? `group:${g.id}` : `card:${card.id}`
@@ -82,11 +83,11 @@ export function browse(catalog: Catalog, progress: ProgressMap, filter: BrowseFi
   }
   return [...visible.values()].sort((a,b) => Number(b.groupId !== null) - Number(a.groupId !== null))
 }
-export function classify(card: Card, p: Progress, state: 'learning' | 'known', day: Day, fixture = false, preview = false): Progress {
-  if (!canStudy(card, fixture, preview)) throw new Error('Card is not eligible')
+export function classify(card: Card, p: Progress, state: 'learning' | 'known', day: Day, fixture = false): Progress {
+  if (!canStudy(card, fixture)) throw new Error('Card is not eligible')
   assertDay(day)
   if (p.state === state) return p
-  if (state === 'known') return { ...p, state, revision: p.revision + 1, stage: 0, nextReview: addDays(day, 1), lastStudyDay: day }
+  if (state === 'known') return { ...p, state, revision: p.revision + 1, stage: 0, nextReview: eligible(card, fixture) ? addDays(day, INTERVALS[0]) : null, lastStudyDay: day }
   return { ...p, state, revision: p.revision + 1, stage: 0, nextReview: null, lastStudyDay: day }
 }
 export function dueCards(catalog: Catalog, progress: ProgressMap, day: Day, fixture = false): Card[] {

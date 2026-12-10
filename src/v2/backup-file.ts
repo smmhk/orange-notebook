@@ -1,5 +1,9 @@
-import approvedQuiz from '../../docs/onv2-02/quiz-approved.json'
+import { assessmentIds, catalogVersion } from './catalog/catalog-manifest.json'
 import { backupFixture, restoreFixture } from './fixture-storage'
+
+const previousCatalogVersion = 'reviewed-v2-65'
+const releaseFormat = 'orange-notebook-v2'
+const approvedQuizIds = new Set(assessmentIds)
 
 async function digest(value: unknown) {
   const bytes = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value)))
@@ -35,7 +39,7 @@ export async function createBackupFile(snapshot: Snapshot, format: string) {
   const payload = { ...snapshot, recordings }
   return new Blob([JSON.stringify({
     format, schemaVersion: 2, exportedAt: new Date().toISOString(),
-    catalogVersion: 'reviewed-v2-65', counts:Object.fromEntries(Object.entries(payload).map(([k,v])=>[k,v.length])),
+    catalogVersion: format === releaseFormat ? catalogVersion : previousCatalogVersion, counts:Object.fromEntries(Object.entries(payload).map(([k,v])=>[k,v.length])),
     sha256:await digest(payload), snapshot:payload
   })], { type: 'application/json' })
 }
@@ -56,7 +60,7 @@ export async function readFixtureBackup(file: Blob, expectedFormat = 'orange-not
     throw new Error('Unsupported fixture backup')
   }
   if (data.schemaVersion === 2 && (typeof data.sha256 !== 'string' || data.sha256 !== await digest(data.snapshot) ||
-      !object(data.counts) || data.catalogVersion !== 'reviewed-v2-65')) throw new Error('Backup integrity verification failed')
+      !object(data.counts) || (data.catalogVersion !== previousCatalogVersion && !(expectedFormat === releaseFormat && data.catalogVersion === catalogVersion)))) throw new Error('Backup integrity verification failed')
   const snapshot: Snapshot = { recordings: [], progress: [], learning: [], attempts: [], rewards: [], realLifeUses: [], scenarios: [] }
   for (const name of ['recordings', 'progress', 'learning', 'attempts', 'rewards', 'realLifeUses', 'scenarios'] as const) {
     const rows = data.snapshot[name] ?? (data.schemaVersion === 1 && !['recordings','progress','learning'].includes(name) ? [] : undefined)
@@ -84,7 +88,7 @@ export async function readFixtureBackup(file: Blob, expectedFormat = 'orange-not
         }
         if ((name === 'attempts' || name === 'rewards') &&
             (value.id !== row.key || typeof value.cardId !== 'string' || !(expectedFormat === 'orange-notebook-v2-fixture' ? value.cardId.startsWith('FIX-') :
-              approvedQuiz.some(card=>card.approvedForQuiz && card.id===value.cardId)))) {
+              approvedQuizIds.has(value.cardId)))) {
           throw new Error('Invalid fixture history')
         }
         if (name === 'realLifeUses' && (row.key!==value.id || typeof value.day!=='string' ||

@@ -1,4 +1,4 @@
-import approvedQuiz from '../../docs/onv2-02/quiz-approved.json'
+import { assessmentIds } from './catalog/catalog-manifest.json'
 import { applyAttempt, localDay } from './learning'
 import type { Attempt, Card, Progress, Reward } from './learning'
 
@@ -232,7 +232,7 @@ export async function developmentHistory(db: IDBDatabase) {
     legacyRewardKeys: keys.result.flatMap((key,i)=>hasEarnedOrange(values.result[i])?[String(key)]:[]) }
 }
 
-const approvedQuizIds = new Set(approvedQuiz.filter(card=>card.approvedForQuiz).map(card=>card.id))
+const approvedQuizIds = new Set(assessmentIds)
 
 export async function saveDevelopmentAttempt(db: IDBDatabase, card: Card, shown: Progress, attempt: Attempt) {
   assertDevelopmentName(db.name)

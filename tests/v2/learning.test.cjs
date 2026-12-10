@@ -23,16 +23,11 @@ test('AT13 release blocks empty, pending and fixture catalogs',()=>{assert.throw
 test('calendar arithmetic across DST, year and leap day',()=>{assert.equal(core.addDays('2026-03-07',2),'2026-03-09');assert.equal(core.addDays('2026-12-31',1),'2027-01-01');assert.equal(core.addDays('2028-02-28',1),'2028-02-29');assert.throws(()=>core.addDays('2026-02-30',1))})
 test('statistics only eligible unique cards and valid attempts; no fake denominator',()=>{const card=c('FIX-C05'),old=p[card.id],a=attempt(card,old);const stats=core.statistics(catalog,p,[a,a,{...a,id:'err',outcome:'error'}],[],true);assert.equal(stats.total,5);assert.equal(stats.known,1);assert.equal(stats.speakingAttempts,1);assert.equal(stats.speakingSuccessRate,1);assert.equal(core.statistics(catalog,p,[],[]).completionRate,null)})
 
-test('pending review cards support isolated study without opening release or quiz gates', () => {
+test('an unmarked pending card remains outside learning and assessment', () => {
   const card = { ...catalog.cards[0], approval: 'pending', fixtureOnly: false, primaryGroupId: null }
   const preview = { cards: [card], groups: [] }
   assert.equal(core.browse(preview, {}, { tab: 'learn' }).length, 0)
-  assert.equal(core.browse(preview, {}, { tab: 'learn', preview: true, query: card.id }).length, 1)
   assert.throws(() => core.classify(card, core.initialProgress(), 'known', day))
-  const learned = core.classify(card, core.initialProgress(), 'known', day, false, true)
-  assert.equal(learned.state, 'known')
-  assert.equal(core.browse(preview, { [card.id]: learned }, { tab: 'done', preview: true }).length, 1)
-  assert.deepEqual(core.dueCards(preview, { [card.id]: learned }, core.addDays(day, 1)), [])
   assert.throws(() => core.validateRelease(preview))
 })
 
@@ -54,4 +49,20 @@ test('activity summary excludes pending cards and counts review milestones and u
   assert.equal(stats.longTerm,1)
   assert.equal(stats.streak,2)
   assert.equal(stats.oranges,1)
+})
+
+test('reviewed study-only cards save self-assessed state without any assessment effects', () => {
+  const card = {...c('FIX-C02'), id:'ON-test', approval:'pending', fixtureOnly:false, primaryGroupId:null, studyOnly:true}
+  const learning = { cards:[card], groups:[] }
+  const fresh = core.initialProgress()
+  assert.equal(core.browse(learning, {}, {tab:'learn', query:card.expression})[0]?.cards[0].id, card.id)
+  const learned = core.classify(card, fresh, 'known', day)
+  assert.deepEqual(learned, {...fresh,state:'known',revision:1,lastStudyDay:day})
+  const progress = {[card.id]:learned}
+  assert.equal(core.browse(learning, progress, {tab:'done', query:card.meaning}).length,1)
+  assert.deepEqual(core.dueCards(learning, {[card.id]:{...learned,nextReview:day}},day),[])
+  const result = core.applyAttempt(card, learned, attempt(card, learned), day, new Set(), new Set())
+  assert.deepEqual(result,{progress:learned,accepted:false,passed:false})
+  assert.equal(core.statistics(learning,progress,[],[]).total,0)
+  assert.throws(()=>core.validateRelease(learning))
 })

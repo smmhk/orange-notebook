@@ -80,6 +80,9 @@ test('release API fails closed, checks origin, token and approved cards', async 
   assert.equal((await handleReleaseCoaching(request({access:'wrong'}),env)).status,401)
   assert.equal((await handleReleaseCoaching(request({cardId:'FIX-C01'}),env)).status,400)
   assert.equal((await handleReleaseCoaching(request({cardId:'ON00069-review-1'}),env)).status,400)
+  for (const action of ['coach','scenario']) {
+    assert.equal((await handleReleaseCoaching(request({cardId:'ON00005-01',action}),env)).status,400)
+  }
   const original = globalThis.fetch
   try {
     globalThis.fetch = async (_,init) => {
