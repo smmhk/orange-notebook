@@ -63,6 +63,8 @@ My English Notebook은 매일 영어를 말하고 기록하는 Mandy의 개인 �
 
 시각 기준은 [UI-02 B 프로토타입](ui-02/index.html#b/home)이다. [데스크톱](ui-02/evidence/b-1440.png)과 [모바일](ui-02/evidence/b-390.png) 캡처는 승인된 시안의 근거다. 현재 제품 기능 기준은 feature/orange-note-v2의 e6bb7e4534959ba8aa0e00e2195ac2facf73b207이다.
 
+2026-12-10 Mandy의 디자인 사용자 인수 테스트가 **9/9 PASS**로 완료됐다. 승인 대상은 `d688cb7f859ad04fc4d95ac94743219219e21890`의 **B. My English Notebook**이며 추가 수정 요청은 없었다. [디자인 리뉴얼 완료 기록](UI_RENEWAL_COMPLETION.md)
+
 ## Colors
 
 - 종이색은 화면 바탕, 밝은 종이는 현재 읽거나 쓰는 영역, 옅은 녹색은 왼쪽 인덱스와 선택 상태에 쓴다.
