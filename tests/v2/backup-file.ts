@@ -1,0 +1,71 @@
+import { backupFixture, restoreFixture } from '../../src/v2/fixture-storage'
+
+type Snapshot = Awaited<ReturnType<typeof backupFixture>>
+
+function object(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
+}
+
+export async function downloadFixtureBackup(db: IDBDatabase) {
+  const snapshot = await backupFixture(db)
+  const recordings = await Promise.all(snapshot.recordings.map(async ({ key, value }) => {
+    if (!object(value) || !(value.audio instanceof Blob)) throw new Error('Invalid fixture audio')
+    const audio = value.audio
+    const base64 = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader()
+      reader.onload = () => resolve(String(reader.result).split(',')[1])
+      reader.onerror = () => reject(reader.error)
+      reader.readAsDataURL(audio)
+    })
+    return { key, value: { ...value, audio: { type: audio.type, base64 } } }
+  }))
+  const file = new Blob([JSON.stringify({
+    format: 'orange-note-v2-fixture', schemaVersion: 1, exportedAt: new Date().toISOString(),
+    snapshot: { ...snapshot, recordings }
+  })], { type: 'application/json' })
+  const url = URL.createObjectURL(file)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = 'orange-note-v2-fixture-backup.json'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+export async function readFixtureBackup(file: Blob): Promise<Snapshot> {
+  const data: unknown = JSON.parse(await file.text())
+  if (!object(data) || data.format !== 'orange-note-v2-fixture' || data.schemaVersion !== 1 || !object(data.snapshot)) {
+    throw new Error('Unsupported fixture backup')
+  }
+  const snapshot: Snapshot = { recordings: [], progress: [], learning: [] }
+  for (const name of ['recordings', 'progress', 'learning'] as const) {
+    const rows = data.snapshot[name]
+    if (!Array.isArray(rows)) throw new Error('Missing fixture store')
+    const keys = new Set<string>()
+    for (const row of rows) {
+      if (!object(row) || typeof row.key !== 'string' || !row.key || keys.has(row.key) || !object(row.value)) {
+        throw new Error('Invalid fixture record')
+      }
+      keys.add(row.key)
+      const value = row.value
+      if (name === 'recordings') {
+        const audio = value.audio
+        if (value.id !== row.key || !object(audio) || typeof audio.type !== 'string' ||
+            typeof audio.base64 !== 'string' || btoa(atob(audio.base64)) !== audio.base64) {
+          throw new Error('Invalid fixture audio')
+        }
+        const bytes = Uint8Array.from(atob(audio.base64), char => char.charCodeAt(0))
+        snapshot[name].push({ key: row.key, value: { ...value, audio: new Blob([bytes], { type: audio.type }) } })
+      } else {
+        if (name === 'learning' && (!['new', 'learning', 'known'].includes(String(value.state)) ||
+            !Number.isSafeInteger(value.stage) || !Number.isSafeInteger(value.revision) ||
+            !(value.nextReview === null || typeof value.nextReview === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value.nextReview)))) {
+          throw new Error('Invalid fixture learning progress')
+        }
+        snapshot[name].push({ key: row.key, value })
+      }
+    }
+  }
+  return snapshot
+}
+
+export { restoreFixture }
