@@ -31,3 +31,9 @@ entries.json은 5,081개 블록을, groups.json은 297개 그룹을 담고 있�
 ### 개별 언어 판정 후속분
 
 individual-verdicts.json에 ON00013–39 및 추가 4개 블록의 원문 구간별 판정과 G05–09, G11–12의 대체 가능성 근거를 기록했다. source-review.mjs의 자동 보류 분류와 별도로 실제로 읽은 범위다. 추가 매핑 5건은 current-mapping-decisions.json에 있으며 legacyId로 mapping-decisions.json에 우선 적용한다. 모호했던 974건 중 누적 24건 확정, 950건 보류다. 원래 한국어 뜻의 오류는 판정 사유에만 기록했다. 신규 퀴즈 승인은 0건이다. 재현 명령은 저장소 루트에서 `node docs/onv2-02/language-review.mjs`이다.
+
+### 원본 매핑 및 검수 진행 현황
+
+최신 매핑 상태표는 `mapping-status.json`이다. 최초 검토 대상 974장 중 62장의 canonical ID가 확정됐고 912장은 보류다. 원래 영문 및 한국어 뜻, 페이지·행 증거는 `mapping-decisions.json`과 후속 매핑 파일에 보존했다. `node docs/onv2-02/consolidate-mappings.mjs`로 원문·뜻 보존과 확정 ID 유일성을 검사하고 최신 표를 재생성할 수 있다.
+
+개별 언어 검토에는 `context-review-02.md`와 `context-review-03.md`의 판정도 포함한다. 후자의 ON00015 판정은 원문 줄과 별도 번역 초안을 함께 대조한 정정이다. 이후 로컬 모델의 개별 판정은 `local-language-verdicts.jsonl`에 기록하며 각 행은 검수 의견으로만 사용한다. 출처 일치, 언어 판정, 퀴즈 승인은 독립된 상태다.
