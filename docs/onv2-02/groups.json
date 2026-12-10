@@ -1,0 +1,6252 @@
+[
+  {
+    "id": "G01",
+    "label": "정신이 딴 데 가 있음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02911",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02941",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02942",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04729",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": "space out과 zone out은 주의가 흐트러지는 문맥에서 가까우나 somewhere else는 물리적 장소도 뜻한다. ON04729의 zooned는 철자 검토. 일괄 동의어 처리 보류.",
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G02",
+    "label": "평소의 너답지 않음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00019",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02940",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": "공통 목표는 You are not yourself. 복합 발화의 Are you okay?와 What got into you?는 각각 안부·놀람을 나타내므로 별도 정답 처리.",
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G03",
+    "label": "어떻게 말해야 할지 모르겠음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02751",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04053",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04242",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04740",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04741",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": "How should I put this?는 표현 선택을 망설이는 질문이다. 설명하기 어렵다는 진술과 관련 용법으로만 연결.",
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G04",
+    "label": "다시 설명하거나 표현하기",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01397",
+        "matched_expression": null
+      },
+      {
+        "id": "ON01606",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02752",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03044",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03490",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04243",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04933",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": "Let me put it this way는 재설명을 예고하고 In other words는 바꾸어 말한 내용을 도입한다. 같은 정답으로 합치지 않는다.",
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G05",
+    "label": "예상 밖의 상황·허를 찔림",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00078",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04770",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04771",
+        "matched_expression": null
+      },
+      {
+        "id": "ON05080",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "related_usage_reviewed",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G06",
+    "label": "말이 잘 통하고 사이가 좋음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00078",
+        "matched_expression": null
+      },
+      {
+        "id": "ON00345",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04097",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04657",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04658",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G07",
+    "label": "오랫동안 알고 지낸 사이",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00405",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03535",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03992",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04505",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04762",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G08",
+    "label": "누군가를 존경함",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00725",
+        "matched_expression": null
+      },
+      {
+        "id": "ON01375",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04240",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G09",
+    "label": "기대하거나 의지함",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02199",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02200",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02248",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G11",
+    "label": "잊고 훌훌 털어냄",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00028",
+        "matched_expression": null
+      },
+      {
+        "id": "ON00310",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02360",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02775",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G12",
+    "label": "처음부터 다시 시작함",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02949",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04348",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G13",
+    "label": "일이나 학업을 잠시 쉼",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00173",
+        "matched_expression": null
+      },
+      {
+        "id": "ON00174",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02944",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02945",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04724",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04761",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G14",
+    "label": "당연하게 여김",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00048",
+        "matched_expression": null
+      },
+      {
+        "id": "ON00974",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03567",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G15",
+    "label": "나중에 유용하게 쓰임",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON03602",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04655",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G16",
+    "label": "확인·확실히 하기",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00959",
+        "matched_expression": null
+      },
+      {
+        "id": "ON01982",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02214",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02215",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02840",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03503",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04619",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04652",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04946",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "related_usage_reviewed",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G18",
+    "label": "정중한 거절·사양",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01699",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04750",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G20",
+    "label": "이동 중·곧 도착",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01223",
+        "matched_expression": null
+      },
+      {
+        "id": "ON01382",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02489",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02727",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02781",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03500",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03947",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04395",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04703",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04704",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04708",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04713",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04994",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "related_usage_reviewed",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G21",
+    "label": "농담임",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00864",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02780",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04644",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G22",
+    "label": "화풀이·쏘아붙임",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00568",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02140",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02598",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04260",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04332",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "related_usage_reviewed",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G23",
+    "label": "선을 넘음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00476",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03818",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04743",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G25",
+    "label": "말처럼 쉽지 않음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01744",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04044",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04239",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04949",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G26",
+    "label": "마음에 들지 않거나 귀찮음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01079",
+        "matched_expression": null
+      },
+      {
+        "id": "ON01726",
+        "matched_expression": null
+      },
+      {
+        "id": "ON01727",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04125",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G27",
+    "label": "곧장 본론으로 들어감",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00164",
+        "matched_expression": null
+      },
+      {
+        "id": "ON00562",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G28",
+    "label": "일을 아주 잘해냄",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01576",
+        "matched_expression": null
+      },
+      {
+        "id": "ON01793",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02490",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04036",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04233",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G29",
+    "label": "계속 따라잡으려 함",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02207",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04827",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G30",
+    "label": "고생과 우여곡절을 겪음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01114",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02869",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02918",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02919",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03631",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04664",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04927",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G31",
+    "label": "결국 ~하게 됨",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01172",
+        "matched_expression": null
+      },
+      {
+        "id": "ON01297",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03561",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04667",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04943",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04954",
+        "matched_expression": null
+      },
+      {
+        "id": "ON05042",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G32",
+    "label": "용기를 내 위험을 감수함",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00266",
+        "matched_expression": null
+      },
+      {
+        "id": "ON01042",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03360",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04783",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G33",
+    "label": "맡은 일에 최선을 다함",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00289",
+        "matched_expression": null
+      },
+      {
+        "id": "ON00637",
+        "matched_expression": null
+      },
+      {
+        "id": "ON00638",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04269",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G34",
+    "label": "내 말 오해하지 마",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01011",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02301",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02757",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03784",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03939",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G35",
+    "label": "열심히 일함",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00048",
+        "matched_expression": null
+      },
+      {
+        "id": "ON00661",
+        "matched_expression": null
+      },
+      {
+        "id": "ON00662",
+        "matched_expression": null
+      },
+      {
+        "id": "ON00957",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04110",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04760",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G38",
+    "label": "누군가를 감동시키거나 놀라게 함",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00557",
+        "matched_expression": null
+      },
+      {
+        "id": "ON01033",
+        "matched_expression": null
+      },
+      {
+        "id": "ON01375",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G39",
+    "label": "잠깐 들름",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00294",
+        "matched_expression": null
+      },
+      {
+        "id": "ON01783",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02480",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03572",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04366",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04529",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G40",
+    "label": "우연히 마주침",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02000",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03456",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G42",
+    "label": "확실하게 말하거나 기록함",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01423",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02216",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03678",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04957",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G44",
+    "label": "한순간도 망설이지 않음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02747",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04775",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G45",
+    "label": "취향이나 좋아하는 분야",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00053",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02195",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02209",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02915",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04323",
+        "matched_expression": null
+      },
+      {
+        "id": "ON01415",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04072",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G46",
+    "label": "집까지 데려다 줌",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00399",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04232",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G47",
+    "label": "음식 계산을 나눔",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02134",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04945",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G49",
+    "label": "무슨 상관인지 반문함",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00794",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02185",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03831",
+        "matched_expression": null
+      },
+      {
+        "id": "ON05065",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G50",
+    "label": "기분이 나아짐",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON04057",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04832",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G52",
+    "label": "한 번 해보자",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01306",
+        "matched_expression": null
+      },
+      {
+        "id": "ON01385",
+        "matched_expression": null
+      },
+      {
+        "id": "ON00626",
+        "matched_expression": "go for it"
+      },
+      {
+        "id": "ON02586",
+        "matched_expression": "go for it"
+      },
+      {
+        "id": "ON03863",
+        "matched_expression": "go for it"
+      },
+      {
+        "id": "ON04679",
+        "matched_expression": "go for it"
+      },
+      {
+        "id": "ON04275",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G54",
+    "label": "감정이 북받쳐 목이 멤",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01739",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04723",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G55",
+    "label": "남의 말을 끊음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00411",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04246",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G57",
+    "label": "숙고하거나 다시 생각함",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02235",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02851",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03803",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G58",
+    "label": "그런 의도가 아니었음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02303",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03786",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G59",
+    "label": "어떤 일이 불편하거나 신경 쓰임",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02712",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04027",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04219",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04829",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04960",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G61",
+    "label": "할 수밖에 없음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00626",
+        "matched_expression": null
+      },
+      {
+        "id": "ON01559",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03251",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03590",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G63",
+    "label": "더할 나위 없이 좋음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00733",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03201",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03388",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G64",
+    "label": "무슨 일이 있어도",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00691",
+        "matched_expression": null
+      },
+      {
+        "id": "ON01349",
+        "matched_expression": null
+      },
+      {
+        "id": "ON01353",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G65",
+    "label": "부담 없이 편하게 지냄",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00461",
+        "matched_expression": null
+      },
+      {
+        "id": "ON01081",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02984",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G66",
+    "label": "기대를 저버림",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01230",
+        "matched_expression": null
+      },
+      {
+        "id": "ON01458",
+        "matched_expression": null
+      },
+      {
+        "id": "ON01557",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02554",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04431",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G67",
+    "label": "결정은 네 몫",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02962",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03515",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G68",
+    "label": "행동·말을 중단시키기",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00855",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02360",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03368",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03619",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04952",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02309",
+        "matched_expression": "shut up"
+      },
+      {
+        "id": "ON03889",
+        "matched_expression": "enough talking"
+      },
+      {
+        "id": "ON03892",
+        "matched_expression": "enough out of you / shut up"
+      },
+      {
+        "id": "ON04016",
+        "matched_expression": "enough for today"
+      },
+      {
+        "id": "ON04206",
+        "matched_expression": "enough for today"
+      }
+    ],
+    "sourceReview": "related_usage_reviewed",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G69",
+    "label": "오래 고민하지 말고 진행함",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00321",
+        "matched_expression": null
+      },
+      {
+        "id": "ON00626",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02586",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03863",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04679",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G70",
+    "label": "정리되지 않은 기분·상황에 갇힘",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01290",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02915",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G71",
+    "label": "운전 중 앞으로 끼어듦",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON04164",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04753",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G72",
+    "label": "물리적으로 부딪힘",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON04301",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04693",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G073",
+    "label": "사과하고 잘못을 만회함",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00025",
+        "matched_expression": "make it up to"
+      },
+      {
+        "id": "ON03198",
+        "matched_expression": "make it up for"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G074",
+    "label": "마음이 바뀜",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01180",
+        "matched_expression": "change my mind"
+      },
+      {
+        "id": "ON03125",
+        "matched_expression": "change your mind"
+      },
+      {
+        "id": "ON03660",
+        "matched_expression": "changing my mind"
+      },
+      {
+        "id": "ON03789",
+        "matched_expression": "change their mind"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G075",
+    "label": "너 제정신이야?",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01826",
+        "matched_expression": "got a screw loose"
+      },
+      {
+        "id": "ON01835",
+        "matched_expression": "got a screw loose"
+      },
+      {
+        "id": "ON02807",
+        "matched_expression": "out of your mind / are you insane"
+      },
+      {
+        "id": "ON03237",
+        "matched_expression": "out of your mind"
+      },
+      {
+        "id": "ON03238",
+        "matched_expression": "are you insane / are you nuts / out of your mind"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G076",
+    "label": "잠깐 얘기할 수 있어?",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02023",
+        "matched_expression": "see you for a moment"
+      },
+      {
+        "id": "ON02910",
+        "matched_expression": "have a word with you"
+      },
+      {
+        "id": "ON03447",
+        "matched_expression": "talk to you for a second"
+      },
+      {
+        "id": "ON03996",
+        "matched_expression": "talk to you for a sec"
+      },
+      {
+        "id": "ON04184",
+        "matched_expression": "talk to you for a sec"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G077",
+    "label": "무슨 일 있어?·뭐가 신경 쓰여?",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00923",
+        "matched_expression": "what's eating you"
+      },
+      {
+        "id": "ON01241",
+        "matched_expression": "what's eating you"
+      },
+      {
+        "id": "ON01273",
+        "matched_expression": "what's wrong"
+      },
+      {
+        "id": "ON01543",
+        "matched_expression": "what's the matter"
+      },
+      {
+        "id": "ON01887",
+        "matched_expression": "what's wrong"
+      },
+      {
+        "id": "ON01888",
+        "matched_expression": "what's wrong"
+      },
+      {
+        "id": "ON01993",
+        "matched_expression": "what's wrong"
+      },
+      {
+        "id": "ON02386",
+        "matched_expression": "what's wrong"
+      },
+      {
+        "id": "ON03393",
+        "matched_expression": "what's the matter"
+      },
+      {
+        "id": "ON03883",
+        "matched_expression": "what's eating you"
+      },
+      {
+        "id": "ON04112",
+        "matched_expression": "what's eating you"
+      },
+      {
+        "id": "ON04558",
+        "matched_expression": "what is wrong"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G078",
+    "label": "계속해·포기하지 마",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02003",
+        "matched_expression": "not give in"
+      },
+      {
+        "id": "ON02170",
+        "matched_expression": "keep going"
+      },
+      {
+        "id": "ON02612",
+        "matched_expression": "keep on going"
+      },
+      {
+        "id": "ON03023",
+        "matched_expression": "keep going"
+      },
+      {
+        "id": "ON03666",
+        "matched_expression": "not give in"
+      },
+      {
+        "id": "ON03794",
+        "matched_expression": "don't ever give up"
+      },
+      {
+        "id": "ON03836",
+        "matched_expression": "keep going"
+      },
+      {
+        "id": "ON04353",
+        "matched_expression": "keep going"
+      },
+      {
+        "id": "ON04683",
+        "matched_expression": "never quit"
+      },
+      {
+        "id": "ON04928",
+        "matched_expression": "never give up"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G079",
+    "label": "하나씩 차근차근",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02436",
+        "matched_expression": "step by step"
+      },
+      {
+        "id": "ON03860",
+        "matched_expression": "step by step"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G080",
+    "label": "그러고 보니 생각남",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02032",
+        "matched_expression": "come to think of it"
+      },
+      {
+        "id": "ON04444",
+        "matched_expression": "come to think of it"
+      },
+      {
+        "id": "ON04469",
+        "matched_expression": "come to think of it"
+      }
+    ],
+    "sourceReview": "related_usage_reviewed",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G081",
+    "label": "잘되다·잘 풀리다",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00740",
+        "matched_expression": "worked out fine"
+      },
+      {
+        "id": "ON02164",
+        "matched_expression": "things will work out"
+      },
+      {
+        "id": "ON03739",
+        "matched_expression": "things will work out"
+      },
+      {
+        "id": "ON03928",
+        "matched_expression": "didn't really work out"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G082",
+    "label": "기한·마감",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON03949",
+        "matched_expression": "got a deadline"
+      },
+      {
+        "id": "ON03950",
+        "matched_expression": "working to a deadline"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G083",
+    "label": "오랫동안 연락이 없거나 만나지 못함",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00675",
+        "matched_expression": "haven't seen you in"
+      },
+      {
+        "id": "ON03212",
+        "matched_expression": "haven't heard from"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G084",
+    "label": "사람에게 솔직하게 말함",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00557",
+        "matched_expression": "be honest with"
+      },
+      {
+        "id": "ON01827",
+        "matched_expression": "level with you / be honest with you"
+      },
+      {
+        "id": "ON03435",
+        "matched_expression": "be straight with / tell her the truth"
+      },
+      {
+        "id": "ON03638",
+        "matched_expression": "be straight with / tell her the truth"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G085",
+    "label": "누군가에게 영향을 받거나 영감을 받음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02640",
+        "matched_expression": "inspires me"
+      },
+      {
+        "id": "ON03961",
+        "matched_expression": "inspires me"
+      },
+      {
+        "id": "ON04047",
+        "matched_expression": "inspires me"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G086",
+    "label": "누군가를 응원하거나 격려함",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON03471",
+        "matched_expression": "i'm rooting for"
+      },
+      {
+        "id": "ON03792",
+        "matched_expression": "cheer you on"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G087",
+    "label": "~할 가치가 있음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00387",
+        "matched_expression": "worth it"
+      },
+      {
+        "id": "ON00816",
+        "matched_expression": "worth doing"
+      },
+      {
+        "id": "ON02526",
+        "matched_expression": "worth it"
+      },
+      {
+        "id": "ON03907",
+        "matched_expression": "worth it"
+      },
+      {
+        "id": "ON04002",
+        "matched_expression": "worth trying"
+      },
+      {
+        "id": "ON04004",
+        "matched_expression": "worth saving"
+      },
+      {
+        "id": "ON04193",
+        "matched_expression": "worth saving"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G088",
+    "label": "예전에 하곤 했음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00103",
+        "matched_expression": "i used to"
+      },
+      {
+        "id": "ON00805",
+        "matched_expression": "it used to be"
+      },
+      {
+        "id": "ON01493",
+        "matched_expression": "i used to"
+      },
+      {
+        "id": "ON02944",
+        "matched_expression": "i used to"
+      },
+      {
+        "id": "ON03494",
+        "matched_expression": "it used to be"
+      },
+      {
+        "id": "ON03768",
+        "matched_expression": "we used to"
+      },
+      {
+        "id": "ON04505",
+        "matched_expression": "i used to"
+      },
+      {
+        "id": "ON05047",
+        "matched_expression": "we used to"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G089",
+    "label": "내가 직접·혼자서 해냄",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02440",
+        "matched_expression": "by themselves"
+      },
+      {
+        "id": "ON02900",
+        "matched_expression": "on your own"
+      },
+      {
+        "id": "ON03004",
+        "matched_expression": "on your own"
+      },
+      {
+        "id": "ON03268",
+        "matched_expression": "on my own"
+      },
+      {
+        "id": "ON03862",
+        "matched_expression": "by themselves"
+      },
+      {
+        "id": "ON04340",
+        "matched_expression": "on your own"
+      },
+      {
+        "id": "ON04341",
+        "matched_expression": "on my own"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G090",
+    "label": "사진에 끼어들기",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02252",
+        "matched_expression": "photobomb / photobombed"
+      },
+      {
+        "id": "ON03580",
+        "matched_expression": "photobombed"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G091",
+    "label": "계산서·숙박비 청구",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02133",
+        "matched_expression": "added to your bill"
+      },
+      {
+        "id": "ON02240",
+        "matched_expression": "copy of the bill"
+      },
+      {
+        "id": "ON03808",
+        "matched_expression": "copy of the bill"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G092",
+    "label": "호텔 객실용품 요청",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02230",
+        "matched_expression": "complimentary toiletries / sent up to my room"
+      },
+      {
+        "id": "ON03797",
+        "matched_expression": "complimentary toiletries / sent up to my room"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G093",
+    "label": "다시 일어서다",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02003",
+        "matched_expression": "get back up"
+      },
+      {
+        "id": "ON03026",
+        "matched_expression": "pick yourself up"
+      },
+      {
+        "id": "ON03666",
+        "matched_expression": "get back up"
+      },
+      {
+        "id": "ON04355",
+        "matched_expression": "pick yourself up"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G094",
+    "label": "있는 그대로 받아들이다",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01873",
+        "matched_expression": "be yourself"
+      },
+      {
+        "id": "ON03454",
+        "matched_expression": "that's just who you are"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G095",
+    "label": "~의 의미가 크다",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON03087",
+        "matched_expression": "how much it means to"
+      },
+      {
+        "id": "ON03113",
+        "matched_expression": "how much that job meant to"
+      },
+      {
+        "id": "ON03650",
+        "matched_expression": "means a lot to"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G096",
+    "label": "상대방이 무슨 뜻인지 되묻기",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01774",
+        "matched_expression": "what are you talking about"
+      },
+      {
+        "id": "ON03606",
+        "matched_expression": "what do you mean"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G097",
+    "label": "창피함·굴욕감",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02396",
+        "matched_expression": "so humiliated"
+      },
+      {
+        "id": "ON03451",
+        "matched_expression": "it's embarrassing"
+      },
+      {
+        "id": "ON03994",
+        "matched_expression": "most humiliating"
+      },
+      {
+        "id": "ON04183",
+        "matched_expression": "most humiliating"
+      },
+      {
+        "id": "ON05049",
+        "matched_expression": "so humiliating"
+      }
+    ],
+    "sourceReview": "related_usage_reviewed",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G098",
+    "label": "늦지 않았다",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01424",
+        "matched_expression": "never gonna too late"
+      },
+      {
+        "id": "ON04046",
+        "matched_expression": "it's never too late"
+      },
+      {
+        "id": "ON04052",
+        "matched_expression": "it's never too late"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G099",
+    "label": "정해진 규칙을 어기지 않기",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01530",
+        "matched_expression": "against the rules"
+      },
+      {
+        "id": "ON02796",
+        "matched_expression": "follow the rules"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G100",
+    "label": "다시 본론 또는 하던 일로",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00339",
+        "matched_expression": "back to our top story"
+      },
+      {
+        "id": "ON03844",
+        "matched_expression": "let's get back to"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G101",
+    "label": "잠깐 멈추거나 기다리라는 말",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON03876",
+        "matched_expression": "hold it right there"
+      },
+      {
+        "id": "ON04708",
+        "matched_expression": "stay right there"
+      },
+      {
+        "id": "ON05009",
+        "matched_expression": "wait a minute"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G102",
+    "label": "옷을 입어 보다",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01788",
+        "matched_expression": "try them on"
+      },
+      {
+        "id": "ON04391",
+        "matched_expression": "try this on"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G103",
+    "label": "날 좋지 않게 보이게 함",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02491",
+        "matched_expression": "make me look bad"
+      },
+      {
+        "id": "ON04037",
+        "matched_expression": "make me look bad"
+      },
+      {
+        "id": "ON04234",
+        "matched_expression": "make me look bad"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G104",
+    "label": "즉시 또는 매우 짧은 시간 안에",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02257",
+        "matched_expression": "in no time"
+      },
+      {
+        "id": "ON02318",
+        "matched_expression": "in no time"
+      },
+      {
+        "id": "ON02437",
+        "matched_expression": "in no time"
+      },
+      {
+        "id": "ON03311",
+        "matched_expression": "right away"
+      },
+      {
+        "id": "ON03382",
+        "matched_expression": "right away"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G105",
+    "label": "거절당하다",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02166",
+        "matched_expression": "kept getting turned down"
+      },
+      {
+        "id": "ON03834",
+        "matched_expression": "kept getting turned down"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G106",
+    "label": "일에 몰두·집중하다",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00281",
+        "matched_expression": "focus on"
+      },
+      {
+        "id": "ON01446",
+        "matched_expression": "stay focused"
+      },
+      {
+        "id": "ON03023",
+        "matched_expression": "keep your focus"
+      },
+      {
+        "id": "ON04353",
+        "matched_expression": "keep your focus"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G107",
+    "label": "부담이 되거나 시간이 많이 걸림",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02697",
+        "matched_expression": "take up more of my time"
+      },
+      {
+        "id": "ON03984",
+        "matched_expression": "take up more of my time"
+      },
+      {
+        "id": "ON04173",
+        "matched_expression": "take up more of my time"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G108",
+    "label": "돌이켜 사과함",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00825",
+        "matched_expression": "owe you an apology"
+      },
+      {
+        "id": "ON01837",
+        "matched_expression": "sorry i had to"
+      },
+      {
+        "id": "ON03997",
+        "matched_expression": "wanted to apologize"
+      },
+      {
+        "id": "ON04187",
+        "matched_expression": "wanted to apologize"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G109",
+    "label": "문제를 해결하거나 방법을 찾음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01841",
+        "matched_expression": "figure it out"
+      },
+      {
+        "id": "ON03175",
+        "matched_expression": "figure this out"
+      },
+      {
+        "id": "ON03727",
+        "matched_expression": "figure this out"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G110",
+    "label": "속상함·상처받음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01449",
+        "matched_expression": "hurt my feelings"
+      },
+      {
+        "id": "ON03367",
+        "matched_expression": "feeling upset"
+      },
+      {
+        "id": "ON03787",
+        "matched_expression": "hurt my feelings"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G111",
+    "label": "말이 되는지 판단함",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01137",
+        "matched_expression": "makes total sense"
+      },
+      {
+        "id": "ON01943",
+        "matched_expression": "makes no sense / doesn't make sense"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G112",
+    "label": "결과적으로 ~로 드러남",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON04787",
+        "matched_expression": "as it turns out"
+      },
+      {
+        "id": "ON04943",
+        "matched_expression": "turn out to be"
+      },
+      {
+        "id": "ON04954",
+        "matched_expression": "turns out to be"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G113",
+    "label": "~이 다 떨어짐",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00353",
+        "matched_expression": "running out of"
+      },
+      {
+        "id": "ON03307",
+        "matched_expression": "run out of"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G114",
+    "label": "방해·제약을 받지 않음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01474",
+        "matched_expression": "stop me from"
+      },
+      {
+        "id": "ON02004",
+        "matched_expression": "hold you back"
+      },
+      {
+        "id": "ON03667",
+        "matched_expression": "hold you back"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G115",
+    "label": "무언가를 자랑스럽게 여김",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON03755",
+        "matched_expression": "take pride on"
+      },
+      {
+        "id": "ON04468",
+        "matched_expression": "proud of"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G116",
+    "label": "너무 당연해서 놀랄 것 없음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00425",
+        "matched_expression": "no wonder"
+      },
+      {
+        "id": "ON01807",
+        "matched_expression": "no wonder"
+      },
+      {
+        "id": "ON03774",
+        "matched_expression": "no wonder"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G117",
+    "label": "자신감을 갖고 믿음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02295",
+        "matched_expression": "believe in yourself"
+      },
+      {
+        "id": "ON03045",
+        "matched_expression": "believe in yourself"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G118",
+    "label": "다른 사람을 응원하지 않고 깎아내림",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON03915",
+        "matched_expression": "underestimated / pushed aside"
+      },
+      {
+        "id": "ON03921",
+        "matched_expression": "undermined / underestimated"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G119",
+    "label": "뭘 할지 결정하기 전에 물어봄",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00904",
+        "matched_expression": "why don't we"
+      },
+      {
+        "id": "ON01222",
+        "matched_expression": "shall we"
+      },
+      {
+        "id": "ON01787",
+        "matched_expression": "what do you say we"
+      },
+      {
+        "id": "ON01788",
+        "matched_expression": "what do you say we"
+      },
+      {
+        "id": "ON02645",
+        "matched_expression": "why don't we"
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G120",
+    "label": "여가에 무엇을 하는지·취미를 묻기",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00422",
+        "matched_expression": null
+      },
+      {
+        "id": "ON00423",
+        "matched_expression": null
+      },
+      {
+        "id": "ON00424",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03615",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G121",
+    "label": "사람을 무시하거나 퇴짜 놓음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00229",
+        "matched_expression": null
+      },
+      {
+        "id": "ON01838",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G122",
+    "label": "자기소개 요청",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON00465",
+        "matched_expression": null
+      },
+      {
+        "id": "ON00554",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G123",
+    "label": "상대방의 준비에 맞춰 시작",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01095",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04874",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "related_usage_reviewed",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G124",
+    "label": "아주 쉬운 일",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01463",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02785",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G125",
+    "label": "더는 못 참겠어",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01638",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02826",
+        "matched_expression": null
+      },
+      {
+        "id": "ON05017",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04721",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G126",
+    "label": "오늘은 여기까지",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01578",
+        "matched_expression": null
+      },
+      {
+        "id": "ON01657",
+        "matched_expression": null
+      },
+      {
+        "id": "ON02010",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04017",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04016",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04206",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G127",
+    "label": "상대 의견에 동의함",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01847",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03462",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G128",
+    "label": "의견 일치·공통 이해 확인",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01848",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03463",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "related_usage_reviewed",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G129",
+    "label": "되돌아보면",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON01998",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04367",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G130",
+    "label": "기분 나쁘게 받아들이지 말라는 말",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02302",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03785",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G131",
+    "label": "살이 조금 찜",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02432",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03857",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G132",
+    "label": "차로 집까지 태워 달라고 부탁",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02670",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03652",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G133",
+    "label": "왜 이런 대접을 받아야 해?",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02967",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04814",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G134",
+    "label": "깜빡할 뻔함",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON03018",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04464",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G135",
+    "label": "밖에 비가 쏟아짐",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON03902",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04136",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G136",
+    "label": "소외감을 느낌",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON03922",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03991",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G137",
+    "label": "표정에 감정이 다 드러남",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON04008",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04195",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G138",
+    "label": "아주 근소한 차이로 이김·짐",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON04033",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04227",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G139",
+    "label": "장래 희망을 묻기",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON04043",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04241",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G140",
+    "label": "원래 그런 거야·어쩔 수 없음",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON04496",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04991",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "pending_semantic_review",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G141",
+    "label": "비밀 유지·속마음 감추기",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON03189",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03584",
+        "matched_expression": null
+      },
+      {
+        "id": "ON04359",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "related_usage_reviewed",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G142",
+    "label": "먼저 가면 뒤따라감",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON03434",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03637",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "related_usage_reviewed",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "G143",
+    "label": "숙박에 대한 감사 인사",
+    "type": "의미·용법 후보",
+    "members": [
+      {
+        "id": "ON02243",
+        "matched_expression": null
+      },
+      {
+        "id": "ON03811",
+        "matched_expression": null
+      }
+    ],
+    "sourceReview": "related_usage_reviewed",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D001",
+    "label": "Where did you go to school?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00049",
+        "matched_expression": "Where did you go to school?"
+      },
+      {
+        "id": "ON04313",
+        "matched_expression": "Where did you go to school?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D002",
+    "label": "That’s not how it works",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00062",
+        "matched_expression": "That’s not how it works"
+      },
+      {
+        "id": "ON03136",
+        "matched_expression": "That’s not how it works"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D003",
+    "label": "You are just saying it",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00093",
+        "matched_expression": "You are just saying it"
+      },
+      {
+        "id": "ON00457",
+        "matched_expression": "You are just saying it"
+      },
+      {
+        "id": "ON02912",
+        "matched_expression": "You are just saying it"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D004",
+    "label": "Is acting something that you always wanted to do?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00108",
+        "matched_expression": "Is acting something that you always wanted to do?"
+      },
+      {
+        "id": "ON00111",
+        "matched_expression": "Is acting something that you always wanted to do?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D005",
+    "label": "Where do you think you are going?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00227",
+        "matched_expression": "Where do you think you are going?"
+      },
+      {
+        "id": "ON01941",
+        "matched_expression": "Where do you think you are going?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D006",
+    "label": "What do you think you are doing?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00228",
+        "matched_expression": "What do you think you are doing?"
+      },
+      {
+        "id": "ON01942",
+        "matched_expression": "What do you think you are doing?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D007",
+    "label": "I’m just doing my job",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00244",
+        "matched_expression": "I’m just doing my job"
+      },
+      {
+        "id": "ON00793",
+        "matched_expression": "I’m just doing my job"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D008",
+    "label": "Come over to my place tomorrow",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00293",
+        "matched_expression": "Come over to my place tomorrow"
+      },
+      {
+        "id": "ON03571",
+        "matched_expression": "Come over to my place tomorrow"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D009",
+    "label": "It’s never gonna get any better than this",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00320",
+        "matched_expression": "It’s never gonna get any better than this"
+      },
+      {
+        "id": "ON03016",
+        "matched_expression": "It’s never gonna get any better than this"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D010",
+    "label": "Please bring me a first aid kit",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00329",
+        "matched_expression": "Please bring me a first aid kit"
+      },
+      {
+        "id": "ON04647",
+        "matched_expression": "please bring me a first aid kit"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D011",
+    "label": "He was stabbed with a knife",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00330",
+        "matched_expression": "He was stabbed with a knife"
+      },
+      {
+        "id": "ON04648",
+        "matched_expression": "He was stabbed with a knife"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D012",
+    "label": "How could you tell on me?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00350",
+        "matched_expression": "How could you tell on me?"
+      },
+      {
+        "id": "ON03157",
+        "matched_expression": "? : How could you tell on me?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D013",
+    "label": "Where do you see yourself in ten years?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00377",
+        "matched_expression": "Where do you see yourself in ten years?"
+      },
+      {
+        "id": "ON04089",
+        "matched_expression": "Where do you see yourself in ten years?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D014",
+    "label": "You are not as old as I thought you were",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00380",
+        "matched_expression": "You are not as old as I thought you were"
+      },
+      {
+        "id": "ON04098",
+        "matched_expression": "You are not as old as I thought you were"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D015",
+    "label": "I didn’t quite catch that",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00420",
+        "matched_expression": "I didn’t quite catch that"
+      },
+      {
+        "id": "ON01115",
+        "matched_expression": "I didn’t quite catch that"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D016",
+    "label": "What do you do for fun?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00424",
+        "matched_expression": "What do you do for fun?"
+      },
+      {
+        "id": "ON03615",
+        "matched_expression": "What do you do for fun?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D017",
+    "label": "But what I do have are a very particular set of skills; skills I have acquired over a very long career; skills that make me a nightmare for people like you",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00498",
+        "matched_expression": "But what I do have are a very particular set of skills; skills I have acquired over a very long career; skills that make me a nightmare for people like you"
+      },
+      {
+        "id": "ON04896",
+        "matched_expression": "But what I do have are a very particular set of skills; skills I have acquired over a very long career; skills that make me a nightmare for people like you"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D018",
+    "label": "Let’s go for a ride!",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00521",
+        "matched_expression": "Let’s go for a ride!"
+      },
+      {
+        "id": "ON02080",
+        "matched_expression": "Let’s go for a ride"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D019",
+    "label": "I’m gonna level with you",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00558",
+        "matched_expression": "I’m gonna level with you"
+      },
+      {
+        "id": "ON01719",
+        "matched_expression": "I’m gonna level with you"
+      },
+      {
+        "id": "ON01827",
+        "matched_expression": "I’m gonna level with you"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D020",
+    "label": "How are you holding up?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00674",
+        "matched_expression": "How are you holding up?"
+      },
+      {
+        "id": "ON01904",
+        "matched_expression": "How are you holding up?"
+      },
+      {
+        "id": "ON03712",
+        "matched_expression": "How are you holding up?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D021",
+    "label": "I have no hard feelings for you",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00712",
+        "matched_expression": "I have no hard feelings for you"
+      },
+      {
+        "id": "ON03565",
+        "matched_expression": "I have no hard feelings for you"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D022",
+    "label": "What the hell’s going on?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00724",
+        "matched_expression": "What the hell’s going on?"
+      },
+      {
+        "id": "ON01430",
+        "matched_expression": "What the hell’s going on?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D023",
+    "label": "You are good for nothing",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00737",
+        "matched_expression": "You are good for nothing"
+      },
+      {
+        "id": "ON02993",
+        "matched_expression": "You are good for nothing"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D024",
+    "label": "~ I’m in the middle of something",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00877",
+        "matched_expression": "~ I’m in the middle of something"
+      },
+      {
+        "id": "ON02841",
+        "matched_expression": "I’m in the middle of something"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D025",
+    "label": "you can tear this tower apart brick by brick",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00910",
+        "matched_expression": "you can tear this tower apart brick by brick"
+      },
+      {
+        "id": "ON00937",
+        "matched_expression": "You can tear this tower apart, brick by brick"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D026",
+    "label": "I have got to get me one of these",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00946",
+        "matched_expression": "I have got to get me one of these"
+      },
+      {
+        "id": "ON02960",
+        "matched_expression": "I have got to get me one of these!"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D027",
+    "label": "So I got you one of those",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00947",
+        "matched_expression": "So I got you one of those"
+      },
+      {
+        "id": "ON02959",
+        "matched_expression": "So I got you one of those"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D028",
+    "label": "I totally lost track of time",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00982",
+        "matched_expression": "I totally lost track of time"
+      },
+      {
+        "id": "ON04969",
+        "matched_expression": "I totally lost track of time"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D029",
+    "label": "We haven’t got all day",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON00984",
+        "matched_expression": "We haven’t got all day"
+      },
+      {
+        "id": "ON04971",
+        "matched_expression": "We haven’t got all day"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D030",
+    "label": "please go easy on me",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01027",
+        "matched_expression": "please go easy on me"
+      },
+      {
+        "id": "ON04548",
+        "matched_expression": "please go easy on me"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D031",
+    "label": "Today I don’t feel like doing anything",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01079",
+        "matched_expression": "Today I don’t feel like doing anything"
+      },
+      {
+        "id": "ON01727",
+        "matched_expression": "Today I don’t feel like doing anything"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D032",
+    "label": "What are you here for?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01093",
+        "matched_expression": "What are you here for?"
+      },
+      {
+        "id": "ON02378",
+        "matched_expression": "What are you here for?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D033",
+    "label": "I didn’t see that coming!",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01098",
+        "matched_expression": "I didn’t see that coming!"
+      },
+      {
+        "id": "ON01951",
+        "matched_expression": "I didn’t see that coming"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D034",
+    "label": "It was the last thing I expected",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01099",
+        "matched_expression": "It was the last thing I expected"
+      },
+      {
+        "id": "ON05039",
+        "matched_expression": "It was the last thing I expected"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D035",
+    "label": "You can say that again!",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01144",
+        "matched_expression": "You can say that again!"
+      },
+      {
+        "id": "ON01880",
+        "matched_expression": "You can say that again"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D036",
+    "label": "And tomorrow her new book “ I am Malala” hits bookshelves",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01210",
+        "matched_expression": "And tomorrow her new book “ I am Malala” hits bookshelves"
+      },
+      {
+        "id": "ON02831",
+        "matched_expression": "And tomorrow her new book “ I am Malala” hits bookshelves"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D037",
+    "label": "follow in the footsteps of +sb",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01291",
+        "matched_expression": "follow in the footsteps of +sb"
+      },
+      {
+        "id": "ON03057",
+        "matched_expression": "follow in the footsteps of sb"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D038",
+    "label": "You can do anything you put your mind to",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01351",
+        "matched_expression": "You can do anything you put your mind to"
+      },
+      {
+        "id": "ON02096",
+        "matched_expression": "You can do anything you put your mind to"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D039",
+    "label": "On the way over here, I made a list of all the people who deserved to be thanked",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01382",
+        "matched_expression": "On the way over here, I made a list of all the people who deserved to be thanked"
+      },
+      {
+        "id": "ON04994",
+        "matched_expression": "~ : On the way over here, I made a list of all the people who deserved to be thanked"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D040",
+    "label": "I’ll give it a shake",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01384",
+        "matched_expression": "I’ll give it a shake"
+      },
+      {
+        "id": "ON04998",
+        "matched_expression": "I’ll give it a shake"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D041",
+    "label": "Let me put it this way",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01397",
+        "matched_expression": "Let me put it this way"
+      },
+      {
+        "id": "ON02752",
+        "matched_expression": "Let me put it this way"
+      },
+      {
+        "id": "ON03044",
+        "matched_expression": "Let me put it this way"
+      },
+      {
+        "id": "ON04243",
+        "matched_expression": "Let me put it this way"
+      },
+      {
+        "id": "ON04933",
+        "matched_expression": "Let me put it this way"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D042",
+    "label": "Everything that you have learned so far about the English language, you have learned with your eyes through textbooks",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01471",
+        "matched_expression": "Everything that you have learned so far about the English language, you have learned with your eyes through textbooks"
+      },
+      {
+        "id": "ON05031",
+        "matched_expression": "Everything that you have learned so far about the English language, you have learned with your eyes through textbooks"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D043",
+    "label": "I can’t help but feel a little guilty",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01559",
+        "matched_expression": "I can’t help but feel a little guilty"
+      },
+      {
+        "id": "ON03590",
+        "matched_expression": "I can’t help but feel a little guilty"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D044",
+    "label": "You were a great help",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01561",
+        "matched_expression": "You were a great help"
+      },
+      {
+        "id": "ON03592",
+        "matched_expression": "You were a great help"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D045",
+    "label": "Let’s call it a day",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01578",
+        "matched_expression": "Let’s call it a day"
+      },
+      {
+        "id": "ON02010",
+        "matched_expression": "Let’s call it a day!"
+      },
+      {
+        "id": "ON04017",
+        "matched_expression": "Let's call it a day"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D046",
+    "label": "Grit is passion and perseverance for very long term goals",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01591",
+        "matched_expression": "Grit is passion and perseverance for very long term goals"
+      },
+      {
+        "id": "ON03482",
+        "matched_expression": "Grit is passion and perseverance for very long-term goals"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D047",
+    "label": "Grit is sticking with your future, day in day out, not just for the week, not just for the month, but for years",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01593",
+        "matched_expression": "Grit is sticking with your future, day in day out, not just for the week, not just for the month, but for years"
+      },
+      {
+        "id": "ON03484",
+        "matched_expression": "Grit is sticking with your future, day in day out, not just for the week, not just for the month, but for years"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D048",
+    "label": "Grit is living life like it’s a marathon, not a sprint",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01595",
+        "matched_expression": "Grit is living life like it’s a marathon, not a sprint"
+      },
+      {
+        "id": "ON03485",
+        "matched_expression": "Grit is living life like it’s a marathon, not a sprint"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D049",
+    "label": "How do I keep them motivated for the long run?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01602",
+        "matched_expression": "How do I keep them motivated for the long run?"
+      },
+      {
+        "id": "ON03488",
+        "matched_expression": "How do I keep them motivated for the long run?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D050",
+    "label": "What I do know is that talent doesn’t make you gritty",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01604",
+        "matched_expression": "What I do know is that talent doesn’t make you gritty"
+      },
+      {
+        "id": "ON03489",
+        "matched_expression": "What I do know is that talent doesn’t make you gritty"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D051",
+    "label": "In other words, we need to be gritty about getting our kids grittier",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01606",
+        "matched_expression": "In other words, we need to be gritty about getting our kids grittier"
+      },
+      {
+        "id": "ON03490",
+        "matched_expression": "In other words, we need to be gritty about getting our kids grittier"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D052",
+    "label": "What grade are you in?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01624",
+        "matched_expression": "What grade are you in?"
+      },
+      {
+        "id": "ON02600",
+        "matched_expression": "What grade (are) you in?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D053",
+    "label": "I’ve had it up to here",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01638",
+        "matched_expression": "I’ve had it up to here"
+      },
+      {
+        "id": "ON05017",
+        "matched_expression": "I’ve had it up to here"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D054",
+    "label": "Do you believe that men and women can be just friends?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01641",
+        "matched_expression": "Do you believe that men and women can be just friends?"
+      },
+      {
+        "id": "ON03528",
+        "matched_expression": "Do you believe that men and women can be just friends?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D055",
+    "label": "I guess what I’m saying is no",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01644",
+        "matched_expression": "I guess what I’m saying is no"
+      },
+      {
+        "id": "ON03531",
+        "matched_expression": "I guess what I’m saying is no"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D056",
+    "label": "Of those guy friends, do you think any of them secretly like you?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01649",
+        "matched_expression": "Of those guy friends, do you think any of them secretly like you?"
+      },
+      {
+        "id": "ON03534",
+        "matched_expression": "Of those guy friends, do you think any of them secretly like you?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D057",
+    "label": "Would Dave hook up with you if you gave him the chance?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01651",
+        "matched_expression": "Would Dave hook up with you if you gave him the chance?"
+      },
+      {
+        "id": "ON03536",
+        "matched_expression": "Would Dave hook up with you if you gave him the chance?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D058",
+    "label": "So what you’re saying is men and women can’t be friends?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01653",
+        "matched_expression": "So what you’re saying is men and women can’t be friends?"
+      },
+      {
+        "id": "ON03537",
+        "matched_expression": "So what you’re saying is men and women can’t be friends?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D059",
+    "label": "That’s what I’m talking about",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01656",
+        "matched_expression": "That’s what I’m talking about"
+      },
+      {
+        "id": "ON02471",
+        "matched_expression": "That’s what I’m talking about!"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D060",
+    "label": "What are you waiting for?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01658",
+        "matched_expression": "What are you waiting for?"
+      },
+      {
+        "id": "ON03540",
+        "matched_expression": "What are you waiting for?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D061",
+    "label": "Don’t judge a book by its cover",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01712",
+        "matched_expression": "Don’t judge a book by its cover"
+      },
+      {
+        "id": "ON04944",
+        "matched_expression": "Don’t judge a book by its cover"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D062",
+    "label": "You can’t be too careful",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01818",
+        "matched_expression": "You can’t be too careful"
+      },
+      {
+        "id": "ON04492",
+        "matched_expression": "You can’t be too careful"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D063",
+    "label": "I’m gonna kick your ass",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01836",
+        "matched_expression": "I’m gonna kick your ass"
+      },
+      {
+        "id": "ON01900",
+        "matched_expression": "I’m gonna kick your ass"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D064",
+    "label": "Are you taking his side?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01845",
+        "matched_expression": "Are you taking his side?"
+      },
+      {
+        "id": "ON03461",
+        "matched_expression": "? : Are you taking his side?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D065",
+    "label": "I can’t argue with that",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01847",
+        "matched_expression": "I can’t argue with that"
+      },
+      {
+        "id": "ON03462",
+        "matched_expression": "I can’t argue with that?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D066",
+    "label": "I need to take a day off",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON01930",
+        "matched_expression": "I need to take a day off"
+      },
+      {
+        "id": "ON02880",
+        "matched_expression": "I need to take a day off"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D067",
+    "label": "Trust that you can get back up and not give in",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02003",
+        "matched_expression": "Trust that you can get back up and not give in"
+      },
+      {
+        "id": "ON03666",
+        "matched_expression": "Trust that you can get back up and not give in"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D068",
+    "label": "It’s about not letting anything hold you back",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02004",
+        "matched_expression": "It’s about not letting anything hold you back"
+      },
+      {
+        "id": "ON03667",
+        "matched_expression": "It’s about not letting anything hold you back"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D069",
+    "label": "Every cloud has a silver lining",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02090",
+        "matched_expression": "Every cloud has a silver lining"
+      },
+      {
+        "id": "ON03632",
+        "matched_expression": "Every cloud has a silver lining"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D070",
+    "label": "You are on the right track",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02163",
+        "matched_expression": "You are on the right track"
+      },
+      {
+        "id": "ON03738",
+        "matched_expression": "You are on the right track"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D071",
+    "label": "Things will work out for the best",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02164",
+        "matched_expression": "Things will work out for the best"
+      },
+      {
+        "id": "ON03739",
+        "matched_expression": "Things will work out for the best"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D072",
+    "label": "And I kept getting turned down",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02166",
+        "matched_expression": "And I kept getting turned down"
+      },
+      {
+        "id": "ON03834",
+        "matched_expression": "And I kept getting turned down"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D073",
+    "label": "But, the great ones aren’t the ones that don’t fail",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02170",
+        "matched_expression": "But, the great ones aren’t the ones that don’t fail"
+      },
+      {
+        "id": "ON03836",
+        "matched_expression": "But the great ones aren’t the ones that don’t fail"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D074",
+    "label": "I like the way you smile",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02191",
+        "matched_expression": "I like the way you smile"
+      },
+      {
+        "id": "ON02774",
+        "matched_expression": "I like the way you smile"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D075",
+    "label": "Could you have some complimentary toiletries sent up to my room?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02230",
+        "matched_expression": "Could you have some complimentary toiletries sent up to my room?"
+      },
+      {
+        "id": "ON03797",
+        "matched_expression": "Could you have some complimentary toiletries sent up to my room?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D076",
+    "label": "And I feel like I am forgetting something",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02231",
+        "matched_expression": "And I feel like I am forgetting something"
+      },
+      {
+        "id": "ON03798",
+        "matched_expression": "And I feel like I am forgetting something"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D077",
+    "label": "I love being in the country!",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02233",
+        "matched_expression": "I love being in the country!"
+      },
+      {
+        "id": "ON03799",
+        "matched_expression": "! : I love being in the country"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D078",
+    "label": "I wish I thought this through",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02235",
+        "matched_expression": "I wish I thought this through"
+      },
+      {
+        "id": "ON02851",
+        "matched_expression": "I wish I thought this through"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D079",
+    "label": "Not my first time in a hotel, my friend",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02237",
+        "matched_expression": "Not my first time in a hotel, my friend"
+      },
+      {
+        "id": "ON03805",
+        "matched_expression": "Not my first time in a hotel, my friend"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D080",
+    "label": "At least tell me where you hid it",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02239",
+        "matched_expression": "At least tell me where you hid it"
+      },
+      {
+        "id": "ON03807",
+        "matched_expression": "At least tell me where you hid it"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D081",
+    "label": "Thank you for a delightful stay",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02243",
+        "matched_expression": "Thank you for a delightful stay"
+      },
+      {
+        "id": "ON03811",
+        "matched_expression": "Thank you for a delightful stay"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D082",
+    "label": "I was terrible at auditioning",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02342",
+        "matched_expression": "I was terrible at auditioning"
+      },
+      {
+        "id": "ON03692",
+        "matched_expression": "I was terrible at auditioning"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D083",
+    "label": "I just had a physical",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02367",
+        "matched_expression": "I just had a physical"
+      },
+      {
+        "id": "ON03763",
+        "matched_expression": "I just had a physical"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D084",
+    "label": "The world of fashion today is more than just fashion?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02370",
+        "matched_expression": "The world of fashion today is more than just fashion?"
+      },
+      {
+        "id": "ON03767",
+        "matched_expression": "The world of fashion today is more than just fashion"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D085",
+    "label": "There are no borders anymore in fashion or in life",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02371",
+        "matched_expression": "There are no borders anymore in fashion or in life"
+      },
+      {
+        "id": "ON03768",
+        "matched_expression": "There are no borders anymore in fashion or in life"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D086",
+    "label": "She eats like a bird",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02434",
+        "matched_expression": "She eats like a bird"
+      },
+      {
+        "id": "ON03859",
+        "matched_expression": "She eats like a bird"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D087",
+    "label": "The first is to take things step by step",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02436",
+        "matched_expression": "The first is to take things step by step"
+      },
+      {
+        "id": "ON03860",
+        "matched_expression": "The first is to take things step by step"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D088",
+    "label": "I picked up coffee (while I was out",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02489",
+        "matched_expression": "I picked up coffee (while I was out"
+      },
+      {
+        "id": "ON04035",
+        "matched_expression": "I picked up coffee while I was out"
+      },
+      {
+        "id": "ON04230",
+        "matched_expression": "I picked up coffee while I was out"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D089",
+    "label": "Are you trying to make me look bad?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02491",
+        "matched_expression": "Are you trying to make me look bad?"
+      },
+      {
+        "id": "ON04037",
+        "matched_expression": "Are you trying to make me look bad?"
+      },
+      {
+        "id": "ON04234",
+        "matched_expression": "Are you trying to make me look bad?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D090",
+    "label": "Be a king in your mind but do the work of a servant",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02523",
+        "matched_expression": "Be a king in your mind but do the work of a servant"
+      },
+      {
+        "id": "ON03905",
+        "matched_expression": "Be a king in your mind but do the work of a servant"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D091",
+    "label": "With a purpose on a mission",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02524",
+        "matched_expression": "With a purpose on a mission"
+      },
+      {
+        "id": "ON03906",
+        "matched_expression": "With a purpose on a mission"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D092",
+    "label": "Let’s go over this one more time",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02558",
+        "matched_expression": "Let’s go over this one more time"
+      },
+      {
+        "id": "ON02804",
+        "matched_expression": "Let’s go over this one more time"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D093",
+    "label": "I pretty much believe in that",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02635",
+        "matched_expression": "I pretty much believe in that"
+      },
+      {
+        "id": "ON03959",
+        "matched_expression": "I pretty much believe in that"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D094",
+    "label": "Success is failing over and over again without losing enthusiasm",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02635",
+        "matched_expression": "Success is failing over and over again without losing enthusiasm"
+      },
+      {
+        "id": "ON03959",
+        "matched_expression": "Success is failing over and over again without losing enthusiasm"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D095",
+    "label": "You need those moments of struggle in order to come back up, realizing that, hey, if I\ncome out of this I’m actually stronger",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02636",
+        "matched_expression": "You need those moments of struggle in order to come back up, realizing that, hey, if I\ncome out of this I’m actually stronger"
+      },
+      {
+        "id": "ON03960",
+        "matched_expression": "You need those moments of struggle in order to come back up, realizing that, hey, if I come out of this I’m actually stronger"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D096",
+    "label": "It looks great on you",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02649",
+        "matched_expression": "It looks great on you"
+      },
+      {
+        "id": "ON02805",
+        "matched_expression": "It looks great on you"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D097",
+    "label": "I believe that is an absolute necessity",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02696",
+        "matched_expression": "I believe that is an absolute necessity"
+      },
+      {
+        "id": "ON03983",
+        "matched_expression": "I believe that is an absolute necessity"
+      },
+      {
+        "id": "ON04172",
+        "matched_expression": "I believe that is an absolute necessity"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D098",
+    "label": "I have a really bad feeling about this",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02702",
+        "matched_expression": "I have a really bad feeling about this"
+      },
+      {
+        "id": "ON04019",
+        "matched_expression": "I have a really bad feeling about this"
+      },
+      {
+        "id": "ON04209",
+        "matched_expression": "I have a really bad feeling about this"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D099",
+    "label": "the right thing to do",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02704",
+        "matched_expression": "the right thing to do"
+      },
+      {
+        "id": "ON04210",
+        "matched_expression": "the right thing to do"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D100",
+    "label": "Nobody ever thinks clearly at the airport",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02706",
+        "matched_expression": "Nobody ever thinks clearly at the airport"
+      },
+      {
+        "id": "ON04020",
+        "matched_expression": "Nobody ever thinks clearly at the airport"
+      },
+      {
+        "id": "ON04212",
+        "matched_expression": "Nobody ever thinks clearly at the airport"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D101",
+    "label": "So we should just trust the decision we already made",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02706",
+        "matched_expression": "So we should just trust the decision we already made"
+      },
+      {
+        "id": "ON04020",
+        "matched_expression": "So we should just trust the decision we already made"
+      },
+      {
+        "id": "ON04212",
+        "matched_expression": "So we should just trust the decision we already made"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D102",
+    "label": "Let’s start our lives right now today",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02708",
+        "matched_expression": "Let’s start our lives right now today"
+      },
+      {
+        "id": "ON04022",
+        "matched_expression": "Let’s start our lives right now, today"
+      },
+      {
+        "id": "ON04214",
+        "matched_expression": "Let’s start our lives right now today"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D103",
+    "label": "You wanna do something great Jack?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02708",
+        "matched_expression": "You wanna do something great Jack?"
+      },
+      {
+        "id": "ON04022",
+        "matched_expression": "You wanna do something great, Jack?"
+      },
+      {
+        "id": "ON04214",
+        "matched_expression": "You wanna do something great Jack?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D104",
+    "label": "I have no idea what this life is gonna look like",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02709",
+        "matched_expression": "I have no idea what this life is gonna look like"
+      },
+      {
+        "id": "ON04023",
+        "matched_expression": "I have no idea what this life is gonna look like"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D105",
+    "label": "The plan doesn’t make us great, Jack",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02710",
+        "matched_expression": "The plan doesn’t make us great, Jack"
+      },
+      {
+        "id": "ON04024",
+        "matched_expression": "The plan doesn’t make us great, Jack"
+      },
+      {
+        "id": "ON04216",
+        "matched_expression": "The plan doesn’t make us great, Jack"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D106",
+    "label": "What we have together, that’s what makes us great",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02710",
+        "matched_expression": "What we have together, that’s what makes us great"
+      },
+      {
+        "id": "ON04024",
+        "matched_expression": "What we have together, that’s what makes us great"
+      },
+      {
+        "id": "ON04216",
+        "matched_expression": "What we have together, that’s what makes us great"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D107",
+    "label": "A hundred years couldn’t change that",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02711",
+        "matched_expression": "A hundred years couldn’t change that"
+      },
+      {
+        "id": "ON04025",
+        "matched_expression": "A hundred years couldn’t change that"
+      },
+      {
+        "id": "ON04218",
+        "matched_expression": "A hundred years couldn’t change that"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D108",
+    "label": "And one year in London is not gonna change that",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02711",
+        "matched_expression": "And one year in London is not gonna change that"
+      },
+      {
+        "id": "ON04025",
+        "matched_expression": "And one year in London is not gonna change that"
+      },
+      {
+        "id": "ON04218",
+        "matched_expression": "And one year in London is not gonna change that"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D109",
+    "label": "But that doesn’t seem to bother you",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02712",
+        "matched_expression": "But that doesn’t seem to bother you"
+      },
+      {
+        "id": "ON04027",
+        "matched_expression": "But that doesn’t seem to bother you"
+      },
+      {
+        "id": "ON04219",
+        "matched_expression": "But that doesn't seem to bother you"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D110",
+    "label": "How should I put this?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02751",
+        "matched_expression": "How should I put this?"
+      },
+      {
+        "id": "ON04053",
+        "matched_expression": "How should I put this?"
+      },
+      {
+        "id": "ON04242",
+        "matched_expression": "? : How should I put this"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D111",
+    "label": "I’ll get back to you later",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02753",
+        "matched_expression": "I’ll get back to you later"
+      },
+      {
+        "id": "ON04054",
+        "matched_expression": "I’ll get back to you later"
+      },
+      {
+        "id": "ON04244",
+        "matched_expression": "I’ll get back to you (later"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D112",
+    "label": "Last night, I didn’t sleep",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02764",
+        "matched_expression": "Last night, I didn’t sleep"
+      },
+      {
+        "id": "ON04636",
+        "matched_expression": "Last night, I didn’t sleep"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D113",
+    "label": "Today isn’t just any other day",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02766",
+        "matched_expression": "Today isn’t just any other day"
+      },
+      {
+        "id": "ON04637",
+        "matched_expression": "Today isn’t just any other day"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D114",
+    "label": "Are you out of your mind?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02807",
+        "matched_expression": "Are you out of your mind?"
+      },
+      {
+        "id": "ON03237",
+        "matched_expression": "Are you out of your mind?"
+      },
+      {
+        "id": "ON03238",
+        "matched_expression": "Are you out of your mind?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D115",
+    "label": "You know, I gotta say",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02814",
+        "matched_expression": "You know, I gotta say"
+      },
+      {
+        "id": "ON02843",
+        "matched_expression": "you know, I gotta say"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D116",
+    "label": "I got a paper-cut",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02818",
+        "matched_expression": "I got a paper-cut"
+      },
+      {
+        "id": "ON04598",
+        "matched_expression": "I got a paper cut"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D117",
+    "label": "I put on a little weight",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02849",
+        "matched_expression": "I put on a little weight"
+      },
+      {
+        "id": "ON03857",
+        "matched_expression": "I put on a little weight"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D118",
+    "label": "I don’t know what got into me",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02896",
+        "matched_expression": "I don’t know what got into me"
+      },
+      {
+        "id": "ON03108",
+        "matched_expression": "I don’t know what got into me"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D119",
+    "label": "You don’t think I deserve a raise by now?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02966",
+        "matched_expression": "You don’t think I deserve a raise by now?"
+      },
+      {
+        "id": "ON04813",
+        "matched_expression": "? : You don’t think I deserve a raise by now?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D120",
+    "label": "What the hell you got attitude about?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON02996",
+        "matched_expression": "What the hell you got attitude about?"
+      },
+      {
+        "id": "ON04331",
+        "matched_expression": "? : What the hell you got attitude about?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D121",
+    "label": "Was he ever dressed like this?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03006",
+        "matched_expression": "Was he ever dressed like this?"
+      },
+      {
+        "id": "ON04343",
+        "matched_expression": "? : Was he ever dressed like this?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D122",
+    "label": "You just keep going, keep your focus, and avoid the distractions",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03023",
+        "matched_expression": "You just keep going, keep your focus, and avoid the distractions"
+      },
+      {
+        "id": "ON04353",
+        "matched_expression": "You just keep going, keep your focus, and avoid the distractions"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D123",
+    "label": "At times, you may fall flat on your face",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03025",
+        "matched_expression": "At times, you may fall flat on your face"
+      },
+      {
+        "id": "ON04354",
+        "matched_expression": "At times, you may fall flat on your face"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D124",
+    "label": "But technically, that’s still moving forward",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03025",
+        "matched_expression": "But technically, that’s still moving forward"
+      },
+      {
+        "id": "ON04354",
+        "matched_expression": "But, technically, that’s still moving forward"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D125",
+    "label": "The point is, all dreams are within reach",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03030",
+        "matched_expression": "The point is, all dreams are within reach"
+      },
+      {
+        "id": "ON04356",
+        "matched_expression": "The point is, all dreams are within reach"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D126",
+    "label": "And I work like a dog day and night, living off of coffee from a pot none of you wanna touch!",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03254",
+        "matched_expression": "And I work like a dog day and night, living off of coffee from a pot none of you wanna touch!"
+      },
+      {
+        "id": "ON03612",
+        "matched_expression": "And I work like a dog day and night, living off of coffee from a pot none of you wanna touch"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D127",
+    "label": "go out on a limb",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03360",
+        "matched_expression": "go out on a limb"
+      },
+      {
+        "id": "ON04783",
+        "matched_expression": "go out on a limb"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D128",
+    "label": "Why? why would you do that?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03437",
+        "matched_expression": "Why? why would you do that?"
+      },
+      {
+        "id": "ON03639",
+        "matched_expression": "Why? why would you do that?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D129",
+    "label": "If it’s any consolation, you look great",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03577",
+        "matched_expression": "If it’s any consolation, you look great"
+      },
+      {
+        "id": "ON04458",
+        "matched_expression": "If it’s any consolation, you look great"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D130",
+    "label": "That’s all I have to say about that",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03709",
+        "matched_expression": "That’s all I have to say about that"
+      },
+      {
+        "id": "ON04627",
+        "matched_expression": "That’s all I have to say about that"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D131",
+    "label": "You’re stepping over a line",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03818",
+        "matched_expression": "You’re stepping over a line"
+      },
+      {
+        "id": "ON04743",
+        "matched_expression": "You’re stepping over a line"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D132",
+    "label": "Is there something on your mind?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03884",
+        "matched_expression": "Is there something on your mind?"
+      },
+      {
+        "id": "ON04113",
+        "matched_expression": "Is there something on your mind?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D133",
+    "label": "He transformed the pain of his tormented life into ecstatic beauty",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03885",
+        "matched_expression": "He transformed the pain of his tormented life into ecstatic beauty"
+      },
+      {
+        "id": "ON04117",
+        "matched_expression": "He transformed the pain of his tormented life into ecstatic beauty"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D134",
+    "label": "Pain is easy to portray, but to use your passion and pain to portray the ecstasy and joy and magnificence of our world, no one had ever done it before",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03886",
+        "matched_expression": "Pain is easy to portray, but to use your passion and pain to portray the ecstasy and joy and magnificence of our world, no one had ever done it before"
+      },
+      {
+        "id": "ON04118",
+        "matched_expression": "Pain is easy to portray, but to use your passion and pain to portray the ecstasy and joy and magnificence of our world, no one had ever done it before"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D135",
+    "label": "It’s a little rainy now",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03901",
+        "matched_expression": "It’s a little rainy now"
+      },
+      {
+        "id": "ON04134",
+        "matched_expression": "It’s a little rainy now"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D136",
+    "label": "It has cleared up a lot",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03903",
+        "matched_expression": "It has cleared up a lot"
+      },
+      {
+        "id": "ON04137",
+        "matched_expression": "It has cleared up a lot"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D137",
+    "label": "It was like the end of the world",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03980",
+        "matched_expression": "It was like the end of the world"
+      },
+      {
+        "id": "ON04166",
+        "matched_expression": "It was like the end of the world"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D138",
+    "label": "I push people beyond what’s expected of them",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03983",
+        "matched_expression": "I push people beyond what’s expected of them"
+      },
+      {
+        "id": "ON04172",
+        "matched_expression": "I push people beyond what’s expected of them"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D139",
+    "label": "I wanna be one of my greats",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03984",
+        "matched_expression": "I wanna be one of my greats"
+      },
+      {
+        "id": "ON04173",
+        "matched_expression": "I wanna be one of my greats"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D140",
+    "label": "And this is why I don’t think that we should be together",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03985",
+        "matched_expression": "And this is why I don’t think that we should be together"
+      },
+      {
+        "id": "ON04174",
+        "matched_expression": "And this is why I don’t think that we should be together"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D141",
+    "label": "Um, I have a confession to make",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03989",
+        "matched_expression": "Um, I have a confession to make"
+      },
+      {
+        "id": "ON04179",
+        "matched_expression": "Um, I have a confession to make"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D142",
+    "label": "There’s nothing you can say",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03994",
+        "matched_expression": "There’s nothing you can say"
+      },
+      {
+        "id": "ON04183",
+        "matched_expression": "There’s nothing you can say"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D143",
+    "label": "I just really wanted to apologize again and also show you something I think you’ll find very exciting",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03997",
+        "matched_expression": "I just really wanted to apologize again and also show you something I think you’ll find very exciting"
+      },
+      {
+        "id": "ON04187",
+        "matched_expression": "I just really wanted to apologize again and also show you something I think you’ll find very exciting"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D144",
+    "label": "Anyway, I was looking through it and I found “Science Boy”",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON03999",
+        "matched_expression": "Anyway, I was looking through it and I found “Science Boy”"
+      },
+      {
+        "id": "ON04188",
+        "matched_expression": "Anyway, I was looking through it and I found “Science Boy”"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D145",
+    "label": "I never thought I would see this again",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04000",
+        "matched_expression": "I never thought I would see this again"
+      },
+      {
+        "id": "ON04190",
+        "matched_expression": "I never thought I would see this again"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D146",
+    "label": "What made you save it all these years?",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04001",
+        "matched_expression": "What made you save it all these years?"
+      },
+      {
+        "id": "ON04192",
+        "matched_expression": "What made you save it all these years?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D147",
+    "label": "You really thought “Science Boy” was worth saving",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04004",
+        "matched_expression": "You really thought “Science Boy” was worth saving"
+      },
+      {
+        "id": "ON04193",
+        "matched_expression": "You really thought “Science Boy” was worth saving?"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D148",
+    "label": "It’s written all over your face",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04008",
+        "matched_expression": "It’s written all over your face"
+      },
+      {
+        "id": "ON04195",
+        "matched_expression": "It’s written all over your face"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D149",
+    "label": "You can buy knock-offs there",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04009",
+        "matched_expression": "You can buy knock-offs there"
+      },
+      {
+        "id": "ON04196",
+        "matched_expression": "You can buy knock-offs there"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D150",
+    "label": "I can listen to this all night",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04014",
+        "matched_expression": "I can listen to this all night"
+      },
+      {
+        "id": "ON04204",
+        "matched_expression": "I can listen to this all night"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D151",
+    "label": "After 13 years of marriage, we’re still unbelievably in love",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04028",
+        "matched_expression": "After 13 years of marriage, we’re still unbelievably in love"
+      },
+      {
+        "id": "ON04220",
+        "matched_expression": "After 13 years of marriage, we’re still unbelievably in love"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D152",
+    "label": "Not all the time, but definitely on special occasions",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04029",
+        "matched_expression": "Not all the time, but definitely on special occasions"
+      },
+      {
+        "id": "ON04222",
+        "matched_expression": "Not all the time, but definitely on special occasions"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D153",
+    "label": "You see, you’re a better person than I am, and it made me a better person to be around you",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04030",
+        "matched_expression": "You see, you’re a better person than I am, and it made me a better person to be around you"
+      },
+      {
+        "id": "ON04223",
+        "matched_expression": "You see, you're a better person than I am, and it made me a better person to be around you"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D154",
+    "label": "My body clock just woke me up early",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04031",
+        "matched_expression": "My body clock just woke me up early"
+      },
+      {
+        "id": "ON04225",
+        "matched_expression": "My body clock just woke me up early"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D155",
+    "label": "We won by a hair",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04033",
+        "matched_expression": "We won by a hair"
+      },
+      {
+        "id": "ON04227",
+        "matched_expression": "We won by a hair"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D156",
+    "label": "Yeah, you’re gonna knock it out of the park",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04036",
+        "matched_expression": "Yeah, you’re gonna knock it out of the park"
+      },
+      {
+        "id": "ON04233",
+        "matched_expression": "Yeah, you’re gonna knock it out of the park"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D157",
+    "label": "Everybody thinks that ballet is a very short career and I really thought that I was going to be finished in my 20’s",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04039",
+        "matched_expression": "Everybody thinks that ballet is a very short career and I really thought that I was going to be finished in my 20’s"
+      },
+      {
+        "id": "ON04236",
+        "matched_expression": "Everybody thinks that ballet is a very short career and I really thought that I was going to be finished in my 20’s"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D158",
+    "label": "Apparently people think I’m unusual",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04041",
+        "matched_expression": "Apparently people think I’m unusual"
+      },
+      {
+        "id": "ON04238",
+        "matched_expression": "Apparently people think I’m unusual"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D159",
+    "label": "It’s a lot harder than it looks",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04044",
+        "matched_expression": "It’s a lot harder than it looks"
+      },
+      {
+        "id": "ON04239",
+        "matched_expression": "It’s a lot harder than it looks"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D160",
+    "label": "take N to the next level",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04074",
+        "matched_expression": "take N to the next level"
+      },
+      {
+        "id": "ON04789",
+        "matched_expression": "take N to the next level"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D161",
+    "label": "He is a man of few words",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04310",
+        "matched_expression": "He is a man of few words"
+      },
+      {
+        "id": "ON04710",
+        "matched_expression": "He is a man of few words"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D162",
+    "label": "Well, over the years, I’ve had hundreds of jobs",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04439",
+        "matched_expression": "Well, over the years, I’ve had hundreds of jobs"
+      },
+      {
+        "id": "ON04465",
+        "matched_expression": "Well, over the years, I’ve had hundreds of jobs"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D163",
+    "label": "There was a time you had this actor on and he was promoting a movie",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04444",
+        "matched_expression": "There was a time you had this actor on and he was promoting a movie"
+      },
+      {
+        "id": "ON04469",
+        "matched_expression": "There was a time you had this actor on and he was promoting a movie"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D164",
+    "label": "And then, he fell asleep halfway through",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04445",
+        "matched_expression": "And then, he fell asleep halfway through"
+      },
+      {
+        "id": "ON04471",
+        "matched_expression": "And then, he fell asleep halfway through"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D165",
+    "label": "Red hair, big fat face, freckles",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04448",
+        "matched_expression": "Red hair, big fat face, freckles"
+      },
+      {
+        "id": "ON04477",
+        "matched_expression": "Red hair, big fat face, freckles"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D166",
+    "label": "You’re the first one to say that to me",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04448",
+        "matched_expression": "You’re the first one to say that to me"
+      },
+      {
+        "id": "ON04477",
+        "matched_expression": "You’re the first one to say that to me"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D167",
+    "label": "There’s something I want you to see I’ve never shown anyone before",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04450",
+        "matched_expression": "There’s something I want you to see I’ve never shown anyone before"
+      },
+      {
+        "id": "ON04479",
+        "matched_expression": "! : There’s something I want you to see I’ve never shown anyone before"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  },
+  {
+    "id": "D168",
+    "label": "I slept through my alarm",
+    "type": "동일 영어 구간 반복",
+    "members": [
+      {
+        "id": "ON04552",
+        "matched_expression": "I slept through my alarm"
+      },
+      {
+        "id": "ON04635",
+        "matched_expression": "I slept through my alarm"
+      }
+    ],
+    "sourceReview": "duplicate_candidate",
+    "review": null,
+    "approvedForQuiz": false
+  }
+]

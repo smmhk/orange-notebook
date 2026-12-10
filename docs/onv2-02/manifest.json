@@ -1,0 +1,21 @@
+{
+  "hashes": {
+    "phase4": "12afc056fd1c18bae3ee47d586124d7c4ace25a46ca80011adf0e38b6bd8ccff",
+    "originalMarkdown": "e8a03f79c9e462a2185aac3710eec8e584a5fc138a0b36118e00c256145e0f32",
+    "catalog": "7a1ce54b1bde43609ae3f49dbcd8525adcf1d442d5c9ef023d8c3fb536de8238"
+  },
+  "cards": 4976,
+  "entries": 5081,
+  "groups": 297,
+  "counts": {
+    "unique_source_lines": 4792,
+    "unmatched": 163,
+    "partial_or_multiple": 21
+  },
+  "ambiguous": 974,
+  "reviewedEntries": 8,
+  "reviewedGroups": 4,
+  "approvedCards": 0,
+  "approvedGroups": 0,
+  "releaseBlocked": true
+}
