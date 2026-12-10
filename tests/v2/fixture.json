@@ -1,0 +1,173 @@
+{
+  "fixtureVersion": "1.0",
+  "fixtureOnly": true,
+  "productionAllowed": false,
+  "description": "Synthetic acceptance-test input. Not approved Orange Note source material; do not merge into catalog or user records.",
+  "asOfLocalDate": "2026-12-09",
+  "groups": [
+    {
+      "id": "FIX-G01",
+      "labelKo": "멍때리다 · 딴생각하다",
+      "members": [
+        "FIX-C01",
+        "FIX-C02",
+        "FIX-C03"
+      ],
+      "relation": "related"
+    }
+  ],
+  "cards": [
+    {
+      "id": "FIX-C01",
+      "expression": "I spaced out.",
+      "meaning": "멍때렸어.",
+      "primaryGroupId": "FIX-G01",
+      "fixtureEligible": true
+    },
+    {
+      "id": "FIX-C02",
+      "expression": "I zoned out.",
+      "meaning": "순간 집중을 놓쳤어.",
+      "primaryGroupId": "FIX-G01",
+      "fixtureEligible": true
+    },
+    {
+      "id": "FIX-C03",
+      "expression": "I was somewhere else.",
+      "meaning": "잠깐 딴생각했어.",
+      "primaryGroupId": "FIX-G01",
+      "fixtureEligible": true
+    },
+    {
+      "id": "FIX-C04",
+      "expression": "I picked up coffee while I was out.",
+      "meaning": "나갔다가 커피 사 왔어.",
+      "primaryGroupId": null,
+      "fixtureEligible": true
+    },
+    {
+      "id": "FIX-C05",
+      "expression": "We hit it off.",
+      "meaning": "처음부터 죽이 잘 맞았어.",
+      "primaryGroupId": null,
+      "fixtureEligible": true
+    },
+    {
+      "id": "FIX-C06",
+      "expression": "Example pending verification.",
+      "meaning": null,
+      "primaryGroupId": null,
+      "fixtureEligible": false
+    }
+  ],
+  "initialProgress": {
+    "FIX-C01": {
+      "state": "new",
+      "reviewStage": 0,
+      "nextReviewDate": null
+    },
+    "FIX-C02": {
+      "state": "learning",
+      "reviewStage": 0,
+      "nextReviewDate": null
+    },
+    "FIX-C03": {
+      "state": "known",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-09"
+    },
+    "FIX-C04": {
+      "state": "new",
+      "reviewStage": 0,
+      "nextReviewDate": null
+    },
+    "FIX-C05": {
+      "state": "new",
+      "reviewStage": 0,
+      "nextReviewDate": null
+    }
+  },
+  "initialRewards": [],
+  "expected": {
+    "initialLearn": [
+      "FIX-C01",
+      "FIX-C02",
+      "FIX-C04",
+      "FIX-C05"
+    ],
+    "initialDone": [
+      "FIX-C03"
+    ],
+    "initialDue": [
+      "FIX-C03"
+    ],
+    "excluded": [
+      "FIX-C06"
+    ],
+    "markKnownC01": {
+      "learnGroupMembers": [
+        "FIX-C02"
+      ],
+      "doneGroupMembers": [
+        "FIX-C01",
+        "FIX-C03"
+      ],
+      "nextReviewDate": "2026-12-10",
+      "rewardDelta": 0
+    },
+    "failReviewC03": {
+      "state": "learning",
+      "reviewStage": 0,
+      "nextReviewDate": "2026-12-10",
+      "rewardDelta": 0
+    },
+    "passReviewC03": {
+      "state": "known",
+      "reviewStage": 1,
+      "nextReviewDate": "2026-12-12",
+      "firstRewardDelta": 1,
+      "duplicateRewardDelta": 0
+    },
+    "feedbackCases": [
+      {
+        "cardId": "FIX-C05",
+        "transcript": "We really clicked.",
+        "meaningFit": "good",
+        "targetUse": "retry",
+        "naturalness": "good",
+        "freeModeSuccess": true,
+        "targetModeSuccess": false
+      },
+      {
+        "cardId": "FIX-C05",
+        "transcript": "We really hit it off.",
+        "meaningFit": "good",
+        "targetUse": "good",
+        "naturalness": "good",
+        "freeModeSuccess": true,
+        "targetModeSuccess": true
+      },
+      {
+        "cardId": "FIX-C05",
+        "transcript": "We didn't hit it off.",
+        "meaningFit": "retry",
+        "targetUse": "retry",
+        "naturalness": "good",
+        "freeModeSuccess": false,
+        "targetModeSuccess": false
+      }
+    ],
+    "rewardIdempotency": {
+      "eventKey": "FIX-C05:speak:first",
+      "firstDelta": 1,
+      "replayDelta": 0
+    },
+    "reviewIntervalsDays": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ]
+  }
+}
