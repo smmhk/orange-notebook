@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { browse, classify, initialProgress, localDay } from '../../src/v2/learning'
-import type { Card, Catalog, Progress, ProgressMap } from '../../src/v2/learning'
+import type { Card, Catalog, Progress, ProgressMap, State } from '../../src/v2/learning'
 import { fixtureProgress, openFixtureDatabase, saveFixtureProgress } from '../../src/v2/fixture-storage'
 import fixture from './fixture.json'
 
@@ -25,10 +25,11 @@ function Preview({ db, saved }: { db: IDBDatabase; saved: ProgressMap }) {
   const [tab, setTab] = useState<'learn' | 'done'>('learn')
   const [query, setQuery] = useState('')
   const [lesson, setLesson] = useState('')
+  const [state, setState] = useState<State | ''>('')
   const [undo, setUndo] = useState<{ id: string; value: Progress }>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const buckets = browse(catalog, progress, { tab, query, lesson: lesson || undefined, fixture: true })
+  const buckets = browse(catalog, progress, { tab, query, lesson: lesson || undefined, state: tab === 'learn' && state ? state : undefined, fixture: true })
 
   async function persist(id: string, value: Progress, previous?: Progress) {
     setBusy(true)
@@ -59,6 +60,12 @@ function Preview({ db, saved }: { db: IDBDatabase; saved: ProgressMap }) {
     <label>강의 <select value={lesson} onChange={event => setLesson(event.target.value)}>
       <option value="">전체</option>{lessons.map(item => <option key={item}>{item}</option>)}
     </select></label>
+    {tab === 'learn' && <label>진도 <select value={state} onChange={event => {
+      const value = event.target.value
+      setState(value === 'new' || value === 'learning' ? value : '')
+    }}>
+      <option value="">전체</option><option value="new">미학습</option><option value="learning">학습 중</option>
+    </select></label>}
     {undo && <button disabled={busy} onClick={() => void persist(undo.id, undo.value)}>실행 취소</button>}
     {error && <p role="alert">{error}</p>}
     {buckets.length === 0 && <p>표시할 카드가 없습니다.</p>}

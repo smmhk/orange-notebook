@@ -1,0 +1,21 @@
+{
+  "originalMarkdownSha256": "e8a03f79c9e462a2185aac3710eec8e584a5fc138a0b36118e00c256145e0f32",
+  "designSha256": "726320d7d06824e82dd2c133aae584b1252020cb299ccf292bc9c3ba8d3db3ba",
+  "counts": {
+    "structural": 230,
+    "sourceComparison": 14,
+    "language": 691,
+    "context": 95
+  },
+  "preparedCards": 17,
+  "quizCandidates": 24,
+  "approvedQuiz": 0,
+  "mapCounts": {
+    "meaning_or_identity_hold": 1352,
+    "retain_legacy_without_candidate": 2268,
+    "source_and_bilingual_exact": 895,
+    "split_hold": 55
+  },
+  "priorMappings": 406,
+  "additionalMappings": 895
+}

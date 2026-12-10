@@ -1,0 +1,1039 @@
+[
+  {
+    "id": "ON00004-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00004",
+      "ON00003"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00004-01",
+      "expression": "Now, previously in my life, I proved that living alone can be genuine fun.",
+      "meaning": "601) 예전에, 나는 혼자 사는 것이 진짜 즐거움이라는 것을 증명했다.",
+      "original": "Now, previously in my life, I proved that living alone can be genuine fun.",
+      "originalEnglish": "Now, previously in my life, I proved that living alone can be genuine fun.",
+      "originalGloss": "601) 예전에, 나는 혼자 사는 것이 진짜 즐거움이라는 것을 증명했다.",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00004",
+        "ON00003"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00004",
+          "page": 1
+        },
+        {
+          "id": "ON00003",
+          "page": 1
+        }
+      ],
+      "lessons": [
+        "[SOM 610]-Miranda"
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "ON00003과 의미 일치. previously는 예전에, genuine fun은 정말 즐거울 수 있다는 뜻.",
+      "groupCandidates": [],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00011-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00011",
+      "ON00010"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00011-01",
+      "expression": "You are acting like an annoyed wife who won’t tell her husband why she is angry.",
+      "meaning": "604) 당신은 본인이 왜 화가 났는지 남편한테 말 안 해주려는 화난 아내처럼 행동하고 있잖아요!",
+      "original": "You are acting like an annoyed wife who won’t tell her husband why she is angry.",
+      "originalEnglish": "You are acting like an annoyed wife who won’t tell her husband why she is angry.",
+      "originalGloss": "604) 당신은 본인이 왜 화가 났는지 남편한테 말 안 해주려는 화난 아내처럼 행동하고 있잖아요!",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00011",
+        "ON00010"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00011",
+          "page": 1
+        },
+        {
+          "id": "ON00010",
+          "page": 1
+        }
+      ],
+      "lessons": [
+        "[SOM 610]-Miranda"
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "ON00010과 일치. 화난 이유를 남편에게 말하지 않으려는 아내처럼 행동한다는 뜻.",
+      "groupCandidates": [],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00048-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00048",
+      "ON00047"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00048-01",
+      "expression": "This is not what I plan on doing with my life, but I work really hard and I definitely don’t take it for granted.",
+      "meaning": "612) 이것은 내가 내 인생에서 하기로 계획한 것이 아닙니다. 그러나 나는 정말 열심히 일하고, 그리고 나는 완전히 그걸 당연하게 받아드리지 않습니다.",
+      "original": "This is not what I plan on doing with my life, but I work really hard and I definitely don’t take it for granted.",
+      "originalEnglish": "This is not what I plan on doing with my life, but I work really hard and I definitely don’t take it for granted.",
+      "originalGloss": "612) 이것은 내가 내 인생에서 하기로 계획한 것이 아닙니다. 그러나 나는 정말 열심히 일하고, 그리고 나는 완전히 그걸 당연하게 받아드리지 않습니다.",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00048",
+        "ON00047"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00048",
+          "page": 2
+        },
+        {
+          "id": "ON00047",
+          "page": 2
+        }
+      ],
+      "lessons": [
+        "[SOM 620]- Meet the undocumented immigrant."
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "take it for granted는 당연하게 여기다. it의 대상은 문맥에 의존.",
+      "groupCandidates": [
+        "G14",
+        "G35"
+      ],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00053-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00053",
+      "ON00052"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00053-01",
+      "expression": "It’s something that I’ve always had an eye for and that I think I’m really good at. I’m very passionate about it.",
+      "meaning": "614) 이것은 내가 언제나 안목이 있었던 것이고 나는 이거에 소질이 있다고 생각하고 나는 이것(사진찍기)에 매우 열정적입니다.",
+      "original": "It’s something that I’ve always had an eye for and that I think I’m really good at. I’m very passionate about it.",
+      "originalEnglish": "It’s something that I’ve always had an eye for and that I think I’m really good at. I’m very passionate about it.",
+      "originalGloss": "614) 이것은 내가 언제나 안목이 있었던 것이고 나는 이거에 소질이 있다고 생각하고 나는 이것(사진찍기)에 매우 열정적입니다.",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00053",
+        "ON00052"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00053",
+          "page": 2
+        },
+        {
+          "id": "ON00052",
+          "page": 2
+        }
+      ],
+      "lessons": [
+        "[SOM 620]- Meet the undocumented immigrant."
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "have an eye for는 안목·감각이 있다. it은 사진으로 이해 가능하나 영상 직접 확인 아님.",
+      "groupCandidates": [
+        "G45"
+      ],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00056-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00056",
+      "ON00055"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00056-01",
+      "expression": "But those (people) aren’t the immigrants that I know. That’s not what we’re like. And the photography is a way for me to show that.",
+      "meaning": "615) 그러나 그들은 내가 아는 그런 이민자들이 아닙니다. 우리는 그런 사람들이 아닙니다. 그리고 사진은 내가 그것을 보여주는 한 방법입니다.",
+      "original": "But those (people) aren’t the immigrants that I know. That’s not what we’re like. And the photography is a way for me to show that.",
+      "originalEnglish": "But those (people) aren’t the immigrants that I know. That’s not what we’re like. And the photography is a way for me to show that.",
+      "originalGloss": "615) 그러나 그들은 내가 아는 그런 이민자들이 아닙니다. 우리는 그런 사람들이 아닙니다. 그리고 사진은 내가 그것을 보여주는 한 방법입니다.",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00056",
+        "ON00055"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00056",
+          "page": 2
+        },
+        {
+          "id": "ON00055",
+          "page": 2
+        }
+      ],
+      "lessons": [
+        "[SOM 620]- Meet the undocumented immigrant."
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "그들이 자신들이 아는 이민자와 다르다는 발화. 괄호의 people은 원문 메모로 보존.",
+      "groupCandidates": [],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00061-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00061",
+      "ON00060"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00061-01",
+      "expression": "I don’t think the rest of America feels the same way that he does.",
+      "meaning": "617) 저는 아메리카의 나머지 사람들이 그(트럼프)가 생각하는 것 처럼 생각하지 않을꺼라 생각합니다.",
+      "original": "I don’t think the rest of America feels the same way that he does.",
+      "originalEnglish": "I don’t think the rest of America feels the same way that he does.",
+      "originalGloss": "617) 저는 아메리카의 나머지 사람들이 그(트럼프)가 생각하는 것 처럼 생각하지 않을꺼라 생각합니다.",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00061",
+        "ON00060"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00061",
+          "page": 2
+        },
+        {
+          "id": "ON00060",
+          "page": 2
+        }
+      ],
+      "lessons": [
+        "[SOM 620]- Meet the undocumented immigrant."
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "he의 대상은 원문 메모의 트럼프. 발화자의 생각이지 현재 여론에 관한 사실 아님.",
+      "groupCandidates": [],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00066-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00066",
+      "ON00065"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00066-01",
+      "expression": "Indian people in the United States are the hardest working people I have ever seen.",
+      "meaning": "618) 미국에 사는 인도사람들은 제가 지금까지 보아온 사람들 중에 가장 근면 성실한 사람들입니다.",
+      "original": "Indian people in the United States are the hardest working people I have ever seen.",
+      "originalEnglish": "Indian people in the United States are the hardest working people I have ever seen.",
+      "originalGloss": "618) 미국에 사는 인도사람들은 제가 지금까지 보아온 사람들 중에 가장 근면 성실한 사람들입니다.",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00066",
+        "ON00065"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00066",
+          "page": 2
+        },
+        {
+          "id": "ON00065",
+          "page": 2
+        }
+      ],
+      "lessons": [
+        "[SOM 620]- Meet the undocumented immigrant."
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "최상급 의미 일치. 등장인물의 발언을 번역한 것이며 집단에 대한 사실 판단 아님.",
+      "groupCandidates": [],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00071-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00071",
+      "ON00070"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00071-01",
+      "expression": "Why did you get the computer? They thought I was tech support.",
+      "meaning": "620) 왜 컴퓨터는 가지고 왔어?             그들은 내가 기술 팀에서 온 거라고 생각했어.",
+      "original": "Why did you get the computer? They thought I was tech support.",
+      "originalEnglish": "Why did you get the computer? They thought I was tech support.",
+      "originalGloss": "620) 왜 컴퓨터는 가지고 왔어?             그들은 내가 기술 팀에서 온 거라고 생각했어.",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00071",
+        "ON00070"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00071",
+          "page": 2
+        },
+        {
+          "id": "ON00070",
+          "page": 2
+        }
+      ],
+      "lessons": [
+        "[SOM 620]- Meet the undocumented immigrant."
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "get the computer는 문맥상 컴퓨터를 구하거나 가져온 것. tech support는 기술 지원 담당자.",
+      "groupCandidates": [],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00080-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00080",
+      "ON00079"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00080-01",
+      "expression": "That’s why you won’t go out with her again?",
+      "meaning": "*그게 니가 그녀와 다시 데이트 안 하겠다는 이유야?",
+      "original": "That’s why you won’t go out with her again?",
+      "originalEnglish": "That’s why you won’t go out with her again?",
+      "originalGloss": "*그게 니가 그녀와 다시 데이트 안 하겠다는 이유야?",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00080",
+        "ON00079"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00080",
+          "page": 3
+        },
+        {
+          "id": "ON00079",
+          "page": 3
+        }
+      ],
+      "lessons": [
+        "[SOM 630]-Joey doesn’t share food."
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "다시 데이트하지 않겠다는 이유냐는 질문.",
+      "groupCandidates": [],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00113-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00113",
+      "ON00112"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00113-01",
+      "expression": "She got me into this whole thing.",
+      "meaning": "630) 결국 누나 때문에 이 모든 것을 하게 되었죠.",
+      "original": "She got me into this whole thing.",
+      "originalEnglish": "She got me into this whole thing.",
+      "originalGloss": "630) 결국 누나 때문에 이 모든 것을 하게 되었죠.",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00113",
+        "ON00112"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00113",
+          "page": 3
+        },
+        {
+          "id": "ON00112",
+          "page": 3
+        }
+      ],
+      "lessons": [
+        "[SOM 630]-Joey doesn’t share food."
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "She는 앞 문맥의 누나. 누나 때문에 이 일을 하게 됐다는 번역 일치. 로컬 mismatch는 인칭 해석 오류.",
+      "groupCandidates": [],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00122-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00122",
+      "ON00121"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00122-01",
+      "expression": "And people’s hopes and dreams made me laugh out loud, tear up, and they consoled me during my own tough times.",
+      "meaning": "634) 사람들의 희망들과 꿈들이 저를 웃게 했고, 울게 했고, 그것들은 제 힘든 시기 동안 저를 위로했습니다.",
+      "original": "And people’s hopes and dreams made me laugh out loud, tear up, and they consoled me during my own tough times.",
+      "originalEnglish": "And people’s hopes and dreams made me laugh out loud, tear up, and they consoled me during my own tough times.",
+      "originalGloss": "634) 사람들의 희망들과 꿈들이 저를 웃게 했고, 울게 했고, 그것들은 제 힘든 시기 동안 저를 위로했습니다.",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00122",
+        "ON00121"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00122",
+          "page": 4
+        },
+        {
+          "id": "ON00121",
+          "page": 4
+        }
+      ],
+      "lessons": [
+        "[SOM 640]- Before I die I want to. (TED)"
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "웃게 하고 울게 했다는 기존 뜻은 의미 일치. laugh out loud는 소리 내어 웃다, tear up은 눈물이 고이다라는 뉘앙스. 단독 mismatch로 볼 필요 없음.",
+      "groupCandidates": [],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00124-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00124",
+      "ON00123"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00124-01",
+      "expression": "I made this last year, and started receiving hundreds of messages from passionate people who wanted to make a wall with their community.",
+      "meaning": "635) 저는 이것을 작년에 만들었고, 그들의 사회와 함께 벽을 만들기 원했던 열정적인 사람들로부터 수백건의 메시지를 받기 시작했습니다.",
+      "original": "I made this last year, and started receiving hundreds of messages from passionate people who wanted to make a wall with their community.",
+      "originalEnglish": "I made this last year, and started receiving hundreds of messages from passionate people who wanted to make a wall with their community.",
+      "originalGloss": "635) 저는 이것을 작년에 만들었고, 그들의 사회와 함께 벽을 만들기 원했던 열정적인 사람들로부터 수백건의 메시지를 받기 시작했습니다.",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00124",
+        "ON00123"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00124",
+          "page": 4
+        },
+        {
+          "id": "ON00123",
+          "page": 4
+        }
+      ],
+      "lessons": [
+        "[SOM 640]- Before I die I want to. (TED)"
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "기존 한글의 사회는 community(지역사회/공동체)로 이해. 의미 일치, community 번역 개선은 별도 선택사항.",
+      "groupCandidates": [],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00129-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00129",
+      "ON00128"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00129-01",
+      "expression": "Two of the most valuable things we have are time and our relationships with other people.",
+      "meaning": "636) 우리가 가진 가장 가치 있는 것 중 2 가지는 시간과 다른 사람들과의 관계입니다.",
+      "original": "Two of the most valuable things we have are time and our relationships with other people.",
+      "originalEnglish": "Two of the most valuable things we have are time and our relationships with other people.",
+      "originalGloss": "636) 우리가 가진 가장 가치 있는 것 중 2 가지는 시간과 다른 사람들과의 관계입니다.",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00129",
+        "ON00128"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00129",
+          "page": 4
+        },
+        {
+          "id": "ON00128",
+          "page": 4
+        }
+      ],
+      "lessons": [
+        "[SOM 640]- Before I die I want to. (TED)"
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "두 가지 가치 있는 것과 사람들과의 관계 의미 일치.",
+      "groupCandidates": [],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00141-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00141",
+      "ON00140"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00141-01",
+      "expression": "But this morning a city I’ve never been to felt like one I already knew.",
+      "meaning": "638) 그러나 오늘 아침 한번도 가본 적 없는 도시가 내가 이미 알고 있던 곳 처럼 느껴졌습니다.",
+      "original": "But this morning a city I’ve never been to felt like one I already knew.",
+      "originalEnglish": "But this morning a city I’ve never been to felt like one I already knew.",
+      "originalGloss": "638) 그러나 오늘 아침 한번도 가본 적 없는 도시가 내가 이미 알고 있던 곳 처럼 느껴졌습니다.",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00141",
+        "ON00140"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00141",
+          "page": 4
+        },
+        {
+          "id": "ON00140",
+          "page": 4
+        }
+      ],
+      "lessons": [
+        "[SOM 640]- Before I die I want to. (TED)"
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "처음 방문한 도시가 익숙하게 느껴졌다는 뜻 일치. 시제 원문 보존.",
+      "groupCandidates": [],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00150-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00150",
+      "ON00149"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00150-01",
+      "expression": "All right, well, could you at least give her a message?",
+      "meaning": "641) 좋아, 적어도 그녀에게 내 메시지 전달해줄 수 있을까?",
+      "original": "All right, well, could you at least give her a message?",
+      "originalEnglish": "All right, well, could you at least give her a message?",
+      "originalGloss": "641) 좋아, 적어도 그녀에게 내 메시지 전달해줄 수 있을까?",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00150",
+        "ON00149"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00150",
+          "page": 4
+        },
+        {
+          "id": "ON00149",
+          "page": 4
+        }
+      ],
+      "lessons": [
+        "[SOM 650]-Howard’s sweetest apology."
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "at least 포함한 부탁 의미 일치.",
+      "groupCandidates": [],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00183-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00183",
+      "ON00182"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00183-01",
+      "expression": "All I had been told before the sketch was to get friendly with this other woman, Chloe.",
+      "meaning": "653) 스케치 전에 제가 오직 들었던 것은 클로이라는 다른 여성분과 친하게 지내라는 것이었습니다.",
+      "original": "All I had been told before the sketch was to get friendly with this other woman, Chloe.",
+      "originalEnglish": "All I had been told before the sketch was to get friendly with this other woman, Chloe.",
+      "originalGloss": "653) 스케치 전에 제가 오직 들었던 것은 클로이라는 다른 여성분과 친하게 지내라는 것이었습니다.",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00183",
+        "ON00182"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00183",
+          "page": 5
+        },
+        {
+          "id": "ON00182",
+          "page": 5
+        }
+      ],
+      "lessons": [
+        "[SOM 660]-Dove."
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "스케치 전에 친하게 지내라는 지시만 들었다는 뜻.",
+      "groupCandidates": [],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00185-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00185",
+      "ON00184"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00185-01",
+      "expression": "She was thin, so you can see her cheekbones and her chin.. it was a nice, thin chin.",
+      "meaning": "654) 그려는 날씬하고, 그래서 당신은 그녀의 광대와 턱을 볼 수 있어요 매우 예쁘고 날씬한 턱이죠.",
+      "original": "She was thin, so you can see her cheekbones and her chin.. it was a nice, thin chin.",
+      "originalEnglish": "She was thin, so you can see her cheekbones and her chin.. it was a nice, thin chin.",
+      "originalGloss": "654) 그려는 날씬하고, 그래서 당신은 그녀의 광대와 턱을 볼 수 있어요 매우 예쁘고 날씬한 턱이죠.",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00185",
+        "ON00184"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00185",
+          "page": 5
+        },
+        {
+          "id": "ON00184",
+          "page": 5
+        }
+      ],
+      "lessons": [
+        "[SOM 660]-Dove."
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "묘사 내용 일치. nice는 보기 좋은, thin은 가늘고 날씬한. 원문 시제 혼용 유지.",
+      "groupCandidates": [],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00203-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00203",
+      "ON00202"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00203-01",
+      "expression": "I really appreciate you letting me crash here, bud(dy).",
+      "meaning": "659)나는 니가 여기에서 내가 신세지게 허락해줘서 진짜 고맙다.",
+      "original": "I really appreciate you letting me crash here, bud(dy).",
+      "originalEnglish": "I really appreciate you letting me crash here, bud(dy).",
+      "originalGloss": "659)나는 니가 여기에서 내가 신세지게 허락해줘서 진짜 고맙다.",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00203",
+        "ON00202"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00203",
+          "page": 6
+        },
+        {
+          "id": "ON00202",
+          "page": 6
+        }
+      ],
+      "lessons": [
+        "[SOM 660]-Dove."
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "crash here는 비격식으로 여기서 잠시 자거나 묵는 것. bud는 친근한 호칭.",
+      "groupCandidates": [],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00231-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00231",
+      "ON00230"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00231-01",
+      "expression": "I don’t know what else I can do because if I do something right, it’s unacknowledged.",
+      "meaning": "661) 제가 뭘 할 수 있을 지 잘 모르겠어요. 왜냐면 제가 뭔가를 잘해도 인정이 안돼요.",
+      "original": "I don’t know what else I can do because if I do something right, it’s unacknowledged.",
+      "originalEnglish": "I don’t know what else I can do because if I do something right, it’s unacknowledged.",
+      "originalGloss": "661) 제가 뭘 할 수 있을 지 잘 모르겠어요. 왜냐면 제가 뭔가를 잘해도 인정이 안돼요.",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00231",
+        "ON00230"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00231",
+          "page": 6
+        },
+        {
+          "id": "ON00230",
+          "page": 6
+        }
+      ],
+      "lessons": [
+        "[SOM 670]- The devil wears Prada."
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "더 할 수 있는 일이 무엇인지 모르겠고 잘한 일은 인정받지 못한다는 뜻.",
+      "groupCandidates": [],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00247-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00247",
+      "ON00246"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00247-01",
+      "expression": "You have no idea how many legends have walked these halls and what’s worse, you don’t care.",
+      "meaning": "666) 얼마나 많은 전설들이 이 복도를 걸었는지 너는 아무것도 몰라. 더 심각한 건, 너는 관심도 없어.",
+      "original": "You have no idea how many legends have walked these halls and what’s worse, you don’t care.",
+      "originalEnglish": "You have no idea how many legends have walked these halls and what’s worse, you don’t care.",
+      "originalGloss": "666) 얼마나 많은 전설들이 이 복도를 걸었는지 너는 아무것도 몰라. 더 심각한 건, 너는 관심도 없어.",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00247",
+        "ON00246"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00247",
+          "page": 7
+        },
+        {
+          "id": "ON00246",
+          "page": 7
+        }
+      ],
+      "lessons": [
+        "[SOM 670]- The devil wears Prada."
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "전설적인 인물들이 이 복도를 지나갔고 상대가 관심조차 없다는 비난.",
+      "groupCandidates": [],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00269-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00269",
+      "ON00268"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00269-01",
+      "expression": "And a cowboy happened to be in the right place at the right time.",
+      "meaning": "668) 그리고 카우보이가 우연치 않게 적시적소에 그곳에 있었습니다.",
+      "original": "And a cowboy happened to be in the right place at the right time.",
+      "originalEnglish": "And a cowboy happened to be in the right place at the right time.",
+      "originalGloss": "668) 그리고 카우보이가 우연치 않게 적시적소에 그곳에 있었습니다.",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00269",
+        "ON00268"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00269",
+          "page": 7
+        },
+        {
+          "id": "ON00268",
+          "page": 7
+        }
+      ],
+      "lessons": [
+        "[SOM 670]- The devil wears Prada."
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "ON00268과 의미 일치; 우연히 적절한 때와 장소에 있었다.",
+      "groupCandidates": [],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00279-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00279",
+      "ON00278"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00279-01",
+      "expression": "I know, I agree. But at the time you know you feel like you are missing out.",
+      "meaning": "672) 저도 동의합니다. 그러나 그 당시에는 여러분도 많은 것을 놓치고 있다고 느낄 겁니다.",
+      "original": "I know, I agree. But at the time you know you feel like you are missing out.",
+      "originalEnglish": "I know, I agree. But at the time you know you feel like you are missing out.",
+      "originalGloss": "672) 저도 동의합니다. 그러나 그 당시에는 여러분도 많은 것을 놓치고 있다고 느낄 겁니다.",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00279",
+        "ON00278"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00279",
+          "page": 8
+        },
+        {
+          "id": "ON00278",
+          "page": 8
+        }
+      ],
+      "lessons": [
+        "[SOM 680]- Beyonce."
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "ON00278과 핵심 의미 일치; 많은 것은 문맥상 추가된 표현.",
+      "groupCandidates": [],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00318-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00318",
+      "ON00317"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00318-01",
+      "expression": "What’s the point of going on? What’s the point of living?",
+      "meaning": "685) 계속 나아가는 의미가 뭔데? 삶의 의미가 뭔데?",
+      "original": "What’s the point of going on? What’s the point of living?",
+      "originalEnglish": "What’s the point of going on? What’s the point of living?",
+      "originalGloss": "685) 계속 나아가는 의미가 뭔데? 삶의 의미가 뭔데?",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00318",
+        "ON00317"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00318",
+          "page": 9
+        },
+        {
+          "id": "ON00317",
+          "page": 9
+        }
+      ],
+      "lessons": [
+        "[SOM 690]- Gravity."
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "ON00317과 의미 일치; 두 질문은 별도 카드 후보.",
+      "groupCandidates": [],
+      "duplicateCandidates": []
+    }
+  },
+  {
+    "id": "ON00336-01",
+    "evidence": "reviewed_match_with_separable_english_and_original_gloss",
+    "sourceIds": [
+      "ON00336",
+      "ON00335"
+    ],
+    "approvedForQuiz": false,
+    "card": {
+      "id": "ON00336-01",
+      "expression": "They shoot off high in the sky and they fly through space and then they penetrate the atmosphere.",
+      "meaning": "690) 그들은 하늘 높이 발사되고, 우주를 통해 날아가고, 그 다음 대기를 통과하지.",
+      "original": "They shoot off high in the sky and they fly through space and then they penetrate the atmosphere.",
+      "originalEnglish": "They shoot off high in the sky and they fly through space and then they penetrate the atmosphere.",
+      "originalGloss": "690) 그들은 하늘 높이 발사되고, 우주를 통해 날아가고, 그 다음 대기를 통과하지.",
+      "proposedEnglish": null,
+      "proposedKorean": null,
+      "sourceIds": [
+        "ON00336",
+        "ON00335"
+      ],
+      "sourceRefs": [
+        {
+          "id": "ON00336",
+          "page": 9
+        },
+        {
+          "id": "ON00335",
+          "page": 9
+        }
+      ],
+      "lessons": [
+        "[SOM 690]- Gravity."
+      ],
+      "primaryGroupId": null,
+      "approval": "pending",
+      "approvedForQuiz": false,
+      "reviewDecision": "match",
+      "reviewNote": "ON00335와 의미 일치.",
+      "groupCandidates": [],
+      "duplicateCandidates": []
+    }
+  }
+]
