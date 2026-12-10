@@ -62,7 +62,7 @@ V2가 포함된 프로덕션 빌드는 `VITE_ORANGE_V2_RC=1 npm run build`에 �
 
 ### Vercel API 설정 및 비용 보호
 
-Vercel의 `api/v2.ts`는 전사·상황·코칭을 제공한다. 프런트엔드 활성화는 `VITE_ORANGE_V2_RC=1`로 결정한다. 서버의 `ORANGE_V2_ORIGIN`은 실제 HTTPS origin과 정확히 일치시킨다. `ORANGE_V2_ACCESS_TOKEN`에는 최소 24자 고유 코드를 설정하고, Mandy는 설정에서 그 코드를 입력한다. 브라우저에 제공자 키를 넣지 않는다. 실제 AI 호출에는 서버에 `OPENAI_API_KEY`, `GEMINI_API_KEY`가 필요하다.
+Vercel의 `api/v2.ts`는 전사·상황·코칭을 제공한다. 프런트엔드 활성화는 `VITE_ORANGE_V2_RC=1`로 결정한다. 서버의 `ORANGE_V2_ORIGIN`은 실제 HTTPS origin과 정확히 일치시킨다. `ORANGE_V2_ACCESS_TOKEN`에는 최소 24자 고유 코드를 설정하고, Mandy는 설정에서 그 코드를 입력한다. 브라우저에 제공자 키를 넣지 않는다. Vercel V2 실제 호출에는 서버 전용 `ORANGE_V2_OPENAI_API_KEY`, `ORANGE_V2_GEMINI_API_KEY`가 필요하다. V1 Vercel API와 로컬 Vite의 공급자 변수는 기존 이름을 사용한다. Preview에서는 V2 전용 키를 feature/orange-note-v2에 한정하고 공급자 한도와 호출 승인을 확인한 후 활성화한다.
 
 서버리스 인스턴스별 호출 제한 외에 공급자 계정의 실제 한도 또는 비용 상한 설정을 확인한 후에만 `ORANGE_V2_PROVIDER_BUDGET_CONFIRMED=1`을 설정한다. 이 플래그는 확인 기록이며, 공급자 한도 자체는 공급자에서 설정해야 한다. 타임아웃·429·잘못된 응답과 토큰·origin·비승인 ID 차단은 모의 테스트에서 확인했다. Vercel 실제 Preview와 공급자 계정으로는 실행하지 않았다. Worker 산출물의 V1 API는 기존 경로를 유지하며, V2 API의 배포 대상은 Vercel이다.
 

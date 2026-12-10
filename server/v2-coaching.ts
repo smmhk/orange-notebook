@@ -43,7 +43,7 @@ export async function handleCoaching(request: Request, env: ServerEnv, cards:Car
   if (request.method !== 'POST') return reply({ error: 'Use POST' }, 405)
   if (request.headers.get('sec-fetch-site') === 'cross-site') return reply({ error: 'Use the local preview' }, 403)
   if (speech) {
-    if (!env.OPENAI_API_KEY?.trim()) return reply({error:'Set OPENAI_API_KEY on the local server'},503)
+    if (!env.OPENAI_API_KEY?.trim()) return reply({error:scope==='release'?'전사 공급자 서버 설정을 확인하세요.':'Set OPENAI_API_KEY on the local server'},503)
     if (!takeBudget(scope+pathname)) return reply({error:'Transcription limit reached'},429)
     return handleApi(new Request(new URL('/api/transcribe',request.url),{
       method:'POST',headers:request.headers,body:request.body,duplex:'half'
@@ -63,7 +63,7 @@ export async function handleCoaching(request: Request, env: ServerEnv, cards:Car
       return reply({ error: 'Check the transcript and scenario' }, 400)
     }
     const key = env.GEMINI_API_KEY?.trim()
-    if (!key) return reply({ error: 'Set GEMINI_API_KEY on the local server' }, 503)
+    if (!key) return reply({ error: scope==='release'?'코칭 공급자 서버 설정을 확인하세요.':'Set GEMINI_API_KEY on the local server' }, 503)
     const situation = scenarioToken===undefined ? fallbackScenario(card.meaning??'') : await verifyScenario(key,scenarioToken,card.id,quiz===true)
     if (!scenarioOnly && !situation) return reply({error:'Stored scenario is invalid. Regenerate the scenario.'},400)
     if (!takeBudget(scope+pathname)) return reply({error:'Coaching limit reached'},429)

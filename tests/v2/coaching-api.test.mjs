@@ -97,3 +97,50 @@ test('release API fails closed, checks origin, token and approved cards', async 
     assert.equal((await response.json()).meaning,'good')
   } finally { globalThis.fetch = original }
 })
+
+test('Vercel V2 uses its own provider secrets without enabling V1 endpoints', async t => {
+  const {default: v2} = await import('../../api/v2.ts')
+  const {default: v1} = await import('../../api/transcribe.ts')
+  const origin = 'https://orange-preview.example.test'
+  const token = 'synthetic-v2-access-code-only'
+  const env = {
+    OPENAI_API_KEY:'mock-v1-openai', GEMINI_API_KEY:'mock-v1-gemini',
+    ORANGE_V2_OPENAI_API_KEY:undefined, ORANGE_V2_GEMINI_API_KEY:undefined,
+    ORANGE_V2_ORIGIN:origin, ORANGE_V2_ACCESS_TOKEN:token, ORANGE_V2_PROVIDER_BUDGET_CONFIRMED:'1',
+  }
+  const previous = Object.fromEntries(Object.keys(env).map(name=>[name,process.env[name]]))
+  const setEnv = entries => {
+    for (const [key,value] of Object.entries(entries)) {
+      if (value === undefined) delete process.env[key]
+      else process.env[key] = value
+    }
+  }
+  const request = (path, action='transcribe') => new Request(origin+path,{
+    method:'POST',
+    headers:{Origin:origin,'X-Orange-Access':token,'Content-Type':action==='transcribe'?'audio/webm':'application/json'},
+    body:action==='transcribe'?new Uint8Array([1]):JSON.stringify({cardId:'ON00608-review-1',mode:'free',transcript:'I can hardly wait for the bell.'}),
+  })
+  const fetchMock = t.mock.method(globalThis,'fetch',async (url,init)=>{
+    if (url.startsWith('https://api.openai.com/')) {
+      assert.equal(init.headers.Authorization,'Bearer mock-v2-openai')
+      return Response.json({text:'I can hardly wait for the bell.'})
+    }
+    assert.equal(init.headers['x-goog-api-key'],'mock-v2-gemini')
+    const result = {meaning:'good',naturalness:'good',target:'retry',feedback:'Clear.',korean:'명확해요.',alternative:'I can hardly wait.',uncertain:false}
+    return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(result)}]}}]})
+  })
+  try {
+    setEnv(env)
+    assert.equal((await v2.fetch(request('/api/v2?action=transcribe'))).status,503)
+    assert.equal((await v2.fetch(request('/api/v2?action=coach','coach'))).status,503)
+    assert.equal(fetchMock.mock.callCount(),0)
+    setEnv({
+      OPENAI_API_KEY:undefined, GEMINI_API_KEY:undefined,
+      ORANGE_V2_OPENAI_API_KEY:'mock-v2-openai', ORANGE_V2_GEMINI_API_KEY:'mock-v2-gemini',
+    })
+    assert.equal((await v1.fetch(request('/api/transcribe'))).status,503)
+    assert.equal((await v2.fetch(request('/api/v2?action=transcribe'))).status,200)
+    assert.equal((await v2.fetch(request('/api/v2?action=coach','coach'))).status,200)
+    assert.equal(fetchMock.mock.callCount(),2)
+  } finally { setEnv(previous) }
+})
