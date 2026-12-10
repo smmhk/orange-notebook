@@ -1,0 +1,431 @@
+[
+  {
+    "legacyId": "p007-003-v1",
+    "canonicalId": "ONV2-p007-003-v1",
+    "sourceId": "ON00234",
+    "markdownLines": [
+      504,
+      504
+    ],
+    "original": "I’m killing myself studying English.",
+    "originalGloss": "저는 영어를 공부하고 있습니다.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p007-013-v1",
+    "canonicalId": "ONV2-p007-013-v1",
+    "sourceId": "ON00240",
+    "markdownLines": [
+      516,
+      516
+    ],
+    "original": "What do you want me to say to you?",
+    "originalGloss": "당신은 당신에게 말을하고 싶은 것은 무엇입니까?",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p007-067-v1",
+    "canonicalId": "ONV2-p007-067-v1",
+    "sourceId": "ON00266",
+    "markdownLines": [
+      568,
+      568
+    ],
+    "original": "step out of your comfort zone.",
+    "originalGloss": "당신의 안락 지역의 밖으로 단계.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p009-011-v1",
+    "canonicalId": "ONV2-p009-011-v1",
+    "sourceId": "ON00314",
+    "markdownLines": [
+      673,
+      673
+    ],
+    "original": "It’s up to me.",
+    "originalGloss": "내까지.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p009-077-v1",
+    "canonicalId": "ONV2-p009-077-v1",
+    "sourceId": "ON00345",
+    "markdownLines": [
+      739,
+      739
+    ],
+    "original": "they clicked",
+    "originalGloss": "그들은 클릭",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p009-077-v2",
+    "canonicalId": "ONV2-p009-077-v2",
+    "sourceId": "ON00345",
+    "markdownLines": [
+      739,
+      739
+    ],
+    "original": "they hit it off.",
+    "originalGloss": "그들은 그것을 쳐.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p010-017-v2",
+    "canonicalId": "ONV2-p010-017-v2",
+    "sourceId": "ON00355",
+    "markdownLines": [
+      761,
+      761
+    ],
+    "original": "how is it going?",
+    "originalGloss": "어떻게 가요?",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p010-019-v1",
+    "canonicalId": "ONV2-p010-019-v1",
+    "sourceId": "ON00356",
+    "markdownLines": [
+      763,
+      763
+    ],
+    "original": "I’m going crazy.",
+    "originalGloss": "나는 미쳐.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p010-021-v1",
+    "canonicalId": "ONV2-p010-021-v1",
+    "sourceId": "ON00357",
+    "markdownLines": [
+      765,
+      765
+    ],
+    "original": "The city gets to us all.",
+    "originalGloss": "도시는 우리에게 모든 것을 얻고 있습니다.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p011-064-v1",
+    "canonicalId": "ONV2-p011-064-v1",
+    "sourceId": "ON00416",
+    "markdownLines": [
+      891,
+      891
+    ],
+    "original": "Why don’t I ask you some questions?",
+    "originalGloss": "왜 나는 당신에게 질문을하지 않습니까?",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p012-075-v1",
+    "canonicalId": "ONV2-p012-075-v1",
+    "sourceId": "ON00462",
+    "markdownLines": [
+      985,
+      985
+    ],
+    "original": "Everything is fine",
+    "originalGloss": "모든 것이 괜찮습니다.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p012-075-v2",
+    "canonicalId": "ONV2-p012-075-v2",
+    "sourceId": "ON00462",
+    "markdownLines": [
+      985,
+      985
+    ],
+    "original": "Everything is going well.",
+    "originalGloss": "모든 것이 잘 갑니다.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p013-022-v1",
+    "canonicalId": "ONV2-p013-022-v1",
+    "sourceId": "ON00474",
+    "markdownLines": [
+      1012,
+      1012
+    ],
+    "original": "You’ve done some homework.",
+    "originalGloss": "당신은 일부 홈 작업을 수행했습니다.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p013-028-v1",
+    "canonicalId": "ONV2-p013-028-v1",
+    "sourceId": "ON00477",
+    "markdownLines": [
+      1018,
+      1018
+    ],
+    "original": "You should know where to stop.",
+    "originalGloss": "당신은 중지 할 곳을 알고 있어야합니다.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p014-039-v1",
+    "canonicalId": "ONV2-p014-039-v1",
+    "sourceId": "ON00521",
+    "markdownLines": [
+      1111,
+      1111
+    ],
+    "original": "Let’s go for a spin.",
+    "originalGloss": "스핀을 해보자.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p015-001-v1",
+    "canonicalId": "ONV2-p015-001-v1",
+    "sourceId": "ON00541",
+    "markdownLines": [
+      1156,
+      1156
+    ],
+    "original": "I studied Statistics.",
+    "originalGloss": "나는 통계를 연구.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p015-062-v1",
+    "canonicalId": "ONV2-p015-062-v1",
+    "sourceId": "ON00570",
+    "markdownLines": [
+      1217,
+      1217
+    ],
+    "original": "I’m letting you go.",
+    "originalGloss": "나는 너를 쫓아 버리는거야.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p017-029-v1",
+    "canonicalId": "ONV2-p017-029-v1",
+    "sourceId": "ON00631",
+    "markdownLines": [
+      1345,
+      1345
+    ],
+    "original": "It takes time and effort to learn English.",
+    "originalGloss": "영어를 배우는 시간과 노력이 있습니다.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p018-001-v1",
+    "canonicalId": "ONV2-p018-001-v1",
+    "sourceId": "ON00655",
+    "markdownLines": [
+      1399,
+      1399
+    ],
+    "original": "no one would do that.",
+    "originalGloss": "아무도 할 수 없습니다.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p018-027-v1",
+    "canonicalId": "ONV2-p018-027-v1",
+    "sourceId": "ON00668",
+    "markdownLines": [
+      1425,
+      1425
+    ],
+    "original": "It’s hard to live up to my father’s expectations.",
+    "originalGloss": "아버지의 기대에 부응하기 어렵습니다.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p019-016-v1",
+    "canonicalId": "ONV2-p019-016-v1",
+    "sourceId": "ON00700",
+    "markdownLines": [
+      1497,
+      1497
+    ],
+    "original": "It will only get worse.",
+    "originalGloss": "그것은 단지 더 나아질 것입니다.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p019-040-v1",
+    "canonicalId": "ONV2-p019-040-v1",
+    "sourceId": "ON00712",
+    "markdownLines": [
+      1521,
+      1521
+    ],
+    "original": "Do you have hard feelings for me?",
+    "originalGloss": "나를 위해 열심히 느끼고 있습니까?",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p021-035-v1",
+    "canonicalId": "ONV2-p021-035-v1",
+    "sourceId": "ON00787",
+    "markdownLines": [
+      1680,
+      1680
+    ],
+    "original": "she is my coworker.",
+    "originalGloss": "그녀는 내 동료입니다.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p028-078-v1",
+    "canonicalId": "ONV2-p028-078-v1",
+    "sourceId": "ON01075",
+    "markdownLines": [
+      2293,
+      2293
+    ],
+    "original": "I don’t belong here",
+    "originalGloss": "나는 여기에 속하지 않는다",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p028-078-v2",
+    "canonicalId": "ONV2-p028-078-v2",
+    "sourceId": "ON01075",
+    "markdownLines": [
+      2293,
+      2293
+    ],
+    "original": "I can’t fit in here.",
+    "originalGloss": "여기에는 적합하지 않습니다.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p033-062-v1",
+    "canonicalId": "ONV2-p033-062-v1",
+    "sourceId": "ON01262",
+    "markdownLines": [
+      2689,
+      2689
+    ],
+    "original": "What does that mean?",
+    "originalGloss": "그게 무슨 뜻입니까?",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p038-001-v1",
+    "canonicalId": "ONV2-p038-001-v1",
+    "sourceId": "ON01425",
+    "markdownLines": [
+      3039,
+      3039
+    ],
+    "original": "It took him 15 years to buy a house.",
+    "originalGloss": "집을 살 15 년을 걸었다.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p038-023-v1",
+    "canonicalId": "ONV2-p038-023-v1",
+    "sourceId": "ON01433",
+    "markdownLines": [
+      3061,
+      3061
+    ],
+    "original": "I teach English for a living.",
+    "originalGloss": "나는 생활에 대한 영어를 가르치고있다.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p043-009-v1",
+    "canonicalId": "ONV2-p043-009-v1",
+    "sourceId": "ON01618",
+    "markdownLines": [
+      3460,
+      3460
+    ],
+    "original": "He is driving me crazy.",
+    "originalGloss": "그는 나를 미쳐.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p049-013-v1",
+    "canonicalId": "ONV2-p049-013-v1",
+    "sourceId": "ON01848",
+    "markdownLines": [
+      3961,
+      3961
+    ],
+    "original": "Are we on the same page?",
+    "originalGloss": "우리는 같은 페이지에 있습니까?",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p078-001-v1",
+    "canonicalId": "ONV2-p078-001-v1",
+    "sourceId": "ON02941",
+    "markdownLines": [
+      6327,
+      6327
+    ],
+    "original": "I zoned out.",
+    "originalGloss": "나는 밖으로 구역.",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p086-001-v1",
+    "canonicalId": "ONV2-p086-001-v1",
+    "sourceId": "ON03238",
+    "markdownLines": [
+      6988,
+      6988
+    ],
+    "original": "Are you nuts?",
+    "originalGloss": "당신은 견과류입니까?",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  },
+  {
+    "legacyId": "p086-001-v2",
+    "canonicalId": "ONV2-p086-001-v2",
+    "sourceId": "ON03238",
+    "markdownLines": [
+      6988,
+      6988
+    ],
+    "original": "Are you out of your mind?",
+    "originalGloss": "당신의 마음이 있나니?",
+    "reason": "원본 한 위치에서 구분자 뒤 독립 구간 전체와 대응하며 동일 V1 원문이 한 건이다. 문장부호 끝과 공백만 정규화했다.",
+    "approvedForQuiz": false
+  }
+]
