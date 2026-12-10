@@ -1,0 +1,164 @@
+[
+  {
+    "legacyId": "p004-007-v1",
+    "status": "unique_source_lines",
+    "sourceCandidates": [
+      "ON00120"
+    ],
+    "sharedWith": [
+      "p004-007"
+    ],
+    "original": "stop sniffling.",
+    "originalGloss": "멈춤.",
+    "source": {
+      "page": 4,
+      "line": 7,
+      "text": "* 코를 훌쩍이다. She just sniffle(d).       // stop sniffling."
+    },
+    "markdownCandidates": [
+      {
+        "id": "ON00120",
+        "lines": [
+          [
+            260,
+            260
+          ]
+        ]
+      }
+    ],
+    "canonicalId": "ONV2-p004-007-v1",
+    "reason": "stop sniffling은 코를 그만 훌쩍이라는 명령이다. 기존 뜻 멈춤에는 행동 대상이 빠졌다.",
+    "approvedForQuiz": false,
+    "confirmedSourceId": "ON00120"
+  },
+  {
+    "legacyId": "p004-029-v1",
+    "status": "unique_source_lines",
+    "sourceCandidates": [
+      "ON00131"
+    ],
+    "sharedWith": [
+      "p004-029"
+    ],
+    "original": "reflect on yourself about your mistake.",
+    "originalGloss": "당신의 실수에 대해 스스로를 반영합니다.",
+    "source": {
+      "page": 4,
+      "line": 29,
+      "text": "* reflect on~: ~를 반성하다 à reflect on yourself about your mistake."
+    },
+    "markdownCandidates": [
+      {
+        "id": "ON00131",
+        "lines": [
+          [
+            282,
+            282
+          ]
+        ]
+      }
+    ],
+    "canonicalId": "ONV2-p004-029-v1",
+    "reason": "두 번째 영어 예문의 경계가 명확하다. 실수를 반성하는 문맥에서 스스로를 반영한다는 한국어는 오역이며 영어 결합도 검토 대상이다.",
+    "approvedForQuiz": false,
+    "confirmedSourceId": "ON00131"
+  },
+  {
+    "legacyId": "p004-033-v1",
+    "status": "unique_source_lines",
+    "sourceCandidates": [
+      "ON00133"
+    ],
+    "sharedWith": [
+      "p004-033"
+    ],
+    "original": "It’s under my name.",
+    "originalGloss": "이름 아래입니다.",
+    "source": {
+      "page": 4,
+      "line": 33,
+      "text": "** 제 이름으로 예약했습니다. It’s in my name. = It’s under my name."
+    },
+    "markdownCandidates": [
+      {
+        "id": "ON00133",
+        "lines": [
+          [
+            286,
+            286
+          ]
+        ]
+      }
+    ],
+    "canonicalId": "ONV2-p004-033-v1",
+    "reason": "등호 뒤 under my name은 예약이 내 이름으로 되어 있다는 뜻이다. 이름 아래라는 공간 번역을 보류한다.",
+    "approvedForQuiz": false,
+    "confirmedSourceId": "ON00133"
+  },
+  {
+    "legacyId": "p005-039-v1",
+    "status": "unique_source_lines",
+    "sourceCandidates": [
+      "ON00174"
+    ],
+    "sharedWith": [
+      "p005-039",
+      "p005-039-v2"
+    ],
+    "original": "I got a year off",
+    "originalGloss": "나는 1 년을 얻었다",
+    "source": {
+      "page": 5,
+      "line": 39,
+      "text": "*I took a year off = I got a year off = I had a year off"
+    },
+    "markdownCandidates": [
+      {
+        "id": "ON00174",
+        "lines": [
+          [
+            374,
+            374
+          ]
+        ]
+      }
+    ],
+    "canonicalId": "ONV2-p005-039-v1",
+    "reason": "got a year off는 일 년간 쉴 수 있게 됐다는 의미다. 일 년을 얻었다는 기존 뜻은 휴학·휴직 문맥이 빠졌다.",
+    "approvedForQuiz": false,
+    "confirmedSourceId": "ON00174"
+  },
+  {
+    "legacyId": "p005-039-v2",
+    "status": "unique_source_lines",
+    "sourceCandidates": [
+      "ON00174"
+    ],
+    "sharedWith": [
+      "p005-039",
+      "p005-039-v1"
+    ],
+    "original": "I had a year off",
+    "originalGloss": "나는 1 년을 갔다",
+    "source": {
+      "page": 5,
+      "line": 39,
+      "text": "*I took a year off = I got a year off = I had a year off"
+    },
+    "markdownCandidates": [
+      {
+        "id": "ON00174",
+        "lines": [
+          [
+            374,
+            374
+          ]
+        ]
+      }
+    ],
+    "canonicalId": "ONV2-p005-039-v2",
+    "reason": "had a year off는 일 년 동안 쉬었다는 상태다. 나는 일 년을 갔다는 한국어는 이동을 잘못 도입했다.",
+    "approvedForQuiz": false,
+    "confirmedSourceId": "ON00174"
+  }
+]

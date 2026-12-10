@@ -27,3 +27,7 @@ entries.json은 5,081개 블록을, groups.json은 297개 그룹을 담고 있�
 - 후속 검수는 원문 위치·반복 구간·기존 검수 플래그를 이용한 전수 검사와 일부 문장의 개별 언어 검토다. 모든 블록의 번역 정확성이나 293개 그룹 구성원 간 의미 대체 가능성을 개별 판정한 단계까지는 진행되지 않았다. 승인 및 퀴즈 내보내기는 0건이다.
 
 재현은 저장소 루트에서 `node docs/onv2-02/source-review.mjs <Phase4_JSON> <원본_Markdown>`을 실행한다. 입력 SHA-256이 이전 기록과 일치해야 한다.
+
+### 개별 언어 판정 후속분
+
+individual-verdicts.json에 ON00013–39 및 추가 4개 블록의 원문 구간별 판정과 G05–09, G11–12의 대체 가능성 근거를 기록했다. source-review.mjs의 자동 보류 분류와 별도로 실제로 읽은 범위다. 추가 매핑 5건은 current-mapping-decisions.json에 있으며 legacyId로 mapping-decisions.json에 우선 적용한다. 모호했던 974건 중 누적 24건 확정, 950건 보류다. 원래 한국어 뜻의 오류는 판정 사유에만 기록했다. 신규 퀴즈 승인은 0건이다. 재현 명령은 저장소 루트에서 `node docs/onv2-02/language-review.mjs`이다.
