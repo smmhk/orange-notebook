@@ -190,3 +190,10 @@ audio { display: block; width: 100%; min-height: 48px; margin: 10px 0; }
 .study-card-action, .study-card-note { font-size: 14px; }
 .study-card-note { color: var(--muted); }
 .study-card:disabled { opacity: 1; }
+
+.v2-nav { display:flex; flex-wrap:wrap; gap:.5rem; margin-block:1rem; }
+.v2-shell section, .v2-shell details { margin-block:1rem; }
+.v2-shell form { display:grid; gap:.75rem; max-width:40rem; }
+.v2-shell input, .v2-shell select, .v2-shell textarea, .v2-shell audio { max-width:100%; }
+.v2-shell li { margin-block:.6rem; overflow-wrap:anywhere; }
+.v2-shell button, .v2-nav button { min-height:2.5rem; }

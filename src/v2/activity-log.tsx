@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { assertDay, localDay } from '../../src/v2/learning'
-import { developmentRecords, writeDevelopmentRecord } from '../../src/v2/fixture-storage'
-import type { RealLifeUse } from '../../src/v2/fixture-storage'
+import { assertDay, localDay } from './learning'
+import { developmentRecords, writeDevelopmentRecord } from './fixture-storage'
+import type { RealLifeUse } from './fixture-storage'
 
 const empty = (utterance = '') => ({id:'',day:localDay(),situation:'',utterance,note:''})
 type Records = Awaited<ReturnType<typeof developmentRecords>>

@@ -56,6 +56,13 @@ const grouping = Object.fromEntries(catalog.cards.flatMap(card => {
 }))
 assert.ok(Object.values(grouping).flat().every(id=>semanticGroups.some(group=>group.id===id)))
 save('preview-groups.json',grouping)
+const releaseCards = load('quiz-approved.json')
+assert.equal(new Set(releaseCards.map(card=>card.id)).size,65)
+assert.ok(releaseCards.every(card=>card.approvedForQuiz && cards.has(card.id)))
+const releaseMembership = Object.fromEntries(releaseCards.filter(card=>grouping[card.id]).map(card=>[card.id,grouping[card.id]]))
+const releaseGroupIds = new Set(Object.values(releaseMembership).flat())
+save('release-groups.json',{membership:releaseMembership,
+  groups:semanticGroups.filter(group=>releaseGroupIds.has(group.id)).map(({id,labelKo})=>({id,labelKo}))})
 save('quiz-final-approval-review.json',quiz)
 fs.writeFileSync(new URL('integrated-legacy-map.json',dir),JSON.stringify(mapping)+'\n')
 console.log({cards:cards.size, legacyIds:knownIds.size, activeMigrationMappings:0,

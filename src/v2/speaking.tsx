@@ -1,25 +1,27 @@
 import { useEffect, useRef, useState } from 'react'
-import { createRecorder, maxSeconds, openMicrophone } from '../../src/recorder'
-import { audioLimitMessage, maxAudioBytes } from '../../src/audioFormat'
-import { fallbackScenario, isCoaching } from '../../src/v2/coaching'
-import type { Coaching } from '../../src/v2/coaching'
-import { localDay } from '../../src/v2/learning'
-import type { Card, Mode, Progress } from '../../src/v2/learning'
-import type { SavedScenario } from '../../src/v2/fixture-storage'
-import { readDevelopmentScenario, saveDevelopmentRecording, saveDevelopmentAttempt, writeDevelopmentRecord } from '../../src/v2/fixture-storage'
+import { createRecorder, maxSeconds, openMicrophone } from '../recorder'
+import { audioLimitMessage, maxAudioBytes } from '../audioFormat'
+import { fallbackScenario, isCoaching } from './coaching'
+import type { Coaching } from './coaching'
+import { localDay } from './learning'
+import type { Card, Mode, Progress } from './learning'
+import type { SavedScenario } from './fixture-storage'
+import { readDevelopmentScenario, saveDevelopmentRecording, saveDevelopmentAttempt, writeDevelopmentRecord } from './fixture-storage'
 
-async function api(path: string, body: BodyInit, contentType: string) {
-  const response = await fetch(path, { method: 'POST', headers: { 'Content-Type': contentType }, body })
+async function api(path: string, body: BodyInit, contentType: string, access?: string) {
+  const response = await fetch(path, { method: 'POST', headers: { 'Content-Type': contentType, ...(access?{'X-Orange-Access':access}:{}) }, body })
   const data = await response.json()
   if (!response.ok) throw new Error(typeof data.error === 'string' ? data.error : 'Service unavailable')
   return data
 }
-const json = (path: string, body: object) => api(path, JSON.stringify(body), 'application/json')
+
 const clean = (text: string) => text.toLowerCase().replace(/[’]/gu, "'").replace(/[.!?]+$/u, '').trim()
 
 export function Speaking({
-  db, card, progress, review, fixture, quiz, onSaved
-}: { db: IDBDatabase; card: Card; progress: Progress; review: boolean; fixture: boolean; quiz: boolean; onSaved: (failedReview: boolean) => void }) {
+  db, card, progress, review, fixture, quiz, release, access, onSaved
+}: { db: IDBDatabase; card: Card; progress: Progress; review: boolean; fixture: boolean; quiz: boolean; release:boolean; access:string; onSaved: (failedReview: boolean) => void }) {
+  const endpoint = (action:string) => import.meta.env.DEV && !release?'/api/dev-v2/'+action:'/api/v2?action='+action
+  const json = (action:string, data:object) => api(endpoint(action), JSON.stringify(data), 'application/json', release?access:undefined)
   const [mode, setMode] = useState<Mode>(review ? 'target' : 'free')
   const scenarioKey = card.id + (quiz ? ':quiz' : ':practice')
   const [snapshot, setSnapshot] = useState<SavedScenario>()
@@ -117,7 +119,7 @@ export function Speaking({
     const answer = text.trim()
     if (!/[a-z]/i.test(answer)) throw new Error('확인한 영어 전사를 입력하세요.')
     let result: unknown
-    if (fixture && demo) {
+    if (import.meta.env.DEV && fixture && demo) {
       const target = clean(answer) === clean(card.expression)
       const meaning = target || card.id === 'FIX-C05' && clean(answer) === 'we really clicked'
       result = { meaning: meaning ? 'good' : 'retry', naturalness: meaning ? 'good' : 'retry', target: target ? 'good' : 'retry',
@@ -125,7 +127,7 @@ export function Speaking({
         korean: meaning ? '연습 답변이 의도한 의미를 전달합니다.' : '같은 뜻을 다시 전달해 보세요.',
         alternative: card.id === 'FIX-C05' ? 'We really clicked.' : card.expression, uncertain: false }
     } else {
-      result = await json('/api/dev-v2/coach', { cardId: card.id, mode, transcript: answer, scenarioToken:snapshot?.token, quiz })
+      result = await json('coach', { cardId: card.id, mode, transcript: answer, scenarioToken:snapshot?.token, quiz })
     }
     if (!active.current) return
     if (!isCoaching(result)) throw new Error('피드백 형식이 올바르지 않습니다.')
@@ -158,7 +160,7 @@ export function Speaking({
     }}><option value="free">자유 말하기</option><option value="target">목표 표현</option></select></label>
     <p>{scenario}</p>
     <button disabled={busy || recording} onClick={() => void run(async () => {
-      const result = await json('/api/dev-v2/scenario', {cardId:card.id, mode, quiz})
+      const result = await json('scenario', {cardId:card.id, mode, quiz})
       if (typeof result.id!=='string' || typeof result.scenario!=='string' || typeof result.token!=='string') {
         throw new Error('상황 응답 형식이 올바르지 않습니다.')
       }
@@ -181,13 +183,13 @@ export function Speaking({
     {audio && audioUrl && <audio controls src={audioUrl} />}
     {audio && <button disabled={busy || recording} onClick={() => void run(async () => {
       if (audio.size > maxAudioBytes) throw new Error(audioLimitMessage)
-      const result = await api('/api/dev-v2/transcribe', audio, audio.type)
+      const result = await api(endpoint('transcribe'), audio, audio.type, release?access:undefined)
       if (active.current) { setText(result.text); setFeedback(undefined); setNotice('') }
     })}>음성 텍스트 변환</button>}
     <label>확인한 영어 전사 <textarea value={text} maxLength={3000} disabled={busy || recording} onChange={event => {
       setText(event.target.value);setFeedback(undefined);setNotice('')
     }} /></label>
-    {fixture && <label><input type="checkbox" checked={demo} disabled={busy || recording}
+    {import.meta.env.DEV && fixture && <label><input type="checkbox" checked={demo} disabled={busy || recording}
       onChange={event => setDemo(event.target.checked)} /> API 없이 합성 답변 테스트</label>}
     <button disabled={busy || recording || !text.trim() || review && !!feedback && !feedback.uncertain}
       onClick={() => void run(coach)}>피드백 받기</button>

@@ -373,6 +373,7 @@ function App() {
     <header className="top"><div className="shell top-inner">
       <button className="brand" disabled={busy} onClick={() => void navigate('home')}><Fruit /><span>Orange<span className="brand-light"> Notebook</span></span></button>
       <nav aria-label="Main menu">
+        {import.meta.env.VITE_ORANGE_V2_RC === '1' && <a href="/?v2=1">Orange Note V2</a>}
         {import.meta.env.DEV && <a href="/tests/v2/index.html?catalog=real">V2 학습 미리보기</a>}
         <button disabled={busy} aria-current={screen === 'home' || screen === 'practice' ? 'page' : undefined} onClick={() => void navigate('home')}>Today’s practice</button>
         <button disabled={busy} aria-current={screen === 'review' ? 'page' : undefined} onClick={() => void navigate('review')}>Review</button>
@@ -501,4 +502,11 @@ function App() {
   </>
 }
 
-createRoot(document.getElementById('root')!).render(<App />)
+const root = document.getElementById('root')!
+if (import.meta.env.VITE_ORANGE_V2_RC === '1' && new URLSearchParams(location.search).get('v2') === '1') {
+  import('./v2/release').then(({mountRelease})=>mountRelease(root)).catch(()=>{
+    createRoot(root).render(<main className="shell"><h1>Orange Note V2를 열 수 없습니다.</h1><a href="/">기존 Orange Note</a></main>)
+  })
+} else {
+  createRoot(root).render(<App />)
+}

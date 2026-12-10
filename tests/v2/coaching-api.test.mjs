@@ -65,3 +65,32 @@ test('development coaching validates card, provider output, and scenario answer 
     globalThis.fetch = original
   }
 })
+
+test('release API fails closed, checks origin, token and approved cards', async () => {
+  const {handleReleaseCoaching} = await import('../../server/release-coaching.ts')
+  const origin = 'https://orange.example.test'
+  const token = 'synthetic-release-access-code'
+  const env = {ORANGE_V2_ORIGIN:origin,ORANGE_V2_ACCESS_TOKEN:token,ORANGE_V2_PROVIDER_BUDGET_CONFIRMED:'1',GEMINI_API_KEY:'mock-key'}
+  const request = ({cardId='ON00608-review-1',access=token,from=origin,action='coach'}={})=>new Request(origin+'/api/v2?action='+action,{
+    method:'POST',headers:{Origin:from,'Content-Type':'application/json','X-Orange-Access':access},
+    body:JSON.stringify({cardId,mode:'free',transcript:'I can hardly wait for the bell.'})
+  })
+  assert.equal((await handleReleaseCoaching(request(),{})).status,503)
+  assert.equal((await handleReleaseCoaching(request({from:'https://wrong.example.test'}),env)).status,403)
+  assert.equal((await handleReleaseCoaching(request({access:'wrong'}),env)).status,401)
+  assert.equal((await handleReleaseCoaching(request({cardId:'FIX-C01'}),env)).status,400)
+  assert.equal((await handleReleaseCoaching(request({cardId:'ON00069-review-1'}),env)).status,400)
+  const original = globalThis.fetch
+  try {
+    globalThis.fetch = async (_,init) => {
+      const {contents} = JSON.parse(init.body)
+      assert.equal(JSON.parse(contents[0].parts[0].text).gloss,'쉬는 시간을 알리는 종소리를 얼마나 간절히 기다리는지 몰라.')
+      const feedback = {meaning:'good',naturalness:'good',target:'retry',feedback:'Valid paraphrase.',
+        korean:'같은 뜻을 전달했어요.',alternative:'I can hardly wait for the bell.',uncertain:false}
+      return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(feedback)}]}}]})
+    }
+    const response = await handleReleaseCoaching(request(),env)
+    assert.equal(response.status,200)
+    assert.equal((await response.json()).meaning,'good')
+  } finally { globalThis.fetch = original }
+})

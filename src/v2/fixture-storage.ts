@@ -2,10 +2,10 @@ import approvedQuiz from '../../docs/onv2-02/quiz-approved.json'
 import { applyAttempt, localDay } from './learning'
 import type { Attempt, Card, Progress, Reward } from './learning'
 
-export type DevelopmentDatabaseName = 'orange-notebook-v2-fixture' | 'orange-notebook-v2-preview'
+export type DevelopmentDatabaseName = 'orange-notebook-v2-fixture' | 'orange-notebook-v2-preview' | 'orange-notebook-v2'
 
 function assertDevelopmentName(name: string): asserts name is DevelopmentDatabaseName {
-  if (name !== 'orange-notebook-v2-fixture' && name !== 'orange-notebook-v2-preview') {
+  if (name !== 'orange-notebook-v2-fixture' && name !== 'orange-notebook-v2-preview' && name !== 'orange-notebook-v2') {
     throw new Error('Unsupported development database')
   }
 }
