@@ -2,12 +2,12 @@
 
 ## 현재 상태
 
-출시 전 회귀와 인계 문서를 완료했다. 운영 전환, 실제 사용자 DB 접근·이전과 main 병합은 Mandy의 별도 최종 승인 대기다. Mandy는 이번 인계에서 **Preview 9/9 PASS**를 보고했고, 실제 공급자 테스트는 모의 검증까지만 진행하기로 결정했다. [Preview 검증 보고서](ONV2-09D_PREVIEW_VALIDATION_REPORT.md)
+Mandy의 최종 승인 후 실제 V1 사전 백업을 검증하고, 2026-12-10에 기존 운영 주소로 V2를 출시했다. 아래 **운영 배포 결과**에 실제 운영 확인 범위를 기록했다. Mandy는 이번 인계에서 **Preview 9/9 PASS**를 보고했고, 실제 공급자 테스트는 모의 검증까지만 진행하기로 결정했다. [Preview 검증 보고서](ONV2-09D_PREVIEW_VALIDATION_REPORT.md)
 
 | 대상 | 확인 결과 |
 | --- | --- |
 | 코드 기준 | feature/orange-note-v2의 `6a317b742bf987e6b8ada333dc01f8f2423c025c`. 승인 디자인 B. My English Notebook |
-| 운영 기준 | Vercel의 Production 브랜치 `main`. 현재 V1 배포 `dpl_Tb5FMtemo8f7kq1EoZDAYPTdwosJ`, 커밋 `24366cf3042fd637960b4ce51df917b2728f99ed` |
+| 롤백 기준 | Vercel의 Production 브랜치 `main`. V2 출시 직전 V1 배포 `dpl_Tb5FMtemo8f7kq1EoZDAYPTdwosJ`, 커밋 `24366cf3042fd637960b4ce51df917b2728f99ed` |
 | V1 저장 구조 | 운영 커밋 소스에서 IndexedDB `orange-notebook` v1을 확인했다. `recordings`는 녹음 ID 키, 오디오 Blob, 전사 및 평가를 저장한다. `progress`는 카드 키별 복습 일정·단계·earned를 저장한다. 607은 IndexedDB 행 우선이며 없으면 같은 origin의 localStorage `orange-notebook:v1:607`을 사용한다. |
 | V2 보호 | V1 키 4,976개 유지, 이전 승인 매핑 0개. 앱의 가져오기는 파일 검증 후 명시 적용이며 V1 원본은 그대로 둔다. V1·V2 보상은 기존 보상과 신규 지급을 구분해 합산한다. |
 
@@ -33,4 +33,15 @@
 3. 기존 origin과 학습 프로필의 V1 홈에서 진도·녹음 재생·오렌지를 확인한다. V1 기록 부재나 음성·보상 불일치가 있으면 실제 데이터에 덮어쓰기 전에 승인받고, 격리된 프로필에서 보관본을 대조해 복구를 검증한다. V2 백업과 V1 안전 보관본을 구분해서 사용한다.
 4. 공급자 비용 또는 키 문제면 해당 전용 키의 비활성화와 비용 확인을 승인받아 진행한다. Vercel 설정 변경은 새 배포에 반영되며, 앞선 배포를 가리키는 롤백이 DB나 공급자 상태까지 되돌리지는 않는다. 원인을 해결하고 재승인한 뒤에만 정상 운영 배포 흐름을 복구한다. [배포 롤백의 환경 설정 동작](https://vercel.com/docs/instant-rollback)
 
-실제 운영 배포, 사용자 데이터 복구 및 출시 후 검증은 미실행이다.
+## 운영 배포 결과
+
+| 대상 | 결과 |
+| --- | --- |
+| 사전 V1 백업 | Chrome 기본 프로필의 운영 origin IndexedDB 데이터 파일 5개를 복제 전후 바이트 대조했다. 격리 Chrome에서 동일 origin의 복제본을 읽기 전용으로 조회해 진도 0건과 녹음 0건을 직접 내보냈다. 기존 프로필의 운영 Local Storage에는 레코드가 없었고 607 보조 기록도 없었다. |
+| 무결성 | `orange-notebook-v1-safety-archive-direct-2026-12-10.json`의 원본 origin, 스키마, payload SHA-256, 스토어 수량과 키 유일성 검사 통과. 파일 SHA-256은 `c156dd05833d89854e746000920547013750c13d0c2b2fb4cea1c00216d97fc0`이다. |
+| Git 및 Production | `main`을 승인 커밋 `5881eb64ca86be0f42668fb4ae192f4894f52720`으로 fast-forward했다. Vercel Production 배포 `dpl_FBGmjZjBDdBVdSHBPitKE6nwick3`에서 같은 SHA, `main`, Ready 및 기존 도메인 연결을 확인했다. [배포 상세](https://vercel.com/smmhk/orange-notebook/FBGmjZjBDdBVdSHBPitKE6nwick3) |
+| 출시 후 확인 | 같은 Chrome 프로필에서 운영 V2 홈, 4,511장, Learn 영어 검색, Done, 승인 퀴즈 65장을 확인했다. Chrome 390px 에뮬레이션에서 홈이 표시됐다. V1 경로와 오렌지 0개·녹음 0건, V2 설정에서 진도 0건·607 없음과 백업 검증 전 가져오기 잠금을 확인했다. |
+| 운영 UI 백업 | 운영 V2의 V1 백업 버튼으로 생성한 별도 JSON을 내려받았다. 앱 내부 검증과 파일 SHA-256·수량 재검증이 통과했다. 원본 기록이 비어 있어 실제 가져오기와 복원은 실행하지 않았다. |
+| AI와 후속 확인 | Production의 V2 화면 활성화 플래그와 기존 도메인 origin만 등록했다. V2 전용 키·비용 게이트가 없음을 확인했고, 전사·상황·코칭 경로는 공급자 요청 전 503을 반환했다. 실제 AI 호출·실물 마이크·모바일 실기기는 이번 출시 검증 범위 밖이다. |
+
+[운영 V2](https://orange-notebook.vercel.app/?v2=1) · [기존 V1](https://orange-notebook.vercel.app/)
