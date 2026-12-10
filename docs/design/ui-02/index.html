@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orange Note · 디자인 시안</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 "Segoe UI","Malgun Gothic",sans-serif;color:#29221d;background:#eeeae2}
+a{color:inherit;text-underline-offset:.19em}
+button{font:inherit;color:inherit;cursor:pointer}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #0069b5;outline-offset:4px}
+button:disabled{cursor:default}
+h1,h2,p{margin:0}
+h1,h2{text-wrap:balance}
+p{max-width:66ch;overflow-wrap:anywhere}
+.skip{position:absolute;left:16px;top:12px;transform:translateY(-150%);background:#fff;padding:12px;z-index:2}
+.skip:focus{transform:none}
+.comparison{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:10px clamp(16px,4vw,60px);background:#272521;color:#fff}
+.comparison strong{font-size:.85rem}
+.comparison nav{display:flex;gap:6px}
+.comparison a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:5px 13px;text-decoration:none;border:1px solid transparent;font-size:.83rem}
+.comparison a[aria-current]{background:#fff5e0;color:#272521}
+.comparison a:hover{border-color:#fff5e0}
+.sample{color:#e2d7c8;font-size:.78rem}
+.shell{min-height:calc(100svh - 64px);background:var(--paper);color:var(--ink)}
+.shell ::selection{background:var(--wash);color:var(--ink)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:1.18rem;font-weight:800;letter-spacing:-.035em;white-space:nowrap}
+.brand i{display:inline-block;width:12px;height:12px;background:var(--fruit);border-radius:50%;margin-right:8px;vertical-align:baseline}
+.tabs{display:flex;gap:10px}
+.tabs a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;white-space:nowrap;text-decoration:none;font-weight:650;font-size:.9rem}
+.tabs a[aria-current]{box-shadow:inset 0 -2px var(--accent);color:var(--accent)}
+.tabs a:hover{text-decoration:underline}
+.frame{min-width:0}
+.heading{font:var(--display);letter-spacing:-.035em;line-height:1;margin-bottom:20px}
+.lede{color:var(--muted);margin-bottom:24px}
+.body-title{font-size:1.1rem;line-height:1.3}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:20px}
+.cta,.quiet{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:8px;padding:9px 17px;text-decoration:none;border:1px solid var(--accent);font-weight:700;background:var(--accent);color:var(--onAccent);border-radius:var(--curve)}
+.quiet{background:transparent;color:var(--ink);border-color:var(--line)}
+.cta:hover,.quiet:hover{text-decoration:underline;text-underline-offset:.2em}
+.rule{border-top:1px solid var(--line)}
+.aside{padding:22px 0}
+.aside p{margin-top:8px;color:var(--muted)}
+.phrase{font:var(--quote);letter-spacing:-.025em;line-height:1.1;overflow-wrap:anywhere}
+.meaning{margin-top:15px;color:var(--muted)}
+.surface{padding:clamp(19px,4vw,42px);min-width:0}
+.index{list-style:none;padding:0;margin:0}
+.index button{background:none;border:0;display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:9px 10px;text-align:left}
+.index button[aria-pressed=true]{background:var(--wash);color:var(--ink);box-shadow:inset 3px 0 var(--accent);font-weight:700}
+.index button:hover{text-decoration:underline}
+.index li+li{border-top:1px solid var(--line)}
+.index small{color:var(--muted);font-variant-numeric:tabular-nums}
+.state{min-height:1.55em;margin-top:12px;color:var(--muted)}
+textarea{display:block;width:100%;min-height:110px;margin-top:7px;padding:12px;border:1px solid var(--line);border-radius:var(--curve);font:inherit;background:var(--paper);color:var(--ink);resize:vertical}
+label{display:block;font-weight:700}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.modes button{min-height:44px;border:1px solid var(--line);padding:7px 12px;background:var(--paper);border-radius:var(--curve)}
+.modes button[aria-pressed=true]{background:var(--wash);color:var(--ink);border-color:var(--accent);font-weight:700}
+.result{padding:17px 0;border-bottom:1px solid var(--line)}
+.result:first-child{padding-top:0}
+.result p{margin-top:5px;color:var(--muted)}
+.result.sample-english p{color:var(--ink)}
+.editorial{--paper:#fbf4e8;--ink:#282018;--muted:#594839;--accent:#993011;--onAccent:#fff8ec;--fruit:#cc4d19;--line:#b09a80;--wash:#f6d5ba;--curve:0;--display:clamp(3rem,7.4vw,6rem) Georgia,serif;--quote:clamp(2.1rem,4vw,4.1rem) Georgia,serif;padding:0 clamp(16px,5.6vw,84px) 42px}
+.editorial .top{border-bottom:2px solid;padding:9px 0}
+.editorial .brand{font:700 1.4rem Georgia,serif}
+.editorial .frame{max-width:1320px;margin:auto;padding-top:clamp(28px,5vw,75px)}
+.editorial .home,.editorial .exercise{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,75px);align-items:start}
+.editorial .home .aside{margin-top:38px}
+.print{background:#e35a23;color:#22150f;min-height:460px;padding:22px 26px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.print .orbit{position:absolute;inset:15% auto auto 50%;width:min(77%,310px);aspect-ratio:1;transform:translateX(-50%) rotate(-16deg);border-radius:48% 54% 49% 52%;background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 12px,#50200f 13px 14px), conic-gradient(from 15deg,#f9b15c,#f47833,#ffbb5e,#f47833,#f9b15c);border:2px solid #50200f}
+.print .caption{position:relative;z-index:1;border-top:1px solid;padding-top:12px;align-self:stretch;font:700 1.45rem Georgia,serif}
+.print small{position:relative;z-index:1;font-weight:700}
+.editorial .surface{border:1px solid var(--line);background:#fff9ee}
+.editorial .page-header{border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:25px}
+.notebook{--paper:#f7f4e8;--ink:#18372b;--muted:#4a5847;--accent:#245643;--onAccent:#fffdf4;--fruit:#ba512d;--line:#9aa893;--wash:#e4ead9;--curve:2px;--display:clamp(2.6rem,6vw,5.3rem) Cambria,Georgia,serif;--quote:clamp(2rem,4.9vw,4.7rem) Cambria,Georgia,serif;display:grid;grid-template-columns:252px minmax(0,1fr)}
+.notebook .top{background:#e6ebdd;border-right:1px solid #9aa893;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:30px 20px;gap:35px}
+.notebook .tabs{flex-direction:column;gap:6px}
+.notebook .tabs a{justify-content:flex-start}
+.notebook .tabs a[aria-current]{background:#f7f4e8;box-shadow:inset 3px 0 var(--accent)}
+.notebook .frame{padding:clamp(26px,5vw,70px);max-width:1160px;width:100%;margin:0 auto}
+.notebook .sheet{border:1px solid var(--line);border-left:4px double #b4634d;background:repeating-linear-gradient(to bottom,#fffcf0 0 31px,#dce3d3 31px 32px);box-shadow:5px 6px 0 #dedfd1;padding:clamp(19px,4.5vw,48px)}
+.notebook .home .sheet{padding-block:clamp(30px,7vw,90px)}
+.notebook .aside{margin-top:27px}
+.notebook .exercise{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,.43fr);gap:25px;align-items:start}
+.notebook .exercise .sheet{grid-column:1;grid-row:1}
+.notebook .exercise .index-panel{grid-column:2;grid-row:1}
+.notebook .index-panel{border-top:2px solid var(--ink)}
+.notebook .index-panel h2{padding:12px 0}
+.notebook .speak-column{display:grid;grid-template-columns:minmax(0,.35fr) minmax(0,1fr);gap:26px;align-items:start}
+.notebook .speak-column .sheet{grid-column:2;grid-row:1}
+.notebook .speak-column .aside{grid-column:1;grid-row:1;margin-top:0}
+.ritual .speak-column>.aside:first-child{margin:0 0 25px;padding:16px 18px;border:0;border-left:3px solid var(--accent);background:#1d3248}
+.ritual{--paper:#17283d;--ink:#fff3db;--muted:#d6d9e0;--accent:#ffbb7e;--onAccent:#222b38;--fruit:#ffad6b;--line:#758698;--wash:#304861;--curve:20px;--display:800 clamp(2.6rem,6vw,5.6rem) "Segoe UI","Malgun Gothic",sans-serif;--quote:700 clamp(2.1rem,4.9vw,4.3rem) "Segoe UI",sans-serif;padding:0 clamp(16px,5vw,74px) 42px}
+.ritual :focus-visible,.comparison :focus-visible{outline-color:#ffcc85}
+.ritual .top{border-bottom:1px solid var(--line);max-width:1300px;margin:auto;padding:10px 0}
+.ritual .frame{max-width:840px;margin:auto;padding-top:clamp(28px,5vw,62px)}
+.ritual .page-header{text-align:center}
+.ritual .page-header .lede{margin-inline:auto}
+.ritual .stage{background:linear-gradient(145deg,#ffd4a7,#ee986e);color:#242c3a;min-height:324px;border-radius:32px 32px 9px 9px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;padding:clamp(22px,5vw,52px);overflow:hidden}
+.ritual .stage .heading{font-size:clamp(2.7rem,6vw,5.2rem);margin-bottom:17px}
+.ritual .stage p{color:#242c3a}
+.ritual .stage :focus-visible{outline-color:#25344a}
+.ritual .stage .cta{background:#25344a;color:#fff3db;border-color:#25344a}
+.sun{width:clamp(80px,20vw,230px);aspect-ratio:1;border:1px solid #813e30;border-radius:100%;background:radial-gradient(circle,#ffd889 0 47%,transparent 48%),repeating-radial-gradient(circle,#813e30 0 1px,transparent 1px 12px)}
+.ritual .route{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ritual .route a{display:flex;align-items:center;min-height:58px;gap:9px;border-top:1px solid var(--line);text-decoration:none}
+.ritual .route a:hover{text-decoration:underline}
+.ritual .route span{display:grid;place-items:center;min-width:25px;height:25px;border-radius:50%;background:var(--wash);color:var(--ink);font-size:.8rem}
+.ritual .surface{background:#21364e;border:1px solid #758698;border-radius:25px}
+.ritual .exercise{display:flex;flex-direction:column-reverse;gap:24px}
+.ritual .exercise .index{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ritual .exercise .index li{border:0}
+.ritual .index-panel h2{margin-bottom:9px}
+.ritual .aside{margin-top:21px}
+@media(max-width:720px){
+ .comparison{gap:4px 12px;flex-wrap:wrap;padding:8px 12px}.comparison .sample{order:3;width:100%}.comparison a{padding-inline:9px}
+ .top,.notebook .top{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+ .tabs,.notebook .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+ .tabs a,.notebook .tabs a{justify-content:center;padding-inline:2px;font-size:.83rem}
+ .editorial .home,.editorial .exercise,.notebook .exercise{display:flex;flex-direction:column;gap:24px}
+ .editorial .home>*,.editorial .exercise>*,.notebook .exercise>*{width:100%}
+ .editorial .home .aside{margin-top:24px}.print{min-height:250px}.print .orbit{width:169px;inset-block-start:12%}
+ .notebook{display:block}.notebook .top{padding:9px 16px 6px;border-right:0;border-bottom:1px solid var(--line)}
+ .notebook .speak-column{display:flex;flex-direction:column;gap:18px}.notebook .speak-column>*{width:100%}.notebook .exercise{flex-direction:column-reverse}.notebook .frame{padding:26px 16px 38px}
+ .ritual .stage{min-height:265px}.ritual .exercise .index{grid-template-columns:1fr}
+}
+@media(max-width:400px){
+ .comparison a{padding-inline:7px}.comparison strong{width:100%}
+ .ritual .stage{grid-template-columns:1fr;position:relative}.ritual .stage>div:first-child{position:relative;z-index:1}.sun{position:absolute;bottom:19px;right:16px;width:75px}
+ .ritual .route{grid-template-columns:1fr;gap:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">학습 내용으로 건너뛰기</a>
+<header class="comparison">
+<strong>Orange Note V2 디자인 비교</strong>
+<nav id="concepts" aria-label="디자인 시안"></nav>
+<span class="sample">합성 예시 · 저장 및 전송 없음</span>
+</header>
+<div id="app"></div>
+<script>
+const concepts = {
+  a: {name:'Orange Editorial', style:'editorial', mark:'Orange Note', title:'입 밖으로,\n한 문장.'},
+  b: {name:'My English Notebook', style:'notebook', mark:'My English Notebook', title:'오늘의 영어 노트'},
+  c: {name:'Orange Daily Ritual', style:'ritual', mark:'Orange Daily Ritual', title:'오늘도 한 문장.'},
+};
+const pages = {home:'Home',learn:'Learn',speak:'Speak',feedback:'AI Feedback'};
+const cards = [
+  {hint:'일정 정하기', english:'That works for me.', korean:'저는 그 시간 괜찮아요.', context:'친구가 커피 약속 시간을 제안할 때', alternative:'That time sounds good to me.', meaningFeedback:'Your reply makes it clear that the suggested time works for you.', naturalFeedback:'This is a concise, natural way to accept a proposed time.', note:'제안받은 시간이 괜찮다고 짧고 자연스럽게 수락하는 표현이에요.'},
+  {hint:'잠시 생각하기', english:'Let me think about it.', korean:'생각해 보고 말씀드릴게요.', context:'바로 답하기 어려운 제안을 받았을 때', alternative:'Can I get back to you on that?', meaningFeedback:'You ask for time to consider the suggestion before answering.', naturalFeedback:'This is a natural way to hold off on giving an immediate answer.', note:'바로 결정하기 어렵고 생각할 시간이 필요할 때 쓰는 표현이에요.'},
+  {hint:'길 묻기', english:'Is it within walking distance?', korean:'걸어서 갈 만한 거리인가요?', context:'가까운 서점을 찾아가는 길에', alternative:'Can I walk there from here?', meaningFeedback:'You ask whether the destination is close enough to reach on foot.', naturalFeedback:'Within walking distance is a common way to describe a place you can walk to.', note:'걸어서 갈 수 있을 정도로 목적지가 가까운지 물어볼 때 쓸 수 있어요.'},
+];
+const state = {card:0,known:new Set(), mode:'target', transcript:'', recording:false, error:false, result:null};
+const app = document.querySelector('#app');
+const routes = document.querySelector('#concepts');
+const pageTitle = (title, subtitle) => '<header class="page-header"><h1 class="heading" id="view-title">'+title+'</h1><p class="lede">'+subtitle+'</p></header>';
+const link = (page,label,style='cta') => '<a class="'+style+'" href="'+address(page)+'">'+label+'</a>';
+const button = (action,label,style='cta') => '<button class="'+style+'" type="button" data-action="'+action+'">'+label+'</button>';
+const wrap = (tag,cls,body) => '<'+tag+' class="'+cls+'">'+body+'</'+tag+'>';
+let concept,page;
+function address(next, variant=concept) {return '#'+variant+'/'+next;}
+function home() {
+  const title = concepts[concept].title.replace('\n','<br>');
+  const start = link('learn','오늘의 표현 배우기');
+  const aside = '<section class="aside rule"><h2 class="body-title">오늘의 상황</h2><p>친구와 약속 시간을 잡아요. 제안받은 시간에 갈 수 있다고 말해 보세요.</p><div class="actions">'+link('speak','바로 말하기','quiet')+'</div></section>';
+  if(concept==='a') return '<div class="home"><div>'+pageTitle(title,'일상에서 바로 꺼내 쓸 영어를 한 문장씩 익혀요.')+start+aside+'</div><div class="print"><small>오늘의 표현</small><div class="orbit" aria-hidden="true"></div><p class="caption" lang="en">“That works for me.”</p></div></div>';
+  if(concept==='b') return '<div class="home"><div class="sheet">'+pageTitle(title,'자주 쓸 표현을 모아 두고 내 말로 연습해요.')+'<p class="phrase" lang="en">That works for me.</p><p class="meaning">저는 그 시간 괜찮아요.</p><div class="actions">'+start+'</div></div>'+aside+'</div>';
+  return '<div class="home"><section class="stage"><div><h1 class="heading" id="view-title">'+title+'</h1><p>표현을 익히고, 소리 내어 말하고, 피드백을 받아요.</p><div class="actions">'+start+'</div></div><div class="sun" aria-hidden="true"></div></section><ol class="route">'+Object.entries({learn:'표현 익히기',speak:'소리 내어 말하기',feedback:'피드백 보기'}).map(([key,label],i)=>'<li><a href="'+address(key)+'"><span aria-hidden="true">'+(i+1)+'</span>'+label+'</a></li>').join('')+'</ol></div>';
+}
+function learn() {
+  const card = cards[state.card];
+  const known = state.known.has(state.card);
+  const index = '<section class="index-panel"><h2 class="body-title">표현 목록</h2><ul class="index">'+cards.map((item,i)=>'<li><button type="button" data-card="'+i+'" aria-pressed="'+(state.card===i)+'"><small aria-hidden="true">'+String(i+1).padStart(2,'0')+'</small>'+item.hint+(state.known.has(i)?' · 완료':'')+'</button></li>').join('')+'</ul></section>';
+  const content = '<article class="surface sheet"><h2 class="phrase" lang="en">'+card.english+'</h2><p class="meaning">'+card.korean+'</p><section class="aside rule" style="margin-top:24px"><h3 class="body-title">이렇게 써요</h3><p>'+card.context+'</p></section><div class="actions">'+link('speak','이 표현 말해 보기')+button('known',known?'Learn으로 되돌리기':'학습 완료','quiet')+'</div><p class="state" role="status">'+(known?'Done에 표시됩니다.':'Learn에 표시됩니다.')+'</p></article>';
+  return pageTitle('표현 익히기','상황과 뜻을 함께 살펴보고, 소리 내어 말해 보세요.')+wrap('div','exercise',index+content);
+}
+function speak() {
+  const card = cards[state.card];
+  const target = state.mode==='target';
+  return pageTitle('소리 내어 말하기','예시 전사를 불러오거나 직접 영어 문장을 입력해 흐름을 체험하세요.')+
+    wrap('div',concept==='a'?'exercise':'speak-column',
+      '<section class="aside rule"><h2 class="body-title">말하기 상황</h2><p>'+card.context+'</p>'+(target?'<p>목표 표현 <strong lang="en">'+card.english+'</strong></p>':'<p>이 상황에서 평소에 쓰는 말로 답해 보세요.</p>')+'</section>'+
+      '<section class="surface sheet" aria-label="말하기 연습"><div class="modes" role="group" aria-label="말하기 방식">'+['target','free'].map((mode,i)=>'<button type="button" data-mode="'+mode+'" aria-pressed="'+(mode===state.mode)+'">'+['목표 표현','자유 말하기'][i]+'</button>').join('')+'</div><label for="speech">영어로 한 말</label><textarea id="speech" name="speech" lang="en" autocomplete="off" placeholder="That works for me…"></textarea><div class="actions">'+button('record',state.recording?'녹음 끝내기 (모의)':'녹음 시작 (모의)','quiet')+button('feedback','예시 피드백 보기')+'</div><p class="state" id="speech-status" role="status">'+(state.recording?'모의 녹음 중입니다. 끝내면 예시 문장이 채워집니다.':state.error?'영어 문장을 입력하거나 모의 녹음을 끝낸 뒤 다시 시도하세요.':'')+'</p></section>');
+}
+function feedback() {
+  if(!state.result) return pageTitle('AI 피드백','말하기를 마치면 예시 피드백을 확인할 수 있어요.')+link('speak','말하기 시작');
+  const card = cards[state.result.card];
+  const example = state.result.example;
+  const result = (title,text,english=false) => '<section class="result'+(english?' sample-english':'')+'"><h2 class="body-title">'+title+'</h2><p'+(english?' lang="en"':'')+'>'+text+'</p></section>';
+  const content = '<section class="surface sheet" aria-label="예시 피드백">'+result('의미 전달 · 예시',card.meaningFeedback,true)+result('자연스러움 · 예시',card.naturalFeedback,true)+result('다른 표현',card.alternative,true)+'<div class="actions"><button type="button" class="quiet" data-action="korean" aria-expanded="false" aria-controls="korean">한국어로 설명 보기</button></div><p id="korean" class="meaning" hidden>'+card.note+'</p></section>';
+  const response = '<section class="aside rule"><h2 class="body-title">'+(example?'연습한 문장':'입력한 문장')+'</h2><p lang="en" id="response"></p><div class="actions">'+link('speak','다시 말하기','quiet')+'</div></section>';
+  return pageTitle('AI 피드백','샘플 답변의 화면 예시입니다. 입력한 문장의 평가는 실행되지 않습니다.')+wrap('div',concept==='a'?'exercise':'speak-column',concept==='a'?response+content:content+response);
+}
+function render(focusTarget) {
+  const variant = concepts[concept];
+  routes.innerHTML = Object.entries(concepts).map(([id,item])=>'<a href="'+address(page,id)+'" lang="en" aria-label="'+item.name+'"'+(id===concept?' aria-current="true"':'')+'>'+id.toUpperCase()+' <span>· '+item.name.split(' ').at(-1)+'</span></a>').join('');
+  app.innerHTML = '<div class="shell '+variant.style+'"><header class="top"><span class="brand" lang="en" translate="no"><i aria-hidden="true"></i>'+variant.mark+'</span><nav class="tabs" aria-label="학습 화면">'+Object.entries(pages).map(([key,label])=>'<a href="'+address(key)+'" lang="en"'+(page===key?' aria-current="page"':'')+'>'+label+'</a>').join('')+'</nav></header><main id="main" class="frame" tabindex="-1" aria-labelledby="view-title">'+({home,learn,speak,feedback}[page]())+'</main></div>';
+  const field = document.querySelector('#speech');
+  if(field) field.value=state.transcript;
+  const response = document.querySelector('#response');
+  if(response) response.textContent = state.result.transcript;
+  if(focusTarget) document.querySelector(focusTarget)?.focus();
+}
+function readRoute() {
+  if(location.hash==='#main') {document.querySelector('#main')?.focus();return;}
+  const [variant,screen] = location.hash.slice(1).split('/');
+  const next = Object.hasOwn(pages,screen)?screen:'home';
+  if(page==='speak'&&next!=='speak'){state.recording=false;state.error=false;}
+  concept=Object.hasOwn(concepts,variant)?variant:'a';
+  page=next;
+  render('#main');
+  window.scrollTo(0,0);
+}
+app.addEventListener('input',event=>{
+  if(event.target.id==='speech'){state.transcript=event.target.value;state.error=false;document.querySelector('#speech-status').textContent='';}
+});
+app.addEventListener('click',event=>{
+  const control=event.target.closest('button');
+  if(!control)return;
+  if(control.dataset.card!==undefined){
+    state.card=Number(control.dataset.card);state.transcript='';render('[data-card="'+state.card+'"]');return;
+  }
+  if(control.dataset.mode){state.mode=control.dataset.mode;render('[data-mode="'+state.mode+'"]');return;}
+  switch(control.dataset.action){
+    case 'known':
+      if(state.known.has(state.card))state.known.delete(state.card);
+      else state.known.add(state.card);
+      render('[data-action="known"]');
+      break;
+    case 'record':
+      state.recording=!state.recording;
+      state.error=false;
+      if(!state.recording)state.transcript=cards[state.card].english;
+      render('[data-action="record"]');
+      if(!state.recording)document.querySelector('#speech-status').textContent='예시 전사를 채웠습니다.';
+      break;
+    case 'feedback':
+      if(state.recording||!state.transcript.trim()){
+        state.error=true;
+        document.querySelector('#speech-status').textContent=state.recording?'모의 녹음을 먼저 끝내세요.':'영어 문장을 입력하거나 모의 녹음을 끝낸 뒤 다시 시도하세요.';
+        document.querySelector(state.recording?'[data-action="record"]':'#speech').focus();
+        return;
+      }
+      state.result={card:state.card,transcript:state.transcript,example:state.transcript===cards[state.card].english};
+      location.hash=address('feedback').slice(1);
+      break;
+    case 'korean': {
+      const note=document.querySelector('#korean');
+      note.hidden=!note.hidden;
+      control.setAttribute('aria-expanded',String(!note.hidden));
+      control.textContent=note.hidden?'한국어로 설명 보기':'한국어 설명 접기';
+      break;
+    }
+  }
+});
+document.querySelector('#skip').addEventListener('click',event=>{
+  event.preventDefault();
+  document.querySelector('#main').focus();
+});
+window.addEventListener('hashchange',readRoute);
+readRoute();
+</script>
+</body>
+</html>

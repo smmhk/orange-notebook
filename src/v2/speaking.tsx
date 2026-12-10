@@ -17,6 +17,8 @@ async function api(path: string, body: BodyInit, contentType: string, access?: s
 
 const clean = (text: string) => text.toLowerCase().replace(/[’]/gu, "'").replace(/[.!?]+$/u, '').trim()
 
+const ratingText = {good:'좋음', polish:'다듬기', retry:'다시 연습'}
+
 export function Speaking({
   db, card, progress, review, fixture, quiz, release, access, onSaved
 }: { db: IDBDatabase; card: Card; progress: Progress; review: boolean; fixture: boolean; quiz: boolean; release:boolean; access:string; onSaved: (failedReview: boolean) => void }) {
@@ -34,10 +36,12 @@ export function Speaking({
   const [hinted, setHinted] = useState(false)
   const [busy, setBusy] = useState(false)
   const [recording, setRecording] = useState(false)
+  const [recordingSeconds, setRecordingSeconds] = useState(0)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [demo, setDemo] = useState(false)
   const active = useRef(false)
+  const feedbackHeading = useRef<HTMLHeadingElement>(null)
   const recorder = useRef<MediaRecorder | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
@@ -63,6 +67,17 @@ export function Speaking({
     setAudioUrl(url)
     return () => URL.revokeObjectURL(url)
   }, [audio])
+
+  useEffect(() => {
+    if (!recording) return
+    const started = Date.now()
+    const interval = setInterval(() => setRecordingSeconds(Math.floor((Date.now() - started) / 1000)), 1000)
+    return () => clearInterval(interval)
+  }, [recording])
+
+  useEffect(() => {
+    if (feedback) feedbackHeading.current?.focus()
+  }, [feedback])
 
   async function run(action: () => Promise<void>) {
     setBusy(true)
@@ -107,6 +122,7 @@ export function Speaking({
       }
       current.start()
       recorder.current = current
+      setRecordingSeconds(0)
       setRecording(true)
       timer.current = setTimeout(() => { if (current.state !== 'inactive') current.stop() }, maxSeconds * 1000)
     } catch (failure) {
@@ -151,7 +167,8 @@ export function Speaking({
   }
 
   return <section aria-label="말하기 연습">
-    <h2>{review ? '단계별 복습' : quiz ? '승인 카드 퀴즈' : '말하기 연습'}</h2>
+    <h1 className="notebook-title" tabIndex={-1}>{review ? '단계별 복습' : quiz ? '승인 카드 퀴즈' : '말하기 연습'}</h1>
+    <div className="notebook-session-grid"><div className="notebook-rule notebook-prompt"><h2>말하기 상황</h2>
     {!fixture && !quiz && <p>실제 카드 코칭입니다. 채점과 보상은 승인 카드 퀴즈에서 적용됩니다.</p>}
     {quiz && <p>한국어 뜻 · {card.meaning}</p>}
     <label>방식 <select value={mode} disabled={busy || recording} onChange={event => {
@@ -177,10 +194,14 @@ export function Speaking({
     {!review && !quiz && mode === 'target' && <p lang="en">{card.expression}</p>}
     {(review || quiz) && <button disabled={busy || recording} onClick={() => setHinted(true)}>목표 표현 힌트</button>}
     {(review || quiz) && hinted && <p lang="en">{card.expression}</p>}
+    </div><div className="notebook-sheet notebook-recorder" aria-busy={busy}>
+    <h2>녹음 및 전사</h2>
+    {recording && <p className="notebook-recording"><span className="notebook-orange" aria-hidden="true" /> <span role="status">녹음 중</span> <span className="notebook-time" aria-label="경과 초">{recordingSeconds}초</span></p>}
+    {busy && <p role="status">말하기 작업 중…</p>}
     {recording
       ? <button onClick={() => recorder.current?.stop()}>녹음 중지</button>
       : <button disabled={busy} onClick={() => void run(record)}>녹음 시작</button>}
-    {audio && audioUrl && <audio controls src={audioUrl} />}
+    {audio && audioUrl && <audio controls aria-label="녹음 재생" src={audioUrl} />}
     {audio && <button disabled={busy || recording} onClick={() => void run(async () => {
       if (audio.size > maxAudioBytes) throw new Error(audioLimitMessage)
       const result = await api(endpoint('transcribe'), audio, audio.type, release?access:undefined)
@@ -191,17 +212,28 @@ export function Speaking({
     }} /></label>
     {import.meta.env.DEV && fixture && <label><input type="checkbox" checked={demo} disabled={busy || recording}
       onChange={event => setDemo(event.target.checked)} /> API 없이 합성 답변 테스트</label>}
-    <button disabled={busy || recording || !text.trim() || review && !!feedback && !feedback.uncertain}
+    <button className="notebook-primary" disabled={busy || recording || !text.trim() || review && !!feedback && !feedback.uncertain}
       onClick={() => void run(coach)}>피드백 받기</button>
-    {error && <p role="alert">{error}</p>}
-    {feedback && <div>
-      <p lang="en">{feedback.feedback}</p>
-      {quiz && <p>검토 표현 <span lang="en">{card.expression}</span></p>}
-      <p>의미 {feedback.meaning} · 자연스러움 {feedback.naturalness}{mode === 'target' && ' · 목표 ' + feedback.target}</p>
-      <p>북미식 대체 표현 <span lang="en">{feedback.alternative}</span></p>
-      <button aria-expanded={korean} onClick={() => setKorean(!korean)}>한국어 설명</button>
-      {korean && <p lang="ko">{feedback.korean}</p>}
-    </div>}
-    {notice && <p role="status">{notice}</p>}
+    {error && <p className="notebook-alert" role="alert">{error} 녹음이 어려우면 확인한 영어 전사를 직접 입력할 수 있습니다.</p>}
+    </div></div>
+    {feedback && <section className="notebook-rule notebook-feedback" aria-label="AI 피드백">
+      <h2 ref={feedbackHeading} tabIndex={-1}>AI 피드백</h2>
+      <div className="notebook-session-grid">
+        <div className="notebook-sheet">
+          <p lang="en">{feedback.feedback}</p>
+          {quiz && <p>검토 표현 <span lang="en">{card.expression}</span></p>}
+          <dl className="notebook-ratings">
+            <div><dt>의미 전달</dt><dd>{ratingText[feedback.meaning]}</dd></div>
+            <div><dt>자연스러움</dt><dd>{ratingText[feedback.naturalness]}</dd></div>
+            {mode === 'target' && <div><dt>목표 표현</dt><dd>{ratingText[feedback.target]}</dd></div>}
+          </dl>
+          <h3>북미식 대체 표현</h3><p lang="en">{feedback.alternative}</p>
+          <button aria-expanded={korean} aria-controls="notebook-korean" onClick={() => setKorean(!korean)}>한국어 설명</button>
+          <p id="notebook-korean" lang="ko" hidden={!korean}>{feedback.korean}</p>
+        </div>
+        <aside className="notebook-feedback-response"><h3>확인한 전사</h3><p lang="en">{text}</p></aside>
+      </div>
+    </section>}
+    {notice && <p className="notebook-status" role="status">{notice === '오렌지 +1' && <span className="notebook-orange" aria-hidden="true" />} {notice}</p>}
   </section>
 }

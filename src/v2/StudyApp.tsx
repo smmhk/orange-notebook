@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { activitySummary, browse, classify, dueCards, initialProgress, localDay } from './learning'
 import type { Card, Catalog, Progress, ProgressMap, State } from './learning'
 import { ActivityLog } from './activity-log'
@@ -9,6 +9,14 @@ import { downloadBackupFile, downloadFixtureBackup, readFixtureBackup, restoreFi
 
 import { developmentHistory, fixtureProgress, saveFixtureProgress } from './fixture-storage'
 import { inspectLegacySource, importLegacySource, prepareLegacyBackup, verifyLegacyBackup } from './legacy-import'
+import './notebook.css'
+
+const titles = {
+  home: '오늘의 영어 학습', learn: '표현 익히기', done: '완료한 표현', quiz: '한국어 뜻으로 영어 말하기',
+  due: '오늘 복습', review: '검수 자료', activity: '활동 기록', settings: '설정', stats: '학습 통계',
+} as const
+type StudyTab = keyof typeof titles
+
 export function StudyApp({db,saved,variant,catalog,groups,membership,startingProgress,reviewCardsSource=catalog.cards}: {
   db:IDBDatabase; saved:ProgressMap; variant:'fixture'|'preview'|'release'; catalog:Catalog
   groups:readonly {id:string; labelKo:string}[]; membership:Readonly<Record<string,readonly string[]>>
@@ -21,7 +29,12 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
   }
   const lessons = [...new Set(catalog.cards.flatMap(card=>card.lessons))]
   const [progress, setProgress] = useState<ProgressMap>({ ...startingProgress, ...saved })
-  const [tab, setTab] = useState<'learn' | 'done' | 'review' | 'due' | 'quiz' | 'activity' | 'home' | 'settings' | 'stats'>(release?'home':'learn')
+  const [tab, setTab] = useState<StudyTab>(release?'home':'learn')
+  const main = useRef<HTMLElement>(null)
+  const more = useRef<HTMLDetailsElement>(null)
+  const expressionHeading = useRef<HTMLHeadingElement>(null)
+  const focusScreen = useRef(false)
+  const [selectedId, setSelectedId] = useState('')
   const [access,setAccess] = useState('')
   const [legacy,setLegacy] = useState<Awaited<ReturnType<typeof inspectLegacySource>>>()
   const [preparedLegacy,setPreparedLegacy] = useState<Blob>()
@@ -53,6 +66,40 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
     return () => { live = false }
   }, [db])
 
+  useEffect(() => {
+    if (focusScreen.current) {
+      focusScreen.current = false
+      window.scrollTo(0, 0)
+      main.current?.querySelector('h1')?.focus({preventScroll:true})
+    }
+  }, [tab, session])
+
+  function navigate(next: StudyTab) {
+    if (next === tab && !session) return
+    focusScreen.current = true
+    setSession(undefined)
+    setTab(next)
+    setSelectedId('')
+    setLimit(20)
+    setError('')
+    setMessage('')
+    if (more.current && window.matchMedia('(max-width: 720px)').matches) more.current.open = false
+    if (next === 'activity') setUsedExpression('')
+  }
+
+  function openSession(card: Card, review: boolean, quiz = false) {
+    focusScreen.current = true
+    setSession({card, review, quiz})
+  }
+
+  function clearFilters() {
+    setQuery('')
+    setGroup('')
+    setLesson('')
+    setState('')
+    setLimit(20)
+  }
+
   async function syncSession(failedReview: boolean) {
     try {
       const [saved, updated] = await Promise.all([fixtureProgress(db), developmentHistory(db)])
@@ -60,6 +107,7 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
       setHistory(updated)
       setUndo(undefined)
       if (failedReview) {
+        focusScreen.current = true
         setSession(undefined)
         setTab('learn')
         setQuery('')
@@ -87,6 +135,7 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
       await saveFixtureProgress(db, id, next, revision)
       setProgress(current => ({ ...current, [id]: next }))
       setUndo(previous ? { id, value: previous } : undefined)
+      setMessage(value.state === 'known' ? '학습 완료' : 'Learn에 표시합니다.')
     } catch {
       setError('학습 상태를 저장하지 못했습니다.')
     } finally {
@@ -113,40 +162,71 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
   }
 
   const shown = real ? buckets.slice(0, limit) : buckets
-  if (session) return <main style={{maxWidth:'64rem',margin:'2rem auto',padding:'0 1rem'}}>
-    <button onClick={() => setSession(undefined)}>학습 화면으로</button>
-    {error && <p role="alert">{error}</p>}
-    <Speaking key={session.card.id} db={db} card={session.card} review={session.review} fixture={!real} quiz={!!session.quiz} release={release} access={access}
-      progress={progress[session.card.id] ?? initialProgress()} onSaved={failed => void syncSession(failed)} />
-  </main>
-  return <main className='v2-shell' style={{ maxWidth: '64rem', margin: '2rem auto', padding: '0 1rem' }}>
-    <h1 className="brand">{release ? 'Orange Note V2' : real ? 'Orange Note V2 학습 미리보기' : 'Orange Note V2 테스트 전용'}</h1>
-    <p><a href='/'>기존 Orange Note</a>{import.meta.env.DEV && !release && <> · <a href={real ? '/tests/v2/index.html' : '?catalog=real'}>{real ? 'fixture 테스트' : '실제 카드 미리보기'}</a></>}</p>
-    {variant==='preview' && <p>개발용 학습 상태는 별도 저장됩니다. 카드와 의미 그룹은 승인 검토용입니다.</p>}
-    <nav className="v2-nav" aria-label="학습 상태">
-      {release && <button aria-pressed={tab==='home'} onClick={()=>setTab('home')}>홈</button>}
-      <button aria-pressed={tab === 'learn'} onClick={() => {setTab('learn');setLimit(20)}}>Learn</button>
-      <button aria-pressed={tab === 'done'} onClick={() => {setTab('done');setLimit(20)}}>Done</button>
-      {real && <button aria-pressed={tab === 'quiz'} onClick={() => setTab('quiz')}>승인 퀴즈 ({quizCatalog.cards.length})</button>}
-      <button aria-pressed={tab === 'due'} onClick={() => {setTab('due');setMessage('')}}>복습 ({due.length})</button>
-      {import.meta.env.DEV && !release && <button aria-pressed={tab === 'review'} onClick={() => setTab('review')}>검수 자료</button>}
-      {release && <button aria-pressed={tab==='settings'} onClick={()=>setTab('settings')}>설정</button>}
-      <button aria-pressed={tab==='activity'} onClick={()=>{setUsedExpression('');setTab('activity')}}>활동 기록</button>
-      {release && <button aria-pressed={tab==='stats'} onClick={()=>setTab('stats')}>학습 통계</button>}
-    </nav>
-    {variant==='preview' && <p>개발 학습 완료 {catalog.cards.filter(card=>progress[card.id]?.state==='known').length}개</p>}
-    <p>채점 대상 완료 {stats.known}/{stats.total} · 말하기 성공 {stats.speakingSuccesses}/{stats.speakingAttempts} · 복습 성공 {stats.reviewSuccesses}/{stats.reviewAttempts} · {release?rewardBreakdown:'오렌지 '+stats.oranges+'개'}</p>
-    {tab==='home' && <section>
-      <h2>오늘의 영어 학습</h2>
-      <p>승인된 표현 {quizCatalog.cards.length}장 · 오늘 복습 {due.length}장</p>
-      <button className='button primary' onClick={()=>setTab('learn')}>학습 시작</button>
-      <button onClick={()=>setTab('quiz')}>말하기 퀴즈</button>
-    </section>}
-    {tab==='settings' && <section aria-label="서비스 설정">
-      <h2>설정</h2>
+  const visibleCards = shown.flatMap(bucket => bucket.cards)
+  const selected = visibleCards.find(card => card.id === selectedId) ?? visibleCards[0]
+  const todayCard = catalog.cards.find(card => progress[card.id]?.state !== 'known')
+  const hasFilters = Boolean(query || group || lesson || state)
+  const activeStudy = tab === 'learn' || tab === 'done'
+  const tabButton = (target: StudyTab, label: string, pressed = tab === target) =>
+    <button type="button" aria-pressed={session ? target === (session.review ? 'due' : session.quiz ? 'quiz' : 'learn') : pressed} onClick={() => navigate(target)}>{label}</button>
+
+  return <div className="v2-shell notebook">
+    <a className="notebook-skip" href="#notebook-main" onClick={event => { event.preventDefault(); main.current?.focus() }}>학습 내용으로 건너뛰기</a>
+    <header className="notebook-sidebar">
+      <div className="notebook-brand" lang="en" translate="no"><span className="notebook-orange" aria-hidden="true" />My English Notebook</div>
+      <nav className="notebook-main-nav" aria-label="학습 메뉴">
+        {tabButton('home', '홈')}
+        {tabButton('learn', 'Learn', activeStudy)}
+        {real ? tabButton('quiz', 'Speak') : <button type="button" disabled={!selected} aria-pressed={!!session && !session.review} onClick={() => { if (selected) openSession(selected, false) }}>Speak</button>}
+        {tabButton('due', 'Review')}
+      </nav>
+      <details className="notebook-more" ref={more}>
+        <summary>더 보기</summary>
+        <nav aria-label="노트 메뉴">
+          {tabButton('stats', '학습 통계')}
+          {tabButton('activity', '활동 기록')}
+          {release && tabButton('settings', '설정')}
+          {import.meta.env.DEV && !release && tabButton('review', '검수 자료')}
+          <a href="/">기존 Orange Note</a>
+          {import.meta.env.DEV && !release && <a href={real ? '/tests/v2/index.html' : '?catalog=real'}>{real ? 'fixture 테스트' : '실제 카드 미리보기'}</a>}
+        </nav>
+      </details>
+      <p className="notebook-balance"><span className="notebook-orange" aria-hidden="true" />{release ? rewardBreakdown : '오렌지 '+stats.oranges+'개'}</p>
+    </header>
+    <main id="notebook-main" className="notebook-frame" ref={main} tabIndex={-1}>
+    {session ? <>
+      <button className="notebook-back" onClick={() => { focusScreen.current = true; setSession(undefined) }}>학습 화면으로</button>
+      {error && <p className="notebook-alert" role="alert">{error}</p>}
+      <Speaking key={session.card.id} db={db} card={session.card} review={session.review} fixture={!real} quiz={!!session.quiz} release={release} access={access}
+        progress={progress[session.card.id] ?? initialProgress()} onSaved={failed => void syncSession(failed)} />
+    </> : <>
+    {tab!=='home' && <h1 className="notebook-title" tabIndex={-1}>{titles[tab]}</h1>}
+    {variant==='preview' && <p className="notebook-muted">개발용 학습 상태는 별도 저장됩니다. 카드와 의미 그룹은 승인 검토용입니다.</p>}
+    {showCards && <nav className="notebook-tabs" aria-label="학습 상태">
+      {tabButton('learn', 'Learn')}
+      {tabButton('done', 'Done')}
+    </nav>}
+    {busy && <p role="status">{tab==='settings'?'백업 작업 중…':'학습 상태를 저장하는 중…'}</p>}
+    {error && <p className="notebook-alert" role="alert">{error}</p>}
+    {message && <p className="notebook-status" role="status">{message}</p>}
+    {tab==='home' && <>
+      <section className="notebook-sheet notebook-home">
+        <h1 className="notebook-title" tabIndex={-1}>{titles.home}</h1>
+        <p className="notebook-muted">자주 쓸 표현을 모아 두고 내 말로 연습해요.</p>
+        {todayCard && <>
+          <p className="notebook-expression" lang="en">{todayCard.expression}</p>
+          <p className="notebook-meaning">{todayCard.meaning}</p>
+        </>}
+        <p className="notebook-muted">{real ? '승인된 표현 '+quizCatalog.cards.length+'장 · ' : ''}오늘 복습 {due.length}장</p>
+        <button className="notebook-primary" onClick={()=>navigate(due.length?'due':'learn')}>{due.length?'오늘 복습하기':'학습 시작'}</button>
+      </section>
+      {real && <section className="notebook-rule"><h2>말하기</h2><p>한국어 뜻을 보고 영어로 말해 보세요.</p><button onClick={()=>navigate('quiz')}>말하기 퀴즈</button></section>}
+    </>}
+    {tab==='settings' && <section className="notebook-rule" aria-label="서비스 설정">
+      <h2>AI 이용</h2>
       <label>AI 이용 코드 <input type="password" autoComplete="off" value={access} onChange={event=>setAccess(event.target.value)} /></label>
       <p>코드는 현재 화면을 닫을 때 지워집니다.</p>
-      <h3>기존 Orange Note 기록 가져오기</h3>
+      <h2>기존 Orange Note 기록 가져오기</h2><p>기존 기록 확인 → 백업 다운로드 → 파일 검증 → 가져오기</p>
       <button disabled={busy} onClick={()=>void backupAction(async()=>{
         setLegacy(undefined);setPreparedLegacy(undefined);setLegacyVerified(false)
         setLegacy(await inspectLegacySource())
@@ -158,6 +238,7 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
           const backup = await prepareLegacyBackup(legacy)
           downloadBackupFile(backup,'orange-notebook-v1')
           setPreparedLegacy(backup)
+          setMessage('내려받은 V1 백업 파일을 선택해 검증하세요.')
         })}>V1 백업 다운로드</button>
         {preparedLegacy && <label>다운로드한 V1 백업 검증 <input type="file" aria-label="다운로드한 V1 백업 검증"
           accept=".json,application/json" disabled={busy} onChange={event=>{
@@ -182,47 +263,54 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
       </>}
     </section>}
     {tab==='activity' && <ActivityLog db={db} expression={usedExpression} />}
-    {(tab==='stats' || !release && tab==='activity') && <section aria-label="학습 통계">
-        <h2>학습 통계</h2>
-        <p>채점 대상 완료율 {stats.completionRate===null?'—':Math.round(stats.completionRate*100)+'%'} · 연속 학습 {stats.streak}일 · 장기 기억 {stats.longTerm}장</p>
-        <p>말하기 성공률 {stats.speakingSuccessRate===null?'—':Math.round(stats.speakingSuccessRate*100)+'%'} · 복습 성공률 {stats.reviewAttempts?Math.round(stats.reviewSuccesses/stats.reviewAttempts*100)+'%':'—'}</p>
+    {tab==='stats' && <section className="notebook-rule" aria-label="학습 통계">
+        <h2>학습 진도</h2>
+        <dl className="notebook-ratings">
+          <div><dt>채점 대상 완료율</dt><dd>{stats.completionRate===null?'대상 없음':Math.round(stats.completionRate*100)+'% · '+stats.known+'/'+stats.total}</dd></div>
+          {variant==='preview' && <div><dt>개발 카탈로그 학습 완료</dt><dd>{catalog.cards.filter(card=>progress[card.id]?.state==='known').length}/{catalog.cards.length}</dd></div>}
+          <div><dt>연속 학습</dt><dd>{stats.streak}일</dd></div>
+          <div><dt>장기 기억</dt><dd>{stats.longTerm}장</dd></div>
+          <div><dt>말하기 성공률</dt><dd>{stats.speakingSuccessRate===null?'시도 없음':Math.round(stats.speakingSuccessRate*100)+'% · '+stats.speakingSuccesses+'/'+stats.speakingAttempts}</dd></div>
+          <div><dt>복습 성공률</dt><dd>{stats.reviewAttempts?Math.round(stats.reviewSuccesses/stats.reviewAttempts*100)+'% · '+stats.reviewSuccesses+'/'+stats.reviewAttempts:'시도 없음'}</dd></div>
+        </dl>
         <details>
           <summary>그룹별 진도</summary>
-          <p>완료 수는 통계에서 카드마다 한 그룹에만 표시합니다. 미승인 카드의 개발 진도는 별도로 표시합니다.</p>
+          <p>완료 수는 통계에서 카드마다 한 그룹에만 표시합니다.</p>
           <ul>{groups.map(group=>{
             const members = catalog.cards.filter(card=>real?membership[card.id]?.[0]===group.id:card.primaryGroupId===group.id)
             const approved = assessmentCatalog.cards.filter(card=>members.some(member=>member.id===card.id) && card.approval==='approved')
             return <li key={group.id}>{group.labelKo} · 채점 대상 {approved.filter(card=>progress[card.id]?.state==='known').length}/{approved.length}
-              {real && ' · 개발 진도 '+members.filter(card=>progress[card.id]?.state==='known').length+'/'+members.length}</li>
+              {variant==='preview' && ' · 개발 진도 '+members.filter(card=>progress[card.id]?.state==='known').length+'/'+members.length}</li>
           })}</ul>
         </details>
-        {release && <p>누적 {rewardBreakdown}</p>}
-        <details><summary>오렌지 지급 이력</summary><ul>
+        {release && <p><span className="notebook-orange" aria-hidden="true" /> 누적 {rewardBreakdown}</p>}
+        <details className="notebook-rule"><summary>오렌지 지급 이력</summary>{!history.legacyRewardKeys.length && !v2Rewards.length && <p>아직 지급된 오렌지가 없습니다.</p>}<ul className="notebook-ledger">
           {release && history.legacyRewardKeys.map(key=><li key={'v1:'+key}>V1 지급 · {key}</li>)}
           {v2Rewards.map(reward=>
           <li key={reward.id}>{reward.day} · {reward.cardId} · {reward.kind==='review'?'복습 단계 '+((reward.stage??0)+1):'최초 말하기'}</li>)}</ul></details>
       </section>}
-    {real && tab === 'quiz' && <section aria-label="승인 퀴즈">
-      <h2>한국어 뜻으로 영어 말하기</h2>
-      <ul>{quizCatalog.cards.map(card=><li key={card.id}>
-        <button onClick={() => setSession({card,review:false,quiz:true})}>{card.meaning}</button>
+    {real && tab === 'quiz' && <section className="notebook-rule" aria-label="승인 퀴즈">
+      <p>승인된 표현 {quizCatalog.cards.length}장 중 연습할 한국어 뜻을 선택하세요.</p>
+      <ul className="notebook-index">{quizCatalog.cards.map(card=><li key={card.id}>
+        <button onClick={() => openSession(card, false, true)}>{card.meaning}</button>
       </li>)}</ul>
     </section>}
-    {tab === 'due' && <section aria-label="오늘 복습">
-      {due.length === 0 && <p>오늘 복습할 카드가 없습니다.</p>}
-      {due.map(card=><button key={card.id} onClick={() => setSession({card,review:true,quiz:real})}>
-        복습 {card.id} · 단계 {(progress[card.id]?.stage ?? 0) + 1}
-      </button>)}
+    {tab === 'due' && <section className="notebook-rule" aria-label="오늘 복습">
+      <p>복습 간격 · 1일 · 3일 · 7일 · 14일 · 30일</p>
+      {due.length === 0 && <><p>오늘 복습할 카드가 없습니다.</p><button onClick={() => navigate('learn')}>Learn 열기</button></>}
+      <ul className="notebook-index">{due.map(card=><li key={card.id}><button onClick={() => openSession(card, true, real)}>
+        {card.meaning} <small>단계 {(progress[card.id]?.stage ?? 0) + 1}</small>
+      </button></li>)}</ul>
     </section>}
-    {(!release || tab==='settings') && <details aria-label={release?'백업 및 복원':'개발 데이터 백업'}>
-      <summary>개발 데이터 백업 및 복원</summary>
+    {(!release || tab==='settings') && <details className="notebook-rule" aria-label={release?'백업 및 복원':'개발 데이터 백업'}>
+      <summary>{release?'백업 및 복원':'개발 데이터 백업 및 복원'}</summary>
       <p>파일에 녹음, 진도, 학습 상태와 보상 기록이 포함됩니다.</p>
-      <button disabled={busy} onClick={() => void backupAction(() => downloadFixtureBackup(db))}>{release?'백업 다운로드':'테스트 백업 다운로드'}</button>
+      <button disabled={busy} onClick={() => void backupAction(async () => {await downloadFixtureBackup(db);setMessage('백업 파일 다운로드를 요청했습니다.')})}>{release?'백업 다운로드':'테스트 백업 다운로드'}</button>
       <label>{release?'복원 파일':'테스트 복원 파일'} <input type="file" accept=".json,application/json" disabled={busy} onChange={event => {
         const file = event.currentTarget.files?.[0]
         event.currentTarget.value = ''
         setPendingRestore(undefined)
-        if (file) void backupAction(async () => setPendingRestore(await readFixtureBackup(file, db.name)))
+        if (file) void backupAction(async () => {setPendingRestore(await readFixtureBackup(file, db.name));setMessage('백업 검증을 완료했습니다. 레코드 수를 확인하세요.')})
       }} /></label>
       {pendingRestore && <div>
         <p>녹음 {pendingRestore.recordings.length}개 · 기존 진도 {pendingRestore.progress.length}개 · 학습 상태 {pendingRestore.learning.length}개 · 시도 {pendingRestore.attempts.length}개 · 보상 {pendingRestore.rewards.length}개 · 사용 기록 {pendingRestore.realLifeUses.length}개</p>
@@ -237,8 +325,8 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
         <button disabled={busy} onClick={() => setPendingRestore(undefined)}>취소</button>
       </div>}
     </details>}
-    {message && <p role="status">{message}</p>}
-    {(showCards || tab==='review') && <label>검색 <input type="search" value={query} onChange={event => { setQuery(event.target.value); setLimit(20) }} /></label>}
+
+    {(showCards || tab==='review') && <div className="notebook-search"><label>검색 <input type="search" value={query} onChange={event => { setQuery(event.target.value); setLimit(20) }} /></label></div>}
     {import.meta.env.DEV && tab === 'review' && <section aria-label="미승인 학습 준비 자료">
       <label>의미 그룹 <select value={group} onChange={event => {setGroup(event.target.value);setLimit(20)}}>
         <option value="">전체</option>
@@ -251,13 +339,14 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
       </li>)}</ul>
       {reviewCards.length > limit && <button onClick={() => setLimit(limit + 20)}>검수 자료 더 보기</button>}
     </section>}
-    {real && showCards && <label>의미 그룹 <select value={group} onChange={event => {setGroup(event.target.value);setLimit(20)}}>
+    {showCards && <details className="notebook-filters"><summary>필터{hasFilters ? " 적용 중" : ""}</summary><div className="notebook-fields">
+    {real && <label>의미 그룹 <select value={group} onChange={event => {setGroup(event.target.value);setLimit(20)}}>
       <option value="">전체</option>
       {groups.map(item => <option key={item.id} value={item.id}>{item.labelKo}</option>)}
     </select></label>}
-    {showCards && <label>강의 <select value={lesson} onChange={event => {setLesson(event.target.value);setLimit(20)}}>
+    <label>강의 <select value={lesson} onChange={event => {setLesson(event.target.value);setLimit(20)}}>
       <option value="">전체</option>{lessons.map(item => <option key={item}>{item}</option>)}
-    </select></label>}
+    </select></label>
     {tab === 'learn' && <label>진도 <select value={state} onChange={event => {
       setLimit(20)
       const value = event.target.value
@@ -265,28 +354,42 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
     }}>
       <option value="">전체</option><option value="new">미학습</option><option value="learning">학습 중</option>
     </select></label>}
+    </div>{hasFilters && <button onClick={clearFilters}>검색 및 필터 지우기</button>}</details>}
     {showCards && undo && <button disabled={busy} onClick={() => void persist(undo.id, undo.value)}>실행 취소</button>}
-    {error && <p role="alert">{error}</p>}
-    {real && showCards && <p role='status'>{tab === 'done' ? '완료' : '학습'} 카드 {buckets.length}개</p>}
-    {showCards && buckets.length === 0 && <p>표시할 카드가 없습니다.</p>}
-    {showCards && shown.map(bucket => <section key={bucket.key}>
-      {!real && <h2>{bucket.label}</h2>}
-      <ul>{bucket.cards.map(card => <li key={card.id}>
-        <span lang="en">{card.expression}</span> · {card.meaning}{' '}
-        <button disabled={busy} onClick={() => setSession({card,review:false})}>말하기 연습</button>
-        <button onClick={()=>{setUsedExpression(card.expression);setTab('activity')}}>오늘 실제로 썼어요</button>
-        {real && <details>
-          <summary>원문 및 출처 · {card.id}</summary>
-          <p>{card.original}</p>
-          <p>{card.sourceIds.join(', ')} · {card.lessons.join(', ')}</p>
-        </details>}
-        {real && tab === 'learn' && (progress[card.id]?.state ?? 'new') === 'new' &&
-          <button disabled={busy} onClick={() => change(card, 'learning')}>학습 시작</button>}
-        <button disabled={busy} onClick={() => change(card, tab === 'learn' ? 'known' : 'learning')}>
-          {tab === 'learn' ? '완료' : '다시 학습'}
-        </button>
-      </li>)}</ul>
-    </section>)}
-    {real && showCards && buckets.length > limit && <button onClick={() => setLimit(limit + 20)}>카드 더 보기</button>}
-  </main>
+    {showCards && <p role="status">{tab === 'done' ? '완료' : '학습'} 카드 {buckets.flatMap(bucket => bucket.cards).length}개</p>}
+    {showCards && !selected && <section className="notebook-rule">
+      <h2>{hasFilters ? '조건에 맞는 표현이 없습니다.' : tab === 'done' ? '아직 완료한 표현이 없습니다.' : '학습할 표현이 없습니다.'}</h2>
+      {hasFilters ? <button onClick={clearFilters}>검색 및 필터 지우기</button> :
+        <button onClick={() => navigate(tab === 'done' ? 'learn' : 'done')}>{tab === 'done' ? 'Learn 열기' : 'Done 열기'}</button>}
+    </section>}
+    {showCards && selected && <div className="notebook-study-grid">
+      <article className="notebook-sheet" aria-label="선택한 표현">
+        <h2 className="notebook-expression" ref={expressionHeading} tabIndex={-1} lang="en">{selected.expression}</h2>
+        <p className="notebook-meaning">{selected.meaning}</p>
+        <div className="notebook-actions">
+          <button className="notebook-primary" disabled={busy} onClick={() => openSession(selected, false)}>말하기 연습</button>
+          {real && tab === 'learn' && (progress[selected.id]?.state ?? 'new') === 'new' &&
+            <button disabled={busy} onClick={() => change(selected, 'learning')}>학습 시작</button>}
+          <button disabled={busy} onClick={() => change(selected, tab === 'learn' ? 'known' : 'learning')}>{tab === 'learn' ? '완료' : '다시 학습'}</button>
+        </div>
+        <details key={selected.id} className="notebook-rule">
+          <summary>원문 및 출처 · {selected.id}</summary>
+          <p lang="en">{selected.original}</p>
+          <p>{selected.sourceIds.join(', ')} · {selected.lessons.join(', ')}</p>
+        </details>
+        <button onClick={()=>{navigate('activity');setUsedExpression(selected.expression)}}>오늘 실제로 썼어요</button>
+      </article>
+      <section className="notebook-index-panel" aria-label="표현 목록">
+        <h2>표현 목록</h2>
+        <ul className="notebook-index">{visibleCards.map(card => <li key={card.id}>
+          <button aria-pressed={selected.id===card.id} onClick={() => {setSelectedId(card.id);requestAnimationFrame(() => expressionHeading.current?.focus())}}>
+            <span lang="en">{card.expression}</span><small>{card.meaning}</small>
+          </button>
+        </li>)}</ul>
+        {real && buckets.length > limit && <button onClick={() => setLimit(limit + 20)}>카드 더 보기</button>}
+      </section>
+    </div>}
+    </>}
+    </main>
+  </div>
 }
