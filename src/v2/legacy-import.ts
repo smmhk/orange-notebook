@@ -1,3 +1,4 @@
+import { createBackupFile, readFixtureBackup } from './backup-file'
 import { backupFixture, restoreFixture } from './fixture-storage'
 
 type Snapshot = Awaited<ReturnType<typeof backupFixture>>
@@ -46,7 +47,31 @@ export async function inspectLegacySource(): Promise<LegacySource> {
   }
 }
 
-export async function importLegacySource(db: IDBDatabase, source: LegacySource) {
+const legacyBackupFormat = 'orange-notebook-v1-export'
+const backups = new WeakMap<Blob,{ source: LegacySource; verified: boolean }>()
+
+export async function prepareLegacyBackup(source: LegacySource) {
+  const file = await createBackupFile(legacyBackupSnapshot(source),legacyBackupFormat)
+  backups.set(file,{source,verified:false})
+  return file
+}
+
+export async function verifyLegacyBackup(prepared: Blob, selected: File) {
+  const backup = backups.get(prepared)
+  if (!backup) throw new Error('Prepare a V1 backup first')
+  backup.verified = false
+  if (selected.size !== prepared.size || await selected.text() !== await prepared.text()) {
+    throw new Error('Backup differs from the inspected V1 records')
+  }
+  await readFixtureBackup(selected,legacyBackupFormat)
+  backup.verified = true
+}
+
+export async function importLegacySource(db: IDBDatabase, prepared: Blob) {
+  const backup = backups.get(prepared)
+  if (!backup?.verified) throw new Error('A verified V1 backup is required')
+  backup.verified = false
+  const {source} = backup
   if (db.name!==releaseDatabaseName) throw new Error('V2 service database required')
   const count = ({ recordings, progress }: Pick<Snapshot,'recordings'|'progress'>)=>recordings.length+progress.length
   const before = count(await backupFixture(db))
@@ -56,7 +81,7 @@ export async function importLegacySource(db: IDBDatabase, source: LegacySource) 
   return { ...result,before,after:count(await backupFixture(db)) }
 }
 
-export function legacyBackupSnapshot(source: LegacySource): Snapshot {
+function legacyBackupSnapshot(source: LegacySource): Snapshot {
   const progress = [...source.progress]
   if (source.legacy607 && !progress.some(row=>row.key==='607')) {
     progress.push({key:'607',value:source.legacy607})

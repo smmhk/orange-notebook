@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 import { activitySummary, browse, classify, dueCards, initialProgress, localDay } from './learning'
-import type { Attempt, Card, Catalog, Progress, ProgressMap, Reward, State } from './learning'
+import type { Card, Catalog, Progress, ProgressMap, State } from './learning'
 import { ActivityLog } from './activity-log'
 import { Speaking } from './speaking'
 import approvedQuiz from '../../docs/onv2-02/quiz-approved.json'
-import { downloadBackupSnapshot, downloadFixtureBackup, readFixtureBackup, restoreFixture } from './backup-file'
+import { downloadBackupFile, downloadFixtureBackup, readFixtureBackup, restoreFixture } from './backup-file'
 
 
 import { developmentHistory, fixtureProgress, saveFixtureProgress } from './fixture-storage'
-import { inspectLegacySource, importLegacySource, legacyBackupSnapshot } from './legacy-import'
+import { inspectLegacySource, importLegacySource, prepareLegacyBackup, verifyLegacyBackup } from './legacy-import'
 export function StudyApp({db,saved,variant,catalog,groups,membership,startingProgress,reviewCardsSource=catalog.cards}: {
   db:IDBDatabase; saved:ProgressMap; variant:'fixture'|'preview'|'release'; catalog:Catalog
   groups:readonly {id:string; labelKo:string}[]; membership:Readonly<Record<string,readonly string[]>>
@@ -24,6 +24,8 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
   const [tab, setTab] = useState<'learn' | 'done' | 'review' | 'due' | 'quiz' | 'activity' | 'home' | 'settings' | 'stats'>(release?'home':'learn')
   const [access,setAccess] = useState('')
   const [legacy,setLegacy] = useState<Awaited<ReturnType<typeof inspectLegacySource>>>()
+  const [preparedLegacy,setPreparedLegacy] = useState<Blob>()
+  const [legacyVerified,setLegacyVerified] = useState(false)
   const [query, setQuery] = useState('')
   const [lesson, setLesson] = useState('')
   const [state, setState] = useState<State | ''>('')
@@ -36,10 +38,12 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
   const [limit, setLimit] = useState(20)
   const [usedExpression,setUsedExpression] = useState('')
   const [session, setSession] = useState<{card: Card; review: boolean; quiz?: boolean}>()
-  const [history, setHistory] = useState<{attempts: Attempt[]; rewards: Reward[]}>({attempts:[],rewards:[]})
+  const [history, setHistory] = useState<Awaited<ReturnType<typeof developmentHistory>>>({attempts:[],rewards:[],legacyRewardKeys:[]})
   const assessmentCatalog = real ? quizCatalog : catalog
   const due = dueCards(assessmentCatalog, progress, localDay(), !real)
-  const stats = activitySummary(assessmentCatalog, progress, history.attempts, history.rewards, localDay(), !real)
+  const v2Rewards = history.rewards.filter(reward=>reward.kind!=='legacy')
+  const stats = activitySummary(assessmentCatalog, progress, history.attempts, v2Rewards, localDay(), !real)
+  const rewardBreakdown = '오렌지 '+(history.legacyRewardKeys.length+stats.oranges)+'개 · V1 '+history.legacyRewardKeys.length+'개 · V2 '+stats.oranges+'개'
   const showCards = tab === 'learn' || tab === 'done'
   useEffect(() => {
     let live = true
@@ -131,7 +135,7 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
       {release && <button aria-pressed={tab==='stats'} onClick={()=>setTab('stats')}>학습 통계</button>}
     </nav>
     {variant==='preview' && <p>개발 학습 완료 {catalog.cards.filter(card=>progress[card.id]?.state==='known').length}개</p>}
-    <p>채점 대상 완료 {stats.known}/{stats.total} · 말하기 성공 {stats.speakingSuccesses}/{stats.speakingAttempts} · 복습 성공 {stats.reviewSuccesses}/{stats.reviewAttempts} · 오렌지 {stats.oranges}개</p>
+    <p>채점 대상 완료 {stats.known}/{stats.total} · 말하기 성공 {stats.speakingSuccesses}/{stats.speakingAttempts} · 복습 성공 {stats.reviewSuccesses}/{stats.reviewAttempts} · {release?rewardBreakdown:'오렌지 '+stats.oranges+'개'}</p>
     {tab==='home' && <section>
       <h2>오늘의 영어 학습</h2>
       <p>승인된 표현 {quizCatalog.cards.length}장 · 오늘 복습 {due.length}장</p>
@@ -143,16 +147,38 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
       <label>AI 이용 코드 <input type="password" autoComplete="off" value={access} onChange={event=>setAccess(event.target.value)} /></label>
       <p>코드는 현재 화면을 닫을 때 지워집니다.</p>
       <h3>기존 Orange Note 기록 가져오기</h3>
-      <button disabled={busy} onClick={()=>void backupAction(async()=>setLegacy(await inspectLegacySource()))}>기존 기록 확인</button>
+      <button disabled={busy} onClick={()=>void backupAction(async()=>{
+        setLegacy(undefined);setPreparedLegacy(undefined);setLegacyVerified(false)
+        setLegacy(await inspectLegacySource())
+      })}>기존 기록 확인</button>
       {legacy && <>
         <p>녹음 {legacy.recordings.length}개 · 진도 {legacy.progress.length}개 · 607 보조 기록 {legacy.legacy607?'있음':'없음'}</p>
-        <button disabled={busy} onClick={()=>void backupAction(()=>downloadBackupSnapshot(legacyBackupSnapshot(legacy),db.name,'orange-notebook-v1'))}>V1 백업 다운로드</button>
         <button disabled={busy} onClick={()=>void backupAction(async()=>{
-          const result = await importLegacySource(db,legacy)
-          setLegacy(undefined)
+          setPreparedLegacy(undefined);setLegacyVerified(false)
+          const backup = await prepareLegacyBackup(legacy)
+          downloadBackupFile(backup,'orange-notebook-v1')
+          setPreparedLegacy(backup)
+        })}>V1 백업 다운로드</button>
+        {preparedLegacy && <label>다운로드한 V1 백업 검증 <input type="file" aria-label="다운로드한 V1 백업 검증"
+          accept=".json,application/json" disabled={busy} onChange={event=>{
+            const file = event.currentTarget.files?.[0]
+            event.currentTarget.value = ''
+            setLegacyVerified(false)
+            if (file) void backupAction(async()=>{
+              await verifyLegacyBackup(preparedLegacy,file)
+              setLegacyVerified(true)
+              setMessage('V1 백업 파일 검증 완료')
+            })
+          }} /></label>}
+        <button disabled={busy || !legacyVerified} onClick={()=>void backupAction(async()=>{
+          if (!preparedLegacy || !legacyVerified) return
+          setLegacyVerified(false)
+          const result = await importLegacySource(db,preparedLegacy)
+          setLegacy(undefined);setPreparedLegacy(undefined)
+          setHistory(await developmentHistory(db))
           setMessage('이전 전 '+result.before+'개 · 추가 '+result.inserted+'개 · 동일 '+result.unchanged+'개 · 이전 후 '+result.after+'개')
         })}>확인한 기존 기록 가져오기</button>
-        <button disabled={busy} onClick={()=>setLegacy(undefined)}>가져오기 취소</button>
+        <button disabled={busy} onClick={()=>{setLegacy(undefined);setPreparedLegacy(undefined);setLegacyVerified(false)}}>가져오기 취소</button>
       </>}
     </section>}
     {tab==='activity' && <ActivityLog db={db} expression={usedExpression} />}
@@ -170,7 +196,10 @@ export function StudyApp({db,saved,variant,catalog,groups,membership,startingPro
               {real && ' · 개발 진도 '+members.filter(card=>progress[card.id]?.state==='known').length+'/'+members.length}</li>
           })}</ul>
         </details>
-        <details><summary>오렌지 지급 이력</summary><ul>{history.rewards.map(reward=>
+        {release && <p>누적 {rewardBreakdown}</p>}
+        <details><summary>오렌지 지급 이력</summary><ul>
+          {release && history.legacyRewardKeys.map(key=><li key={'v1:'+key}>V1 지급 · {key}</li>)}
+          {v2Rewards.map(reward=>
           <li key={reward.id}>{reward.day} · {reward.cardId} · {reward.kind==='review'?'복습 단계 '+((reward.stage??0)+1):'최초 말하기'}</li>)}</ul></details>
       </section>}
     {real && tab === 'quiz' && <section aria-label="승인 퀴즈">

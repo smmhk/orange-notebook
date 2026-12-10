@@ -16,7 +16,11 @@ export async function downloadFixtureBackup(db: IDBDatabase) {
   return downloadBackupSnapshot(await backupFixture(db),db.name)
 }
 
-export async function downloadBackupSnapshot(snapshot: Snapshot, format: string, label = format) {
+async function downloadBackupSnapshot(snapshot: Snapshot, format: string) {
+  downloadBackupFile(await createBackupFile(snapshot,format),format)
+}
+
+export async function createBackupFile(snapshot: Snapshot, format: string) {
   const recordings = await Promise.all(snapshot.recordings.map(async ({ key, value }) => {
     if (!object(value) || !(value.audio instanceof Blob)) throw new Error('Invalid fixture audio')
     const audio = value.audio
@@ -29,11 +33,14 @@ export async function downloadBackupSnapshot(snapshot: Snapshot, format: string,
     return { key, value: { ...value, audio: { type: audio.type, base64 } } }
   }))
   const payload = { ...snapshot, recordings }
-  const file = new Blob([JSON.stringify({
+  return new Blob([JSON.stringify({
     format, schemaVersion: 2, exportedAt: new Date().toISOString(),
     catalogVersion: 'reviewed-v2-65', counts:Object.fromEntries(Object.entries(payload).map(([k,v])=>[k,v.length])),
     sha256:await digest(payload), snapshot:payload
   })], { type: 'application/json' })
+}
+
+export function downloadBackupFile(file: Blob, label: string) {
   const url = URL.createObjectURL(file)
   const link = document.createElement('a')
   link.href = url

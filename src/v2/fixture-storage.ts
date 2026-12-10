@@ -185,14 +185,17 @@ export function stageLegacyFixture(db: IDBDatabase, v1: Pick<Snapshot,'recording
 export type RealLifeUse = { id: string; day: string; situation: string; utterance: string; note: string }
 export type SavedScenario = { id: string; scenario: string; token: string }
 
+function hasEarnedOrange(value: unknown) {
+  return !!value && typeof value==='object' && 'earned' in value && value.earned===true
+}
+
 export async function developmentRecords(db: IDBDatabase) {
   const snapshot = await backupFixture(db)
   return { logs: snapshot.realLifeUses.map(row=>row.value as RealLifeUse),
     recordings: snapshot.recordings.map(row=>row.value).filter((record): record is {id:string;cardId?:string;audio:Blob} =>
       !!record && typeof record==='object' && 'id' in record && typeof record.id==='string' &&
       'audio' in record && record.audio instanceof Blob),
-    legacyOranges: snapshot.progress.filter(row=>!!row.value && typeof row.value==='object' &&
-      'earned' in row.value && row.value.earned===true).length }
+    legacyOranges: snapshot.progress.filter(row=>hasEarnedOrange(row.value)).length }
 }
 
 export async function writeDevelopmentRecord(db: IDBDatabase, store: 'realLifeUses'|'recordings'|'scenarios',
@@ -219,11 +222,14 @@ export async function saveDevelopmentRecording(db: IDBDatabase, value: {id: stri
 
 export async function developmentHistory(db: IDBDatabase) {
   assertDevelopmentName(db.name)
-  const tx = db.transaction(['attempts','rewards'])
+  const tx = db.transaction(['attempts','rewards','progress'])
   const attempts = tx.objectStore('attempts').getAll()
   const rewards = tx.objectStore('rewards').getAll()
+  const legacy = tx.objectStore('progress')
+  const keys = legacy.getAllKeys(), values = legacy.getAll()
   await completed(tx)
-  return { attempts: attempts.result as Attempt[], rewards: rewards.result as Reward[] }
+  return { attempts: attempts.result as Attempt[], rewards: rewards.result as Reward[],
+    legacyRewardKeys: keys.result.flatMap((key,i)=>hasEarnedOrange(values.result[i])?[String(key)]:[]) }
 }
 
 const approvedQuizIds = new Set(approvedQuiz.filter(card=>card.approvedForQuiz).map(card=>card.id))
