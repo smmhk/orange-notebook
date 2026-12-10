@@ -12,7 +12,7 @@ I used to save English phrases I liked in a notebook. My list kept growing, but 
 
 Use Learn and Done to browse, search and practice 4,511 reviewed expressions. Automatic assessment, scheduled review and orange rewards apply to the 65 approved quiz cards. The other 4,446 cards support self-paced study.
 
-Mandy reported 9/9 PASS for the design and 9/9 PASS for the Vercel Preview. Live AI testing and the production transition remain pending. [Protected V2 Preview](https://orange-notebook-git-feature-orange-note-v2-smmhk.vercel.app/?v2=1) · [Project completion](docs/ORANGE_NOTE_V2_COMPLETION.md)
+Mandy reported 9/9 PASS for the design and 9/9 PASS for the Vercel Preview. V2 is live at the original production address with V2 AI disabled. [Open V2](https://orange-notebook.vercel.app/?v2=1) · [Protected V2 Preview](https://orange-notebook-git-feature-orange-note-v2-smmhk.vercel.app/?v2=1) · [Project completion](docs/ORANGE_NOTE_V2_COMPLETION.md)
 
 ### Try it locally 🌿
 
