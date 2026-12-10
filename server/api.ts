@@ -16,7 +16,7 @@ function error(message: string, status: number) {
   return Response.json({ error: message }, { status, headers: { 'Cache-Control': 'no-store' } })
 }
 
-async function readBody(request: Request, limit: number) {
+export async function readBody(request: Request, limit: number) {
   const reader = request.body?.getReader()
   if (!reader) return new Uint8Array()
   const chunks: Uint8Array<ArrayBuffer>[] = []
@@ -97,20 +97,11 @@ export async function handleApi(request: Request, env: ServerEnv): Promise<Respo
       return error('Check your English transcript and try again.', 400)
     }
 
-    const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: feedbackInstructions }] },
-        contents: [{ role: 'user', parts: [{ text: JSON.stringify({
-          targetExpression: card.expression,
-          scenario: scenario.prompt,
-          learnerTranscript: transcript,
-        }) }] }],
-        generationConfig: { responseMimeType: 'application/json', responseJsonSchema: feedbackSchema },
-      }),
-      signal: AbortSignal.timeout(40000),
-    })
+    const response = await requestGemini(apiKey, feedbackInstructions, {
+      targetExpression: card.expression,
+      scenario: scenario.prompt,
+      learnerTranscript: transcript,
+    }, feedbackSchema)
     if (response.status === 429) {
       return error('Gemini reached its request limit. Retry after the limit resets or copy the prompt for ChatGPT.', 429)
     }
@@ -139,4 +130,17 @@ function upstreamError(status: number, feature: string) {
   if (status === 401 || status === 403) return error(`${feature} authentication failed. Check the server API key and model permissions.`, 502)
   if (status === 429) return error(`${feature} reached a usage limit. Check the API account balance and limits, or retry shortly.`, 503)
   return error(`${feature} could not process the request. Try again shortly.`, 502)
+}
+
+export function requestGemini(apiKey: string, instructions: string, input: object, schema: object) {
+  return fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: instructions }] },
+      contents: [{ role: 'user', parts: [{ text: JSON.stringify(input) }] }],
+      generationConfig: { responseMimeType: 'application/json', responseJsonSchema: schema },
+    }),
+    signal: AbortSignal.timeout(40000),
+  })
 }

@@ -1,6 +1,7 @@
 import { Readable } from 'node:stream'
 import { defineConfig, loadEnv } from 'vite'
 import { handleApi } from './server/api.ts'
+import { handleDevelopmentCoaching } from './server/dev-coaching.ts'
 
 export default defineConfig(({ mode }) => {
   const env = { ...loadEnv(mode, process.cwd(), ''), ...process.env }
@@ -21,7 +22,13 @@ export default defineConfig(({ mode }) => {
                 duplex: 'half',
               }),
             } as RequestInit)
-            const response = await handleApi(request, env)
+            const development = incoming.url.startsWith('/api/dev-v2/')
+            const loopback = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(incoming.socket.remoteAddress ?? '')
+            const origin = incoming.headers.origin
+            const sameOrigin = !origin || origin === 'http://' + incoming.headers.host || origin === 'https://' + incoming.headers.host
+            const response = development
+              ? loopback && sameOrigin ? await handleDevelopmentCoaching(request, env) : new Response(null, { status: 403 })
+              : await handleApi(request, env)
             outgoing.writeHead(response.status, Object.fromEntries(response.headers))
             outgoing.end(Buffer.from(await response.arrayBuffer()))
           } catch {

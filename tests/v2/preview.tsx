@@ -1,9 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { browse, classify, initialProgress, localDay } from '../../src/v2/learning'
-import type { Card, Catalog, Progress, ProgressMap, State } from '../../src/v2/learning'
-import { fixtureProgress, openFixtureDatabase, saveFixtureProgress } from '../../src/v2/fixture-storage'
+import { browse, classify, dueCards, initialProgress, localDay, statistics, successful } from '../../src/v2/learning'
+import type { Attempt, Card, Catalog, Progress, ProgressMap, Reward, State } from '../../src/v2/learning'
+import { developmentHistory, fixtureProgress, openFixtureDatabase, saveFixtureProgress } from '../../src/v2/fixture-storage'
 import fixture from './fixture.json'
+import { Speaking } from './speaking'
+import approvedQuiz from '../../docs/onv2-02/quiz-approved.json'
 import reviewCatalog from '../../docs/onv2-02/integrated-learning.json'
 import groupContext from '../../docs/onv2-02/preview-groups.json'
 import '../../src/style.css'
@@ -29,12 +31,16 @@ const catalog: Catalog = real ? {
   cards: reviewCatalog.cards.map(card => ({ ...card, approval: 'pending' })),
   groups: []
 } : fixtureCatalog
+const quizCatalog: Catalog = {
+  groups: [],
+  cards: approvedQuiz.filter(card=>card.approvedForQuiz).map(card=>({...card,approval:'approved'}))
+}
 const startingProgress = real ? {} : initial
 const lessons = [...new Set(catalog.cards.flatMap(card => card.lessons))]
 
 function Preview({ db, saved }: { db: IDBDatabase; saved: ProgressMap }) {
   const [progress, setProgress] = useState<ProgressMap>({ ...startingProgress, ...saved })
-  const [tab, setTab] = useState<'learn' | 'done' | 'review'>('learn')
+  const [tab, setTab] = useState<'learn' | 'done' | 'review' | 'due' | 'quiz'>('learn')
   const [query, setQuery] = useState('')
   const [lesson, setLesson] = useState('')
   const [state, setState] = useState<State | ''>('')
@@ -45,6 +51,41 @@ function Preview({ db, saved }: { db: IDBDatabase; saved: ProgressMap }) {
   const [pendingRestore, setPendingRestore] = useState<Awaited<ReturnType<typeof readFixtureBackup>>>()
   const [group, setGroup] = useState('')
   const [limit, setLimit] = useState(20)
+  const [session, setSession] = useState<{card: Card; review: boolean; quiz?: boolean}>()
+  const [history, setHistory] = useState<{attempts: Attempt[]; rewards: Reward[]}>({attempts:[],rewards:[]})
+  const assessmentCatalog = real ? quizCatalog : catalog
+  const due = dueCards(assessmentCatalog, progress, localDay(), !real)
+  const stats = statistics(assessmentCatalog, progress, history.attempts, history.rewards, !real)
+  const reviewAttempts = history.attempts.filter(attempt=>attempt.kind === 'review')
+  const reviewSuccesses = reviewAttempts.filter(attempt=>!attempt.hinted && successful(attempt)).length
+  const showCards = tab === 'learn' || tab === 'done'
+  useEffect(() => {
+    let live = true
+    developmentHistory(db).then(value=>{ if (live) setHistory(value) }).catch(()=>{
+      if (live) setError('말하기 기록을 읽을 수 없습니다.')
+    })
+    return () => { live = false }
+  }, [db])
+
+  async function syncSession(failedReview: boolean) {
+    try {
+      const [saved, updated] = await Promise.all([fixtureProgress(db), developmentHistory(db)])
+      setProgress({...startingProgress,...saved})
+      setHistory(updated)
+      setUndo(undefined)
+      if (failedReview) {
+        setSession(undefined)
+        setTab('learn')
+        setQuery('')
+        setLesson('')
+        setState('')
+        setLimit(20)
+        setMessage('복습 실패 카드가 Learn으로 이동했습니다.')
+      }
+    } catch {
+      setError('말하기 결과를 다시 읽을 수 없습니다. 새로고침해 주세요.')
+    }
+  }
   const reviewCards = tab === 'review' ? reviewCatalog.cards.filter(card =>
     (!group || card.groupCandidates?.includes(group)) &&
     (card.expression + ' ' + card.meaning + ' ' + card.id).toLowerCase().includes(query.trim().toLowerCase())) : []
@@ -55,8 +96,10 @@ function Preview({ db, saved }: { db: IDBDatabase; saved: ProgressMap }) {
     setBusy(true)
     setError('')
     try {
-      await saveFixtureProgress(db, id, value)
-      setProgress(current => ({ ...current, [id]: value }))
+      const revision = progress[id]?.revision ?? 0
+      const next = { ...value, revision: revision + 1 }
+      await saveFixtureProgress(db, id, next, revision)
+      setProgress(current => ({ ...current, [id]: next }))
       setUndo(previous ? { id, value: previous } : undefined)
     } catch {
       setError('학습 상태를 저장하지 못했습니다.')
@@ -84,6 +127,12 @@ function Preview({ db, saved }: { db: IDBDatabase; saved: ProgressMap }) {
   }
 
   const shown = real ? buckets.slice(0, limit) : buckets
+  if (session) return <main style={{maxWidth:'64rem',margin:'2rem auto',padding:'0 1rem'}}>
+    <button onClick={() => setSession(undefined)}>학습 화면으로</button>
+    {error && <p role="alert">{error}</p>}
+    <Speaking key={session.card.id} db={db} card={session.card} review={session.review} fixture={!real} quiz={!!session.quiz}
+      progress={progress[session.card.id] ?? initialProgress()} onSaved={failed => void syncSession(failed)} />
+  </main>
   return <main style={{ maxWidth: '64rem', margin: '2rem auto', padding: '0 1rem' }}>
     <h1>{real ? 'Orange Note V2 학습 미리보기' : 'Orange Note V2 테스트 전용'}</h1>
     <p><a href='/'>기존 Orange Note</a> · <a href={real ? '/tests/v2/index.html' : '?catalog=real'}>{real ? 'fixture 테스트' : '실제 카드 미리보기'}</a></p>
@@ -91,8 +140,24 @@ function Preview({ db, saved }: { db: IDBDatabase; saved: ProgressMap }) {
     <nav aria-label="학습 상태">
       <button aria-pressed={tab === 'learn'} onClick={() => {setTab('learn');setLimit(20)}}>Learn</button>
       <button aria-pressed={tab === 'done'} onClick={() => {setTab('done');setLimit(20)}}>Done</button>
+      {real && <button aria-pressed={tab === 'quiz'} onClick={() => setTab('quiz')}>승인 퀴즈 ({quizCatalog.cards.length})</button>}
+      <button aria-pressed={tab === 'due'} onClick={() => {setTab('due');setMessage('')}}>복습 ({due.length})</button>
       <button aria-pressed={tab === 'review'} onClick={() => setTab('review')}>검수 자료</button>
     </nav>
+    {real && <p>개발 학습 완료 {catalog.cards.filter(card=>progress[card.id]?.state==='known').length}개</p>}
+    <p>채점 대상 완료 {stats.known}/{stats.total} · 말하기 성공 {stats.speakingSuccesses}/{stats.speakingAttempts} · 복습 성공 {reviewSuccesses}/{reviewAttempts.length} · 오렌지 {stats.oranges}개</p>
+    {real && tab === 'quiz' && <section aria-label="승인 퀴즈">
+      <h2>한국어 뜻으로 영어 말하기</h2>
+      <ul>{quizCatalog.cards.map(card=><li key={card.id}>
+        <button onClick={() => setSession({card,review:false,quiz:true})}>{card.meaning}</button>
+      </li>)}</ul>
+    </section>}
+    {tab === 'due' && <section aria-label="오늘 복습">
+      {due.length === 0 && <p>오늘 복습할 카드가 없습니다.</p>}
+      {due.map(card=><button key={card.id} onClick={() => setSession({card,review:true,quiz:real})}>
+        복습 {card.id} · 단계 {(progress[card.id]?.stage ?? 0) + 1}
+      </button>)}
+    </section>}
     <details aria-label="개발 데이터 백업">
       <summary>개발 데이터 백업 및 복원</summary>
       <p>파일에 개발 저장소의 녹음, 기존 형식 진도, Learn/Done 상태가 포함됩니다.</p>
@@ -110,12 +175,13 @@ function Preview({ db, saved }: { db: IDBDatabase; saved: ProgressMap }) {
           setProgress({ ...startingProgress, ...await fixtureProgress(db) })
           setPendingRestore(undefined)
           setUndo(undefined)
+          setHistory(await developmentHistory(db))
           setMessage('테스트 백업을 복원했습니다.')
         })}>테스트 복원 적용</button>
         <button disabled={busy} onClick={() => setPendingRestore(undefined)}>취소</button>
       </div>}
-      {message && <p role="status">{message}</p>}
     </details>
+    {message && <p role="status">{message}</p>}
     <label>검색 <input type="search" value={query} onChange={event => { setQuery(event.target.value); setLimit(20) }} /></label>
     {tab === 'review' && <section aria-label="미승인 학습 준비 자료">
       <label>의미 그룹 <select value={group} onChange={event => {setGroup(event.target.value);setLimit(20)}}>
@@ -129,11 +195,11 @@ function Preview({ db, saved }: { db: IDBDatabase; saved: ProgressMap }) {
       </li>)}</ul>
       {reviewCards.length > limit && <button onClick={() => setLimit(limit + 20)}>검수 자료 더 보기</button>}
     </section>}
-    {real && tab !== 'review' && <label>의미 그룹 <select value={group} onChange={event => {setGroup(event.target.value);setLimit(20)}}>
+    {real && showCards && <label>의미 그룹 <select value={group} onChange={event => {setGroup(event.target.value);setLimit(20)}}>
       <option value="">전체</option>
       {groups.map(item => <option key={item.id} value={item.id}>{item.labelKo}</option>)}
     </select></label>}
-    {tab !== 'review' && <label>강의 <select value={lesson} onChange={event => {setLesson(event.target.value);setLimit(20)}}>
+    {showCards && <label>강의 <select value={lesson} onChange={event => {setLesson(event.target.value);setLimit(20)}}>
       <option value="">전체</option>{lessons.map(item => <option key={item}>{item}</option>)}
     </select></label>}
     {tab === 'learn' && <label>진도 <select value={state} onChange={event => {
@@ -143,14 +209,15 @@ function Preview({ db, saved }: { db: IDBDatabase; saved: ProgressMap }) {
     }}>
       <option value="">전체</option><option value="new">미학습</option><option value="learning">학습 중</option>
     </select></label>}
-    {tab !== 'review' && undo && <button disabled={busy} onClick={() => void persist(undo.id, undo.value)}>실행 취소</button>}
+    {showCards && undo && <button disabled={busy} onClick={() => void persist(undo.id, undo.value)}>실행 취소</button>}
     {error && <p role="alert">{error}</p>}
-    {real && tab !== 'review' && <p role='status'>{tab === 'done' ? '완료' : '학습'} 카드 {buckets.length}개</p>}
-    {tab !== 'review' && buckets.length === 0 && <p>표시할 카드가 없습니다.</p>}
-    {tab !== 'review' && shown.map(bucket => <section key={bucket.key}>
+    {real && showCards && <p role='status'>{tab === 'done' ? '완료' : '학습'} 카드 {buckets.length}개</p>}
+    {showCards && buckets.length === 0 && <p>표시할 카드가 없습니다.</p>}
+    {showCards && shown.map(bucket => <section key={bucket.key}>
       {!real && <h2>{bucket.label}</h2>}
       <ul>{bucket.cards.map(card => <li key={card.id}>
         <span lang="en">{card.expression}</span> · {card.meaning}{' '}
+        <button disabled={busy} onClick={() => setSession({card,review:false})}>말하기 연습</button>
         {real && <details>
           <summary>원문 및 출처 · {card.id}</summary>
           <p>{card.original}</p>
@@ -163,7 +230,7 @@ function Preview({ db, saved }: { db: IDBDatabase; saved: ProgressMap }) {
         </button>
       </li>)}</ul>
     </section>)}
-    {real && tab !== 'review' && buckets.length > limit && <button onClick={() => setLimit(limit + 20)}>카드 더 보기</button>}
+    {real && showCards && buckets.length > limit && <button onClick={() => setLimit(limit + 20)}>카드 더 보기</button>}
   </main>
 }
 

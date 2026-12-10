@@ -1,0 +1,1119 @@
+{
+  "attachmentSha256": "a761e1f5d1a95dbd6605c350acd8b4e574dd6f79d28a14758d3fe3f85414e84c",
+  "base": "2bdd75374447d4ac1bf3291c498018d8e087c0bc",
+  "scope": "development_quiz_only",
+  "approver": "Mandy",
+  "counts": {
+    "recommend_approval": 59,
+    "recommend_after_revision": 6,
+    "hold": 7
+  },
+  "approvedCount": 65,
+  "decisions": [
+    {
+      "id": "ON00354-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "얘들아, 누가 우리를 밀고했어.",
+      "korean": "얘들아, 누가 우리를 밀고했어.",
+      "english": "We’ve been ratted out, boys.",
+      "sourceIds": [
+        "ON00354"
+      ],
+      "reviewNote": "rat out의 밀고 의미와 현재완료 수동의 결과 상태를 자연스러운 한국어로 전달했다.",
+      "usageOrHoldNote": "비격식; 범죄·밀고 장면에 어울림.",
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00378-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "그건 그녀를 지치게 해.",
+      "korean": "그건 그녀를 지치게 해.",
+      "english": "It wears her out.",
+      "sourceIds": [
+        "ON00378"
+      ],
+      "reviewNote": "wear her out은 그녀를 지치게 한다는 뜻이고 주체·대상이 정확하다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00392-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "네 생일이잖아. 돈을 아끼지 않았어.",
+      "korean": "네 생일이잖아. 돈을 아끼지 않았어.",
+      "english": "It’s your birthday. I didn’t spare any expense.",
+      "sourceIds": [
+        "ON00392"
+      ],
+      "reviewNote": "didn't spare any expense는 비용을 아끼지 않았다는 뜻이고 생일 문장도 일치한다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00468-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "제가 하고 싶은 일은 개인적으로도 직업적으로도 사람들을 돕는 거예요. 그래서 고객 서비스에 큰 열정을 갖고 있어요.",
+      "korean": "제가 하고 싶은 일은 개인적으로도 직업적으로도 사람들을 돕는 거예요. 그래서 고객 서비스에 큰 열정을 갖고 있어요.",
+      "english": "What I wanna do is help people, both in my personal life, and professionally, which is why I have a real passion for customer service.",
+      "sourceIds": [
+        "ON00468"
+      ],
+      "reviewNote": "개인 생활과 직업 양쪽에서 사람을 돕고 고객 서비스에 열정이 있다는 원인 관계가 유지된다.",
+      "usageOrHoldNote": "wanna는 구어체; 격식 있는 면접에서는 want to가 더 적절할 수 있음.",
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00572-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "축하해야지. 글렌, 가게에 잠깐 가서 우리 마실 샴페인 좀 사 올래?",
+      "korean": "축하해야지. 글렌, 가게에 잠깐 가서 우리 마실 샴페인 좀 사 올래?",
+      "english": "We should celebrate. Hey Glen, why don’t you run down to the store and get us some champagne?",
+      "sourceIds": [
+        "ON00572"
+      ],
+      "reviewNote": "축하 제안과 가게에 잠깐 다녀와 샴페인을 사 달라는 요청이 일치한다. run down은 반드시 달리라는 뜻이 아니다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00608-review-1",
+      "recommendation": "recommend_after_revision",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "쉬는 시간을 알리는 종소리가 얼마나 간절히 기다려지는지 몰라.",
+      "korean": "쉬는 시간을 알리는 종소리를 얼마나 간절히 기다리는지 몰라.",
+      "english": "How I long for the toll of the recess bell.",
+      "sourceIds": [
+        "ON00608"
+      ],
+      "reviewNote": "long for의 갈망과 toll의 종소리는 맞지만 기존 한국어의 주술 연결이 어색하다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00689-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "타격을 감수할 각오가 있어야 해.",
+      "korean": "타격을 감수할 각오가 있어야 해.",
+      "english": "You gotta be willing to take the hits.",
+      "sourceIds": [
+        "ON00689"
+      ],
+      "reviewNote": "타격을 감수할 의지가 있어야 한다는 뜻이 맞다.",
+      "usageOrHoldNote": "gotta는 비격식; 실제 타격 또는 비유적 어려움에 사용.",
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00925-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "단 걸 줄였어.",
+      "korean": "단 걸 줄였어.",
+      "english": "I cut down on sweets.",
+      "sourceIds": [
+        "ON00925"
+      ],
+      "reviewNote": "cut down on sweets는 단 음식 섭취를 줄이다. 원문 한국어 메모가 과거 해석을 뒷받침한다.",
+      "usageOrHoldNote": "cut은 현재형과 과거형이 동일하므로 시제 단서가 있는 상황에서 사용.",
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00982-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "나 정말 시간 가는 줄 몰랐어.",
+      "korean": "나 정말 시간 가는 줄 몰랐어.",
+      "english": "I totally lost track of time.",
+      "sourceIds": [
+        "ON00982"
+      ],
+      "reviewNote": "lost track of time의 관용적 의미와 totally의 강조가 정확하다. loose라는 어휘 메모 오타는 정답에 포함되지 않았다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00998-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "코코아 좀 타 줄까?",
+      "korean": "코코아 좀 타 줄까?",
+      "english": "How about I fix you some cocoa?",
+      "sourceIds": [
+        "ON00998"
+      ],
+      "reviewNote": "fix you some cocoa는 코코아를 준비해 준다는 북미식 구어이고 제안형과 일치한다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON01031-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "원하던 대로 출발했어요. 맨 처음부터 선두에 있었죠.",
+      "korean": "원하던 대로 출발했어요. 맨 처음부터 선두에 있었죠.",
+      "english": "I got the start that I wanted. I was leading right at the very beginning.",
+      "sourceIds": [
+        "ON01031",
+        "ON01030"
+      ],
+      "reviewNote": "앞 블록 ON01030의 경기 번역과 right at the very beginning 메모가 선두였던 시점을 뒷받침한다.",
+      "usageOrHoldNote": "경기 상황; 괄호 메모가 실제 발화인지 영상 확인하지 않음. 영상 받아쓰기 정답으로 사용하지 말 것.",
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON01133-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "있잖아, 얼마 전에 비행기에 관한 사실 하나를 알게 됐어.",
+      "korean": "있잖아, 얼마 전에 비행기에 관한 사실 하나를 알게 됐어.",
+      "english": "You know, I learned a fact about airplanes the other day.",
+      "sourceIds": [
+        "ON01133"
+      ],
+      "reviewNote": "the other day는 얼마 전이고 a fact about airplanes와 알게 되었다는 뜻이 맞다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON01182-review-1",
+      "recommendation": "recommend_after_revision",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "정상에 도착했어. / 정상까지 해냈어.",
+      "korean": "정상에 도착했어.",
+      "english": "I made it to the top.",
+      "sourceIds": [
+        "ON01182"
+      ],
+      "reviewNote": "make it to the top은 정상에 도달했다는 뜻이다. 정상까지 해냈어라는 병렬 번역은 부자연스럽고 별개의 해석을 유도한다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON01185-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "나 백마 탄 왕자님이랑 사귀고 있어.",
+      "korean": "나 백마 탄 왕자님이랑 사귀고 있어.",
+      "english": "I am dating Prince Charming.",
+      "sourceIds": [
+        "ON01185"
+      ],
+      "reviewNote": "dating은 사귀고 있다는 뜻이고 Prince Charming의 관용적 한국어 대응도 적절하다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON01186-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "너 완전히 잡혀 사는 것 같아.",
+      "korean": "너 완전히 잡혀 사는 것 같아.",
+      "english": "I think you are so whipped.",
+      "sourceIds": [
+        "ON01186"
+      ],
+      "reviewNote": "연애 맥락의 whipped는 상대에게 휘둘리거나 잡혀 산다는 비격식 표현이다.",
+      "usageOrHoldNote": "연인에게 휘둘린다는 놀림이나 비하로 들릴 수 있음.",
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON01280-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "우리가 함께 있어야 해서가 아니라, 함께 있고 싶어서 함께했으면 좋겠어! 그리고 난 너랑 함께하고 싶어, 엘리! 그래서 어떻게 생각해?",
+      "korean": "우리가 함께 있어야 해서가 아니라, 함께 있고 싶어서 함께했으면 좋겠어! 그리고 난 너랑 함께하고 싶어, 엘리! 그래서 어떻게 생각해?",
+      "english": "I don’t want us to be together because we have to. I want us to be together because we want to! And I wanna be with you, Ellie! So, what do you say?",
+      "sourceIds": [
+        "ON01280"
+      ],
+      "reviewNote": "의무가 아니라 서로 원해서 함께 있고 싶다는 대비와 마지막 제안 질문이 정확하다.",
+      "usageOrHoldNote": "전체 대화 단위; 문장 일부만 답해도 정답인 것으로 처리하지 않기.",
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON01298-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "정말 간절히 원한다면 30일 동안 뭐든 할 수 있다는 것도 깨달았어요.",
+      "korean": "정말 간절히 원한다면 30일 동안 뭐든 할 수 있다는 것도 깨달았어요.",
+      "english": "I also figured out that if you really want something badly enough, you can do anything for 30 days.",
+      "sourceIds": [
+        "ON01298"
+      ],
+      "reviewNote": "badly enough와 30일 동안 무엇이든 할 수 있다는 조건·기간이 반영된다.",
+      "usageOrHoldNote": "연설자의 주장으로만 사용.",
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON01305-review-1",
+      "recommendation": "recommend_after_revision",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "계속할 수 있는 작고 지속 가능한 변화를 만들면 그 변화가 더 오래 유지될 가능성이 크다는 걸 배웠어요.",
+      "korean": "계속할 수 있는 작고 지속 가능한 변화를 실천했을 때, 그런 변화가 더 오래 유지될 가능성이 크다는 걸 배웠어요.",
+      "english": "I learned that when I made small, sustainable changes, things I could keep doing, they were more likely to stick.",
+      "sourceIds": [
+        "ON01305"
+      ],
+      "reviewNote": "more likely to stick의 가능성은 정확하지만 과거에 자신이 실행한 변화라는 경험적 맥락을 한국어에 더 분명히 반영한다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON01475-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "나 일부러 그런 거야.",
+      "korean": "나 일부러 그런 거야.",
+      "english": "I meant to do that.",
+      "sourceIds": [
+        "ON01475"
+      ],
+      "reviewNote": "meant to do that은 의도적으로 했다는 과거 표현이며 일부러 그랬다는 뜻과 일치한다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON01966-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "나 전 과목 A 받았어.",
+      "korean": "나 전 과목 A 받았어.",
+      "english": "I got straight A’s.",
+      "sourceIds": [
+        "ON01966"
+      ],
+      "reviewNote": "straight A's는 모든 과목에서 A를 받았다는 뜻이다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON02013-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "나 F 받았어.",
+      "korean": "나 F 받았어.",
+      "english": "I got an F.",
+      "sourceIds": [
+        "ON02013"
+      ],
+      "reviewNote": "an F는 성적 F를 받았다는 과거 문장이다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON02023-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "잠깐 뵐 수 있을까요?",
+      "korean": "잠깐 뵐 수 있을까요?",
+      "english": "Can I see you for a moment?",
+      "sourceIds": [
+        "ON02022",
+        "ON02023"
+      ],
+      "reviewNote": "see you for a moment는 잠깐 만나자는 공손한 요청이다. 앞 블록의 speak와 혼동하지 않는다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON02442-review-1",
+      "recommendation": "hold",
+      "applied": false,
+      "reason": "language_hold",
+      "previousKorean": "우리 집안은 대대로 격투가 집안이야. / 대대로 싸워 온 사람들이야.",
+      "korean": "우리 집안은 대대로 격투가 집안이야. / 대대로 싸워 온 사람들이야.",
+      "english": "I come from a long line of fighters.",
+      "sourceIds": [
+        "ON02442"
+      ],
+      "reviewNote": "fighters가 격투가인지 역경에 맞선 사람들인지 불확실하다. ON02444의 아버지의 혈압·비만과 다른 종류의 싸움이라는 대사는 중의성을 보여 주지만 가계의 구체적 직업을 확정하지 못한다.",
+      "usageOrHoldNote": "문맥 확인 후 뜻을 좁히거나 비유와 실제 의미를 구분하여 재검토.",
+      "approvedForQuiz": false
+    },
+    {
+      "id": "ON02496-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "이거에 대한 네 생각은 어때?",
+      "korean": "이거에 대한 네 생각은 어때?",
+      "english": "What is your take on this?",
+      "sourceIds": [
+        "ON02496"
+      ],
+      "reviewNote": "명사 take는 의견·관점이고 현재의 의견을 묻는 의미가 정확하다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON02541-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "그거 작업 중이야. / 해결하려고 노력 중이야.",
+      "korean": "그거 작업 중이야. / 해결하려고 노력 중이야.",
+      "english": "I’m working on it.",
+      "sourceIds": [
+        "ON02541"
+      ],
+      "reviewNote": "work on it은 작업 또는 해결·개선 노력이라는 두 뜻을 모두 허용하며 원문 메모도 이를 뒷받침한다.",
+      "usageOrHoldNote": "대상에 따라 두 한국어 풀이를 허용하고 하나의 문자열만 정답으로 강제하지 않기.",
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON02596-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "내가 너무 흥분해서 미안해. / 화내서 미안해.",
+      "korean": "내가 너무 흥분해서 미안해. / 화내서 미안해.",
+      "english": "I’m sorry for flipping out.",
+      "sourceIds": [
+        "ON02596"
+      ],
+      "reviewNote": "flip out은 격하게 반응하다이며 원문 한국어는 화를 낸 상황이다.",
+      "usageOrHoldNote": "화낸 상황을 단서로 제시; 겁먹거나 흥분하는 다른 뜻도 있음.",
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON02631-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "정말 멀리 오셨네요. / 정말 많이 발전하셨네요.",
+      "korean": "정말 멀리 오셨네요. / 정말 많이 발전하셨네요.",
+      "english": "You have come a long way.",
+      "sourceIds": [
+        "ON02631"
+      ],
+      "reviewNote": "come a long way의 문자적 이동 및 비유적 발전이 모두 정확한 풀이이다.",
+      "usageOrHoldNote": "발전 또는 실제 거리 중 하나를 상황 단서로 구분하고 그에 맞는 뜻을 인정.",
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON02652-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "비가 와서 정말 아쉽네요.",
+      "korean": "비가 와서 정말 아쉽네요.",
+      "english": "It’s such a shame it’s raining.",
+      "sourceIds": [
+        "ON02652"
+      ],
+      "reviewNote": "such a shame은 여기서 수치심이 아니라 비가 오는 것에 대한 아쉬움이다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON02745-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "네가 들어 올리는 모습을 보고 싶지 않았어.",
+      "korean": "네가 들어 올리는 모습을 보고 싶지 않았어.",
+      "english": "I didn’t wanna see you lift.",
+      "sourceIds": [
+        "ON02745"
+      ],
+      "reviewNote": "see you lift는 네가 들어 올리는 모습을 보는 뜻이고 ON02743의 가방을 옮겨 주는 장면이 물리적 들기 의미를 뒷받침한다.",
+      "usageOrHoldNote": "가방을 들어 올리는 상황이라는 단서 제공; 원문에 없는 무게·건강 이유는 단정하지 않기.",
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON02960-review-1",
+      "recommendation": "recommend_after_revision",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "나도 이런 거 하나 꼭 사야겠어!",
+      "korean": "나도 이런 거 하나 꼭 구해야겠어!",
+      "english": "I have got to get me one of these!",
+      "sourceIds": [
+        "ON02960"
+      ],
+      "reviewNote": "get me one은 자신을 위해 하나 구한다는 구어 표현으로 구매는 가능한 해석이지 필수는 아니다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON03109-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "그녀가 그의 입에 음식을 마구 밀어 넣고 있어.",
+      "korean": "그녀가 그의 입에 음식을 마구 밀어 넣고 있어.",
+      "english": "She is stuffing food into his mouth.",
+      "sourceIds": [
+        "ON03109"
+      ],
+      "reviewNote": "stuffing food into his mouth는 그의 입에 음식을 마구 밀어 넣는 현재 진행이다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON03164-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "나는 이 수업이 재미있다고 느껴.",
+      "korean": "나는 이 수업이 재미있다고 느껴.",
+      "english": "I find this class enjoyable.",
+      "sourceIds": [
+        "ON03164"
+      ],
+      "reviewNote": "find + 목적어 + 형용사는 수업이 재미있다고 느끼거나 생각한다는 의미다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON03224-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "도전을 받고 영감과 동기를 얻고 겸손해지는 경험도 하게 될 거예요.",
+      "korean": "도전을 받고 영감과 동기를 얻고 겸손해지는 경험도 하게 될 거예요.",
+      "english": "You'll be challenged, inspired, motivated and humbled.",
+      "sourceIds": [
+        "ON03224"
+      ],
+      "reviewNote": "challenged, inspired, motivated, humbled의 네 가지 경험과 미래 의미가 유지된다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON03314-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "아버지에게서 많은 귀중한 교훈을 얻었어요. 그중 특히 중요한 하나는 원하지 않는 일에서도 실패할 수 있으니 차라리 좋아하는 일에 도전해 보라는 것이었죠.",
+      "korean": "아버지에게서 많은 귀중한 교훈을 얻었어요. 그중 특히 중요한 하나는 원하지 않는 일에서도 실패할 수 있으니 차라리 좋아하는 일에 도전해 보라는 것이었죠.",
+      "english": "I learned many great lessons from my father, not the least of which was that you can fail at what you don’t want, so you might as well take a chance on doing what you love.",
+      "sourceIds": [
+        "ON03314"
+      ],
+      "reviewNote": "not the least of which는 중요한 교훈 중 하나이며 might as well과 take a chance가 자연스럽게 번역됐다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON03318-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "얼마 지나지 않아 나는 말썽을 피우기 시작했어.",
+      "korean": "얼마 지나지 않아 나는 말썽을 피우기 시작했어.",
+      "english": "It wasn't long before I started acting up.",
+      "sourceIds": [
+        "ON03318"
+      ],
+      "reviewNote": "it wasn't long before와 acting up의 시간·말썽 의미가 일치한다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON03362-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "난 이 일에 적성이 안 맞아.",
+      "korean": "난 이 일에 적성이 안 맞아.",
+      "english": "I'm not cut out for this.",
+      "sourceIds": [
+        "ON03362"
+      ],
+      "reviewNote": "not cut out for this는 적성이나 자질이 맞지 않는다는 뜻이다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON03390-review-1",
+      "recommendation": "hold",
+      "applied": false,
+      "reason": "language_hold",
+      "previousKorean": "너 정말 푹 빠졌구나.",
+      "korean": "너 정말 푹 빠졌구나.",
+      "english": "You've got it bad, man.",
+      "sourceIds": [
+        "ON03390"
+      ],
+      "reviewNote": "앞 블록 ON03389는 연애 맥락을 뒷받침하나 원문 You got it bad (man)과 후보 You've got it bad, man 사이의 동사형·호칭 차이가 있다.",
+      "usageOrHoldNote": "원문 발화 확인 또는 별도 자연스러운 예문으로 승인 후 사용. 기존 의미 풀이 자체는 타당.",
+      "approvedForQuiz": false
+    },
+    {
+      "id": "ON03406-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "우리 영화 취향이 비슷하네.",
+      "korean": "우리 영화 취향이 비슷하네.",
+      "english": "We like the same kind of movies.",
+      "sourceIds": [
+        "ON03406"
+      ],
+      "reviewNote": "같은 종류의 영화를 좋아한다는 공통 취향을 자연스럽게 번역했다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON03498-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "우리는 오히려 친구에 더 가까웠어.",
+      "korean": "우리는 오히려 친구에 더 가까웠어.",
+      "english": "We were more like friends.",
+      "sourceIds": [
+        "ON03498"
+      ],
+      "reviewNote": "more like friends는 친구 관계에 더 가까웠다는 비교이며 과거 시제도 맞다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON03583-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "그걸 비밀로 했어.",
+      "korean": "그걸 비밀로 했어.",
+      "english": "I kept it a secret.",
+      "sourceIds": [
+        "ON03583"
+      ],
+      "reviewNote": "kept it a secret은 그것을 비밀로 유지했다는 과거 표현이다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON03589-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "그래서 그 개가 이제 우리 곁에 없는 거구나 싶어.",
+      "korean": "그래서 그 개가 이제 우리 곁에 없는 거구나 싶어.",
+      "english": "I guess that's why the dog is not with us anymore.",
+      "sourceIds": [
+        "ON03589"
+      ],
+      "reviewNote": "I guess that's why의 이유 추정과 더 이상 함께 있지 않다는 의미가 정확하다.",
+      "usageOrHoldNote": "사망인지 떠났는지는 단정하지 않기.",
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON03823-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "제가 지금 여기 있는 이유는 큰 꿈을 꾸었기 때문이라고 굳게 믿어요.",
+      "korean": "제가 지금 여기 있는 이유는 큰 꿈을 꾸었기 때문이라고 굳게 믿어요.",
+      "english": "I feel so strongly that the reason I'm here is I dreamed big dreams.",
+      "sourceIds": [
+        "ON03823"
+      ],
+      "reviewNote": "강한 확신과 지금 이 자리에 있는 이유가 큰 꿈을 꾸었다는 것이라는 뜻이 유지된다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON03878-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "실수할 여지가 거의 없는 확실한 계획이 필요해.",
+      "korean": "실수할 여지가 거의 없는 확실한 계획이 필요해.",
+      "english": "We're gonna need a foolproof plan.",
+      "sourceIds": [
+        "ON03878"
+      ],
+      "reviewNote": "foolproof plan은 실수나 실패 가능성을 최소화한 확실한 계획이며 필요하게 된다는 뜻과 부합한다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON03948-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "그거 다시 쓸게.",
+      "korean": "그거 다시 쓸게.",
+      "english": "I'm gonna put them back on.",
+      "sourceIds": [
+        "ON03948"
+      ],
+      "reviewNote": "put them back on은 복수 대상을 다시 착용하는 뜻이고 원문 괄호에 headphones가 명시된다.",
+      "usageOrHoldNote": "헤드폰을 다시 착용하는 상황을 퀴즈 단서로 제공; them을 단수로 바꾸지 않기.",
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON04085-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "해야 할 일이 너무 많아요.",
+      "korean": "해야 할 일이 너무 많아요.",
+      "english": "I've got a lot on my plate.",
+      "sourceIds": [
+        "ON04085"
+      ],
+      "reviewNote": "a lot on my plate는 해야 할 일·책임이 많다는 관용구이고 한국어가 정확하다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON04363-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "이런 건 처음 해 봐. 그러니까 여러분도 나만큼 멋지다고 생각했으면 좋겠어. 정말 색다르고 이상하면서도 멋진 것 같아.",
+      "korean": "이런 건 처음 해 봐. 그러니까 여러분도 나만큼 멋지다고 생각했으면 좋겠어. 정말 색다르고 이상하면서도 멋진 것 같아.",
+      "english": "I've never done anything like this. So, hopefully you guys think this is as cool as I do. I think this is really different, and weird and awesome.",
+      "sourceIds": [
+        "ON04363"
+      ],
+      "reviewNote": "처음 해 본 일이라는 설명, 상대의 반응에 대한 희망, 색다르고 멋지다는 감상이 모두 반영된다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON04646-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "숨을 안 쉬어요. 심폐소생술 할 줄 아시는 분 계세요?",
+      "korean": "숨을 안 쉬어요. 심폐소생술 할 줄 아시는 분 계세요?",
+      "english": "He's not breathing. Can anyone do CPR?",
+      "sourceIds": [
+        "ON04646"
+      ],
+      "reviewNote": "호흡하지 않는다는 진술과 CPR을 할 수 있는 사람이 있는지 묻는 대사가 일치한다.",
+      "usageOrHoldNote": "언어 번역만 검수; 의료 절차 안내나 의학 지식 퀴즈가 아님.",
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON05050-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "지금 매운 참치롤이 너무 먹고 싶어.",
+      "korean": "지금 매운 참치롤이 너무 먹고 싶어.",
+      "english": "I would kill for a spicy tuna roll around about now.",
+      "sourceIds": [
+        "ON05050"
+      ],
+      "reviewNote": "would kill for는 음식이 간절히 당긴다는 과장 관용구로 현재의 욕구를 자연스럽게 번역했다.",
+      "usageOrHoldNote": "비격식 과장; 문자 그대로 폭력 의도라는 뜻이 아님.",
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON05069-review-1",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "이 남자에 대해 제대로 아는 게 있기나 해?",
+      "korean": "이 남자에 대해 제대로 아는 게 있기나 해?",
+      "english": "What do you even know about this guy?",
+      "sourceIds": [
+        "ON05069"
+      ],
+      "reviewNote": "even이 강조하는 제대로 아는 것이 있기나 하냐는 반문이 정확하다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00004-01",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "예전에 나는 혼자 사는 것도 정말 즐거울 수 있다는 걸 몸소 증명했어.",
+      "korean": "예전에 나는 혼자 사는 것도 정말 즐거울 수 있다는 걸 몸소 증명했어.",
+      "english": "Now, previously in my life, I proved that living alone can be genuine fun.",
+      "sourceIds": [
+        "ON00004",
+        "ON00003"
+      ],
+      "reviewNote": "can be의 가능성과 proved의 과거가 보존된다. 몸소는 경험을 통해 증명했다는 문맥상 자연스러운 표현이다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00011-01",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "왜 화가 났는지 남편에게 말해 주지 않으려는 짜증 난 아내처럼 행동하고 있잖아요.",
+      "korean": "왜 화가 났는지 남편에게 말해 주지 않으려는 짜증 난 아내처럼 행동하고 있잖아요.",
+      "english": "You are acting like an annoyed wife who won’t tell her husband why she is angry.",
+      "sourceIds": [
+        "ON00011",
+        "ON00010"
+      ],
+      "reviewNote": "annoyed와 화난 이유를 남편에게 말하지 않으려는 아내에 비유하는 발화가 정확하다.",
+      "usageOrHoldNote": "극중 비유이며 성별에 관한 일반 사실로 제시하지 않기.",
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00048-01",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "평생 이 일을 할 생각은 없지만 정말 열심히 일하고, 이걸 절대 당연하게 여기지는 않아요.",
+      "korean": "평생 이 일을 할 생각은 없지만 정말 열심히 일하고, 이걸 절대 당연하게 여기지는 않아요.",
+      "english": "This is not what I plan on doing with my life, but I work really hard and I definitely don’t take it for granted.",
+      "sourceIds": [
+        "ON00048",
+        "ON00047"
+      ],
+      "reviewNote": "장기 진로와 현재의 노력 및 take it for granted의 부정이 모두 유지된다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00053-01",
+      "recommendation": "recommend_after_revision",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "늘 안목이 있었고 스스로 정말 잘한다고 생각하는 일이에요. 그 일에 정말 열정이 있어요.",
+      "korean": "예전부터 감각이 있었고 제가 정말 잘한다고 생각하는 일이에요. 그 일에 정말 열정이 있어요.",
+      "english": "It’s something that I’ve always had an eye for and that I think I’m really good at. I’m very passionate about it.",
+      "sourceIds": [
+        "ON00053",
+        "ON00052"
+      ],
+      "reviewNote": "have an eye for는 어떤 것에 대한 안목·감각이 있다는 뜻이다. 기존 한국어의 늘 안목이 있었고는 대상과 연결이 약하다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00056-01",
+      "recommendation": "hold",
+      "applied": false,
+      "reason": "language_hold",
+      "previousKorean": "하지만 그 사람들은 제가 아는 이민자들과는 달라요. 우리는 그런 사람들이 아니에요. 그리고 사진은 그걸 보여 줄 수 있는 한 가지 방법이에요.",
+      "korean": "하지만 그 사람들은 제가 아는 이민자들과는 달라요. 우리는 그런 사람들이 아니에요. 그리고 사진은 그걸 보여 줄 수 있는 한 가지 방법이에요.",
+      "english": "But those people aren’t the immigrants that I know. That’s not what we’re like. And photography is a way for me to show that.",
+      "sourceIds": [
+        "ON00056",
+        "ON00055"
+      ],
+      "reviewNote": "원문 괄호 people 및 the photography와 후보의 those people 및 photography 차이가 있다. 자연스러운 학습 대안은 가능하지만 실제 발화는 불확실하다.",
+      "usageOrHoldNote": "영상 대조 또는 원문과 별개로 명시한 학습용 문장 승인 필요.",
+      "approvedForQuiz": false
+    },
+    {
+      "id": "ON00061-01",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "미국의 다른 사람들도 그와 같은 생각을 한다고는 생각하지 않아요.",
+      "korean": "미국의 다른 사람들도 그와 같은 생각을 한다고는 생각하지 않아요.",
+      "english": "I don’t think the rest of America feels the same way that he does.",
+      "sourceIds": [
+        "ON00061",
+        "ON00060"
+      ],
+      "reviewNote": "현재 다른 미국인들이 같은 생각을 한다고 보지 않는다는 부정 판단으로 정확하다.",
+      "usageOrHoldNote": "he의 정체나 현재 여론에 관한 사실로 사용하지 않기.",
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00066-01",
+      "recommendation": "hold",
+      "applied": false,
+      "reason": "language_hold",
+      "previousKorean": "미국에 사는 인도 사람들은 제가 지금까지 본 사람들 중 가장 열심히 일하는 사람들이에요.",
+      "korean": "미국에 사는 인도 사람들은 제가 지금까지 본 사람들 중 가장 열심히 일하는 사람들이에요.",
+      "english": "Indian people in the United States are the hardest-working people I have ever seen.",
+      "sourceIds": [
+        "ON00066",
+        "ON00065"
+      ],
+      "reviewNote": "번역 자체는 발화자의 개인적 평가를 정확히 옮겼으나 국적 집단 전체에 대한 일반화가 포함된다.",
+      "usageOrHoldNote": "문법·번역 학습 자체는 가능하지만 일상 회화 퀴즈 기본 정답 후보로는 우선 보류; 사용자가 별도 선택 가능.",
+      "approvedForQuiz": false
+    },
+    {
+      "id": "ON00080-01",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "그게 네가 그 여자랑 다시 데이트하지 않겠다는 이유야?",
+      "korean": "그게 네가 그 여자랑 다시 데이트하지 않겠다는 이유야?",
+      "english": "That’s why you won’t go out with her again?",
+      "sourceIds": [
+        "ON00080",
+        "ON00079"
+      ],
+      "reviewNote": "won't go out with her again의 의지와 다시 데이트하지 않겠다는 의미가 일치한다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00113-01",
+      "recommendation": "recommend_after_revision",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "그 사람 때문에 내가 이 모든 일을 하게 됐어.",
+      "korean": "그 사람이 계기가 돼서 내가 이 모든 일을 하게 됐어.",
+      "english": "She got me into this whole thing.",
+      "sourceIds": [
+        "ON00113",
+        "ON00112"
+      ],
+      "reviewNote": "get someone into는 관심을 갖게 하거나 참여하게 만든다는 뜻이다. 그 사람 때문에라는 번역의 부정적 인과 뉘앙스를 줄인다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00122-01",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "사람들의 희망과 꿈은 나를 소리 내어 웃게 하고 눈물짓게 했으며, 내가 힘든 시간을 보낼 때 위로해 주었어요.",
+      "korean": "사람들의 희망과 꿈은 나를 소리 내어 웃게 하고 눈물짓게 했으며, 내가 힘든 시간을 보낼 때 위로해 주었어요.",
+      "english": "And people’s hopes and dreams made me laugh out loud, tear up, and they consoled me during my own tough times.",
+      "sourceIds": [
+        "ON00122",
+        "ON00121"
+      ],
+      "reviewNote": "laugh out loud, tear up, console 및 tough times의 의미가 정확하다.",
+      "usageOrHoldNote": "tear up은 눈물이 고이거나 울컥함으로도 번역 가능.",
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00124-01",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "작년에 이걸 만들었고, 지역사회 사람들과 함께 벽을 만들고 싶어 하는 열정적인 사람들에게서 수백 통의 메시지를 받기 시작했어요.",
+      "korean": "작년에 이걸 만들었고, 지역사회 사람들과 함께 벽을 만들고 싶어 하는 열정적인 사람들에게서 수백 통의 메시지를 받기 시작했어요.",
+      "english": "I made this last year, and started receiving hundreds of messages from passionate people who wanted to make a wall with their community.",
+      "sourceIds": [
+        "ON00124",
+        "ON00123"
+      ],
+      "reviewNote": "작년에 만들었고 지역사회와 함께 벽을 만들려는 사람들로부터 수백 건의 메시지를 받기 시작했다는 뜻이 정확하다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00129-01",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "우리가 가진 가장 소중한 것들 중 두 가지는 시간과 다른 사람들과의 관계예요.",
+      "korean": "우리가 가진 가장 소중한 것들 중 두 가지는 시간과 다른 사람들과의 관계예요.",
+      "english": "Two of the most valuable things we have are time and our relationships with other people.",
+      "sourceIds": [
+        "ON00129",
+        "ON00128"
+      ],
+      "reviewNote": "two of the most valuable things의 범위와 시간·대인관계의 병렬이 정확하다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00141-01",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "그런데 오늘 아침에는 한 번도 가 본 적 없는 도시가 이미 알던 곳처럼 느껴졌어요.",
+      "korean": "그런데 오늘 아침에는 한 번도 가 본 적 없는 도시가 이미 알던 곳처럼 느껴졌어요.",
+      "english": "But this morning a city I’ve never been to felt like one I already knew.",
+      "sourceIds": [
+        "ON00141",
+        "ON00140"
+      ],
+      "reviewNote": "한 번도 방문하지 않은 도시가 이미 알던 도시처럼 느껴졌다는 의미가 맞다.",
+      "usageOrHoldNote": "현재완료와 과거 시제 혼용을 원문 그대로 보존; 영상 확인 없는 재전사 금지.",
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00150-01",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "좋아요, 그럼 적어도 그분에게 메시지 하나 전달해 주실 수 있나요?",
+      "korean": "좋아요, 그럼 적어도 그분에게 메시지 하나 전달해 주실 수 있나요?",
+      "english": "All right, well, could you at least give her a message?",
+      "sourceIds": [
+        "ON00150",
+        "ON00149"
+      ],
+      "reviewNote": "could you와 at least의 정중한 부탁 및 메시지 전달이 반영된다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00183-01",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "스케치 전에 들은 말은 클로이라는 다른 여성과 친해지라는 것뿐이었어요.",
+      "korean": "스케치 전에 들은 말은 클로이라는 다른 여성과 친해지라는 것뿐이었어요.",
+      "english": "All I had been told before the sketch was to get friendly with this other woman, Chloe.",
+      "sourceIds": [
+        "ON00183",
+        "ON00182"
+      ],
+      "reviewNote": "all I had been told의 유일성 및 이전 시점에 친해지라는 말을 들었다는 수동 의미가 보존된다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00185-01",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "그녀는 날씬해서 광대뼈와 턱이 잘 보여요. 보기 좋은 갸름한 턱이었어요.",
+      "korean": "그녀는 날씬해서 광대뼈와 턱이 잘 보여요. 보기 좋은 갸름한 턱이었어요.",
+      "english": "She was thin, so you can see her cheekbones and her chin. It was a nice, thin chin.",
+      "sourceIds": [
+        "ON00185",
+        "ON00184"
+      ],
+      "reviewNote": "광대뼈와 턱, 갸름하고 보기 좋은 턱에 대한 묘사가 맞고 혼용 시제를 원문대로 유지했다.",
+      "usageOrHoldNote": "그림·묘사 상황에서 사용; 영상 미대조.",
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00203-01",
+      "recommendation": "hold",
+      "applied": false,
+      "reason": "language_hold",
+      "previousKorean": "여기서 잠깐 묵게 해 줘서 정말 고마워, 친구야.",
+      "korean": "여기서 잠깐 묵게 해 줘서 정말 고마워, 친구야.",
+      "english": "I really appreciate you letting me crash here, bud.",
+      "sourceIds": [
+        "ON00203",
+        "ON00202"
+      ],
+      "reviewNote": "crash here의 잠시 묵는다는 의미는 정확하지만 원문 bud(dy)에서 실제 호칭이 bud인지 buddy인지 확정되지 않았다.",
+      "usageOrHoldNote": "영상 확인 또는 두 호칭을 명시적으로 허용하는 별도 학습 예문 승인 필요.",
+      "approvedForQuiz": false
+    },
+    {
+      "id": "ON00231-01",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "제가 더 뭘 할 수 있을지 모르겠어요. 뭔가를 잘해도 인정받지 못하거든요.",
+      "korean": "제가 더 뭘 할 수 있을지 모르겠어요. 뭔가를 잘해도 인정받지 못하거든요.",
+      "english": "I don’t know what else I can do because if I do something right, it’s unacknowledged.",
+      "sourceIds": [
+        "ON00231",
+        "ON00230"
+      ],
+      "reviewNote": "what else 및 unacknowledged의 더 할 수 있는 일과 인정받지 못하는 의미가 정확하다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00247-01",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "얼마나 많은 전설적인 인물들이 이 복도를 지나갔는지 넌 전혀 모르잖아. 더 심각한 건 관심조차 없다는 거야.",
+      "korean": "얼마나 많은 전설적인 인물들이 이 복도를 지나갔는지 넌 전혀 모르잖아. 더 심각한 건 관심조차 없다는 거야.",
+      "english": "You have no idea how many legends have walked these halls, and what’s worse, you don’t care.",
+      "sourceIds": [
+        "ON00247",
+        "ON00246"
+      ],
+      "reviewNote": "legends를 전설적인 인물로 옮겼고 더 나쁜 점은 관심도 없다는 대비가 맞다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00269-01",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "그리고 한 카우보이가 마침 적절한 때에 적절한 장소에 있었어요.",
+      "korean": "그리고 한 카우보이가 마침 적절한 때에 적절한 장소에 있었어요.",
+      "english": "And a cowboy happened to be in the right place at the right time.",
+      "sourceIds": [
+        "ON00269",
+        "ON00268"
+      ],
+      "reviewNote": "happened to가 우연히 적절한 때·장소에 있었음을 나타내며 기존 한국어의 마침이 적절하다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00279-01",
+      "recommendation": "recommend_approval",
+      "applied": true,
+      "reason": "mandy_approved",
+      "previousKorean": "알아요, 동의해요. 하지만 그때는 뭔가를 놓치고 있는 것 같은 기분이 들잖아요.",
+      "korean": "알아요, 동의해요. 하지만 그때는 뭔가를 놓치고 있는 것 같은 기분이 들잖아요.",
+      "english": "I know, I agree. But at the time, you know, you feel like you are missing out.",
+      "sourceIds": [
+        "ON00279",
+        "ON00278"
+      ],
+      "reviewNote": "동의, 당시의 감정, 기회나 경험을 놓치는 느낌이 정확하고 원문에 없는 수량은 추가하지 않았다.",
+      "usageOrHoldNote": null,
+      "approvedForQuiz": true
+    },
+    {
+      "id": "ON00318-01",
+      "recommendation": "hold",
+      "applied": false,
+      "reason": "language_hold",
+      "previousKorean": "계속해 나가는 게 무슨 의미가 있어?",
+      "korean": "계속해 나가는 게 무슨 의미가 있어?",
+      "english": "What’s the point of going on?",
+      "sourceIds": [
+        "ON00318",
+        "ON00317"
+      ],
+      "reviewNote": "첫 질문은 독립적으로 번역 가능하지만 바로 뒤의 삶의 의미에 관한 질문이 맥락을 규정한다. 일반적인 계속하기 표현으로만 제시하면 원래 의미를 놓칠 수 있다.",
+      "usageOrHoldNote": "극중 문맥을 명시하고 일상 회화 퀴즈 기본 후보에서 보류.",
+      "approvedForQuiz": false
+    },
+    {
+      "id": "ON00336-01",
+      "recommendation": "hold",
+      "applied": false,
+      "reason": "language_hold",
+      "previousKorean": "그것들은 하늘 높이 솟아올라 우주를 날고, 그러고 나서 대기권을 뚫고 들어가요.",
+      "korean": "그것들은 하늘 높이 솟아올라 우주를 날고, 그러고 나서 대기권을 뚫고 들어가요.",
+      "english": "They shoot off high in the sky and they fly through space and then they penetrate the atmosphere.",
+      "sourceIds": [
+        "ON00336",
+        "ON00335"
+      ],
+      "reviewNote": "shoot off는 솟구치다에 가깝지만 they가 무엇을 가리키는지와 대기권 통과 방향이 확정되지 않았다. 뚫고 들어간다는 방향 단정은 원문보다 좁다.",
+      "usageOrHoldNote": "앞뒤 영상 문맥 확인 필요. 중립 번역 제안: 그것들은 하늘 높이 솟구쳐 우주를 날아가고, 그다음 대기권을 통과해요.",
+      "approvedForQuiz": false
+    }
+  ]
+}

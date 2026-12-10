@@ -1,0 +1,1743 @@
+[
+  {
+    "id": "ON00354-review-1",
+    "expression": "We’ve been ratted out, boys.",
+    "meaning": "얘들아, 누가 우리를 밀고했어.",
+    "original": "703) 우리 밀고 당했다, 얘들아. We’ve been ratted out, boys.              // rat + sb + out : sb 를 밀고하다.",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "We’ve been ratted out, boys.",
+    "proposedKorean": "얘들아, 누가 우리를 밀고했어.",
+    "sourceIds": [
+      "ON00354"
+    ],
+    "lessons": [
+      "[SOM710]- 마다가스카"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "rat someone out 비격식으로 밀고/고자질하다; 수동 완료.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON00378-review-1",
+    "expression": "It wears her out.",
+    "meaning": "그건 그녀를 지치게 해.",
+    "original": "*그건 그녀를 지치게 해. It wears her out.            / wear sb out :   sb 를 지치게 하다, sb 를 피곤하게 만들다",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "It wears her out.",
+    "proposedKorean": "그건 그녀를 지치게 해.",
+    "sourceIds": [
+      "ON00378"
+    ],
+    "lessons": [
+      "[SOM710]- 마다가스카"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "wear someone out은 몸이나 마음을 지치게 하다.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON00392-review-1",
+    "expression": "It’s your birthday. I didn’t spare any expense.",
+    "meaning": "네 생일이잖아. 돈을 아끼지 않았어.",
+    "original": "714) It’s your birthday. I didn’t spare any expense. (spare 는 보통 부정어랑 함께 쓰임.)",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "It’s your birthday. I didn’t spare any expense.",
+    "proposedKorean": "네 생일이잖아. 돈을 아끼지 않았어.",
+    "sourceIds": [
+      "ON00392"
+    ],
+    "lessons": [
+      "[SOM 720]-Modern Family"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "spare no expense와 같은 의미. spare가 부정문에만 쓰이지 않음.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON00468-review-1",
+    "expression": "What I wanna do is help people, both in my personal life, and professionally, which is why I have a real passion for customer service.",
+    "meaning": "제가 하고 싶은 일은 개인적으로도 직업적으로도 사람들을 돕는 거예요. 그래서 고객 서비스에 큰 열정을 갖고 있어요.",
+    "original": "741) What I wanna do is help people, both in my personal life, and professionally, which is why I have a real passion for customer service. // I have a real\npassion for + n: n 에 큰 관심이 있다.",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "What I wanna do is help people, both in my personal life, and professionally, which is why I have a real passion for customer service.",
+    "proposedKorean": "제가 하고 싶은 일은 개인적으로도 직업적으로도 사람들을 돕는 거예요. 그래서 고객 서비스에 큰 열정을 갖고 있어요.",
+    "sourceIds": [
+      "ON00468"
+    ],
+    "lessons": [
+      "[SOM 750]- Job interview tips"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "passion은 단순 관심보다 강한 열정. 구어 wanna 원문 유지.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON00572-review-1",
+    "expression": "We should celebrate. Hey Glen, why don’t you run down to the store and get us some champagne?",
+    "meaning": "축하해야지. 글렌, 가게에 잠깐 가서 우리 마실 샴페인 좀 사 올래?",
+    "original": "787) We should celebrate. Hey Glen, why don’t you run down to the store and get us some champagne? (run down to ~로 빨리가다)",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "We should celebrate. Hey Glen, why don’t you run down to the store and get us some champagne?",
+    "proposedKorean": "축하해야지. 글렌, 가게에 잠깐 가서 우리 마실 샴페인 좀 사 올래?",
+    "sourceIds": [
+      "ON00572"
+    ],
+    "lessons": [
+      "[SOM 790]-Joey and the Assistant"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "run down to는 잠깐 다녀오는 구어 표현; 반드시 달리라는 뜻 아님.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON00608-review-1",
+    "expression": "How I long for the toll of the recess bell.",
+    "meaning": "쉬는 시간을 알리는 종소리를 얼마나 간절히 기다리는지 몰라.",
+    "original": "*내가 휴정벨소리를 얼마나 갈망하는데 how I long for the toll of the recess bell. / long for: 갈망하다.",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "How I long for the toll of the recess bell.",
+    "proposedKorean": "쉬는 시간을 알리는 종소리가 얼마나 간절히 기다려지는지 몰라.",
+    "sourceIds": [
+      "ON00608"
+    ],
+    "lessons": [
+      "[SOM 800]-You’ve got mail"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "long for 강한 갈망. 감탄형 발화; toll은 종 울림.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON00689-review-1",
+    "expression": "You gotta be willing to take the hits.",
+    "meaning": "타격을 감수할 각오가 있어야 해.",
+    "original": "* 공격을 참아낼 의지가 있어야해 : You gotta be willing to take the hits. /                 v 할 의지가 있어야해 : gotta be willing to + V",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "You gotta be willing to take the hits.",
+    "proposedKorean": "타격을 감수할 각오가 있어야 해.",
+    "sourceIds": [
+      "ON00689"
+    ],
+    "lessons": [
+      "[록키 Rocky]"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "take the hits는 실제 타격 또는 어려움 감내. gotta 비격식; 문형 메모 별도.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON00925-review-1",
+    "expression": "I cut down on sweets.",
+    "meaning": "단 걸 줄였어.",
+    "original": "*cut down on sth : sth 을 줄이다.       // I cut down on sweets. 나 단 거 줄였어.",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I cut down on sweets.",
+    "proposedKorean": "단 걸 줄였어.",
+    "sourceIds": [
+      "ON00925"
+    ],
+    "lessons": [
+      "[SOM 890]- Mike & Molly"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "cut down on은 소비를 줄이다; cut의 현재/과거 형태 같아 문맥상 시제 확인.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON00982-review-1",
+    "expression": "I totally lost track of time.",
+    "meaning": "나 정말 시간 가는 줄 몰랐어.",
+    "original": "** 난 정말 시간가는 줄 몰랐어. I totally lost track of time.             / loose-lost-lost",
+    "originalGloss": "난 정말 시간가는 줄 몰랐어.",
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I totally lost track of time.",
+    "proposedKorean": "나 정말 시간 가는 줄 몰랐어.",
+    "sourceIds": [
+      "ON00982"
+    ],
+    "lessons": [
+      "[SOM 910]-Sam Berns"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "lose–lost–lost가 올바른 변화형. loose는 별개 단어, 어휘 메모만 정정.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON00998-review-1",
+    "expression": "How about I fix you some cocoa?",
+    "meaning": "코코아 좀 타 줄까?",
+    "original": "*너한테 코코아 타줄까? How about I fix you some cocoa?                 / How about I fix + sb + 음료? Sb 에게 음료 타줄까?",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "How about I fix you some cocoa?",
+    "proposedKorean": "코코아 좀 타 줄까?",
+    "sourceIds": [
+      "ON00998"
+    ],
+    "lessons": [
+      "[The Simpsons]"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "fix someone something은 음식을 준비해 주는 북미 구어체.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON01031-review-1",
+    "expression": "I got the start that I wanted. I was leading right at the very beginning.",
+    "meaning": "원하던 대로 출발했어요. 맨 처음부터 선두에 있었죠.",
+    "original": "I got the start that I wanted. I was leading (right at the very beginning= 초반에는)",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I got the start that I wanted. I was leading right at the very beginning.",
+    "proposedKorean": "원하던 대로 출발했어요. 맨 처음부터 선두에 있었죠.",
+    "sourceIds": [
+      "ON01031",
+      "ON01030"
+    ],
+    "lessons": [
+      "[SOM 920]- About time"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "경기 맥락. 괄호 속 시간 구간 포함.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON01133-review-1",
+    "expression": "You know, I learned a fact about airplanes the other day.",
+    "meaning": "있잖아, 얼마 전에 비행기에 관한 사실 하나를 알게 됐어.",
+    "original": "954) You know, I learned a fact about airplanes (the other day = 근래에 = a few days ago) : N 에 대해 새로운 사실을 알게 되었다. I learned a fact about + N.",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "You know, I learned a fact about airplanes the other day.",
+    "proposedKorean": "있잖아, 얼마 전에 비행기에 관한 사실 하나를 알게 됐어.",
+    "sourceIds": [
+      "ON01133"
+    ],
+    "lessons": [
+      "[SOM 960]- Everybody dies, but not everybody lives."
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "the other day는 얼마 전 특정 과거.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON01182-review-1",
+    "expression": "I made it to the top.",
+    "meaning": "정상에 도착했어.",
+    "original": "*(장소)에 힘겹게 도착하다 make it to + (장소) à 힘겹게 정상에 도착했다 I made it to the top.",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I made it to the top.",
+    "proposedKorean": "정상에 도착했어. / 정상까지 해냈어.",
+    "sourceIds": [
+      "ON01182"
+    ],
+    "lessons": [
+      "[SOM 970]- The Goldbergs"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "make it to는 도착 성공, 힘겨움은 문맥에 따라 추가.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON01185-review-1",
+    "expression": "I am dating Prince Charming.",
+    "meaning": "나 백마 탄 왕자님이랑 사귀고 있어.",
+    "original": "** 나 백마 탄 왕자님이랑 데이트한다 I am dating Prince Charming (date 을 동사로 쓸 때 with 안 들어감.)",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I am dating Prince Charming.",
+    "proposedKorean": "나 백마 탄 왕자님이랑 사귀고 있어.",
+    "sourceIds": [
+      "ON01185"
+    ],
+    "lessons": [
+      "[SOM 970]- The Goldbergs"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "date는 타동사; with 불필요.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON01186-review-1",
+    "expression": "I think you are so whipped.",
+    "meaning": "너 완전히 잡혀 사는 것 같아.",
+    "original": "** 너 너무 잡혀 사는 거 같은데 I think you are so whipped. (채찍질)",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I think you are so whipped.",
+    "proposedKorean": "너 완전히 잡혀 사는 것 같아.",
+    "sourceIds": [
+      "ON01186"
+    ],
+    "lessons": [
+      "[SOM 970]- The Goldbergs"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "연인에게 휘둘린다는 비격식 놀림·비하.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON01280-review-1",
+    "expression": "I don’t want us to be together because we have to. I want us to be together because we want to! And I wanna be with you, Ellie! So, what do you say?",
+    "meaning": "우리가 함께 있어야 해서가 아니라, 함께 있고 싶어서 함께했으면 좋겠어! 그리고 난 너랑 함께하고 싶어, 엘리! 그래서 어떻게 생각해?",
+    "original": "998) I don’t want us to be together because we have to. I want us to be together because we want to! And I wanna be with you, Ellie! So, 어떻게 생각해?\nWhat do you say?",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I don’t want us to be together because we have to. I want us to be together because we want to! And I wanna be with you, Ellie! So, what do you say?",
+    "proposedKorean": "우리가 함께 있어야 해서가 아니라, 함께 있고 싶어서 함께했으면 좋겠어! 그리고 난 너랑 함께하고 싶어, 엘리! 그래서 어떻게 생각해?",
+    "sourceIds": [
+      "ON01280"
+    ],
+    "lessons": [
+      "[SOM 1000]- Ice age"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "혼합 한글 메모 제거 후 대사 전체 뜻 보완. wanna는 구어체.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON01298-review-1",
+    "expression": "I also figured out that if you really want something badly enough, you can do anything for 30 days.",
+    "meaning": "정말 간절히 원한다면 30일 동안 뭐든 할 수 있다는 것도 깨달았어요.",
+    "original": "03) I also figured out that if you really want something badly enough, you can do anything for 30 days. (=간절하게 bad enough / 몹시 간절하게 so badly)",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I also figured out that if you really want something badly enough, you can do anything for 30 days.",
+    "proposedKorean": "정말 간절히 원한다면 30일 동안 뭐든 할 수 있다는 것도 깨달았어요.",
+    "sourceIds": [
+      "ON01298"
+    ],
+    "lessons": [
+      "[SOM 100]- TED"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "badly enough 표준 부사. 인용자의 주장으로 유지.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON01305-review-1",
+    "expression": "I learned that when I made small, sustainable changes, things I could keep doing, they were more likely to stick.",
+    "meaning": "계속할 수 있는 작고 지속 가능한 변화를 실천했을 때, 그런 변화가 더 오래 유지될 가능성이 크다는 걸 배웠어요.",
+    "original": "7) I learned that when I made small, sustainable changes, things I could keep doing, they were more likely to stick.   //stick v.지속되다, 오래가다",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I learned that when I made small, sustainable changes, things I could keep doing, they were more likely to stick.",
+    "proposedKorean": "계속할 수 있는 작고 지속 가능한 변화를 만들면 그 변화가 더 오래 유지될 가능성이 크다는 걸 배웠어요.",
+    "sourceIds": [
+      "ON01305"
+    ],
+    "lessons": [
+      "[SOM 100]- TED"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "more likely 가능성, stick 지속 의미 반영.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON01475-review-1",
+    "expression": "I meant to do that.",
+    "meaning": "나 일부러 그런 거야.",
+    "original": "*나 일부러 그런 거야 I meant to do that. / mean to +V : V 하는 것을 의도하다.",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I meant to do that.",
+    "proposedKorean": "나 일부러 그런 거야.",
+    "sourceIds": [
+      "ON01475"
+    ],
+    "lessons": [
+      "[SOM 060]-Mama’s boy."
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "mean to do는 의도하다. 과거 시제 보존.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON01966-review-1",
+    "expression": "I got straight A’s.",
+    "meaning": "나 전 과목 A 받았어.",
+    "original": "*나 올 A 받았어. I got straight A’s.",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I got straight A’s.",
+    "proposedKorean": "나 전 과목 A 받았어.",
+    "sourceIds": [
+      "ON01966"
+    ],
+    "lessons": [
+      "[SOM240] Ellen meets the ‘exasperating’ kid!"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "straight A’s는 모든 성적이 A라는 뜻.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON02013-review-1",
+    "expression": "I got an F.",
+    "meaning": "나 F 받았어.",
+    "original": "*F 받았어 I got an F.",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I got an F.",
+    "proposedKorean": "나 F 받았어.",
+    "sourceIds": [
+      "ON02013"
+    ],
+    "lessons": [
+      "[SOM260]-Students in love with Ross."
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "성적 F 앞 an 사용.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON02023-review-1",
+    "expression": "Can I see you for a moment?",
+    "meaning": "잠깐 뵐 수 있을까요?",
+    "original": "// Can I see you for a moment?",
+    "originalGloss": "*잠깐 내가 너랑 얘기 좀 할 수 있을까?(공식적)Can I speak to you for a moment?",
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "Can I see you for a moment?",
+    "proposedKorean": "잠깐 뵐 수 있을까요?",
+    "sourceIds": [
+      "ON02022",
+      "ON02023"
+    ],
+    "lessons": [
+      "[SOM260]-Students in love with Ross."
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [
+      "G076"
+    ],
+    "reviewDecision": "ready",
+    "reviewNote": "ON02022의 speak와 관련 표현이나 see는 만남에 초점. 별도 문장 유지.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON02496-review-1",
+    "expression": "What is your take on this?",
+    "meaning": "이거에 대한 네 생각은 어때?",
+    "original": "*당신 생각은 어떤데? What is your take on this? (take가 명사. ‘생각’으로 쓰이는 경우. ) (on 은 about의 의미)",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "What is your take on this?",
+    "proposedKorean": "이거에 대한 네 생각은 어때?",
+    "sourceIds": [
+      "ON02496"
+    ],
+    "lessons": [
+      "[SOM430]- Why women are paid less than man"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "명사 take는 관점·의견. 의견을 묻는 자연스러운 구어.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON02541-review-1",
+    "expression": "I’m working on it.",
+    "meaning": "그거 작업 중이야. / 해결하려고 노력 중이야.",
+    "original": "* 1. 열심히 노력하고 있습니다. 2. 내가 그거 작업(일) 하는 중이야. I’m working on it.",
+    "originalGloss": "1. 열심히 노력하고 있습니다. 2. 내가 그거 작업(일) 하는 중이야.",
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I’m working on it.",
+    "proposedKorean": "그거 작업 중이야. / 해결하려고 노력 중이야.",
+    "sourceIds": [
+      "ON02541"
+    ],
+    "lessons": [
+      "[SOM 440]- 공부하는 인간"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "it이 가리키는 대상에 따라 작업이나 개선 의미.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON02596-review-1",
+    "expression": "I’m sorry for flipping out.",
+    "meaning": "내가 너무 흥분해서 미안해. / 화내서 미안해.",
+    "original": "** 너무 화내서 미안해 I’m sorry for flipping out. / flip out : 눈이 뒤집어지게 화내다",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I’m sorry for flipping out.",
+    "proposedKorean": "내가 너무 흥분해서 미안해. / 화내서 미안해.",
+    "sourceIds": [
+      "ON02596"
+    ],
+    "lessons": [
+      "[SOM 450]- Friends"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "flip out은 격한 화·공포·흥분 등 문맥에 따름.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON02631-review-1",
+    "expression": "You have come a long way.",
+    "meaning": "정말 멀리 오셨네요. / 정말 많이 발전하셨네요.",
+    "original": "** 참 많은 일을 겪으셨네요 or 멀리서 오셨네요. You have come a long way.",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "You have come a long way.",
+    "proposedKorean": "정말 멀리 오셨네요. / 정말 많이 발전하셨네요.",
+    "sourceIds": [
+      "ON02631"
+    ],
+    "lessons": [
+      "[SOM 460]- Outsmart outlast : Toastmasters"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "물리적 거리·발전 의미. 어려움의 경험은 문맥에 따라 추론.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON02652-review-1",
+    "expression": "It’s such a shame it’s raining.",
+    "meaning": "비가 와서 정말 아쉽네요.",
+    "original": "*S+V하는 건 진짜 안타깝다 It’s such a shame it’s raining.",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "It’s such a shame it’s raining.",
+    "proposedKorean": "비가 와서 정말 아쉽네요.",
+    "sourceIds": [
+      "ON02652"
+    ],
+    "lessons": [
+      "[특강-Adele]"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "shame은 여기서 아쉬움. 수치심 뜻 아님.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON02745-review-1",
+    "expression": "I didn’t wanna see you lift.",
+    "meaning": "네가 들어 올리는 모습을 보고 싶지 않았어.",
+    "original": "*I didn’t wanna see you lift. : (sb가 v하는 것을 보)기 원하지 않는다.",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I didn’t wanna see you lift.",
+    "proposedKorean": "네가 들어 올리는 모습을 보고 싶지 않았어.",
+    "sourceIds": [
+      "ON02745"
+    ],
+    "lessons": [
+      "[SOM 490]- Pregnant woman in New York."
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "원문은 보고 싶지 않았다는 뜻. 무거운 물건인지 보호 목적이었는지는 맥락 없이는 단정하지 않음.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON02960-review-1",
+    "expression": "I have got to get me one of these!",
+    "meaning": "나도 이런 거 하나 꼭 구해야겠어!",
+    "original": "*라푼젤: I have got to get me one of these! 나한테 이거 하나 사줘야겠다.",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I have got to get me one of these!",
+    "proposedKorean": "나도 이런 거 하나 꼭 사야겠어!",
+    "sourceIds": [
+      "ON02960"
+    ],
+    "lessons": [
+      "[85 특강: The Blind Side]"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "get me는 자신을 위한 구어체.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON03109-review-1",
+    "expression": "She is stuffing food into his mouth.",
+    "meaning": "그녀가 그의 입에 음식을 마구 밀어 넣고 있어.",
+    "original": "*stuff: v. 마구잡이로 집어넣다 à She is stuffing food into his mouth.",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "She is stuffing food into his mouth.",
+    "proposedKorean": "그녀가 그의 입에 음식을 마구 밀어 넣고 있어.",
+    "sourceIds": [
+      "ON03109"
+    ],
+    "lessons": [
+      "[SOM 600]- Black Widow"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "stuff의 동사 용법.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON03164-review-1",
+    "expression": "I find this class enjoyable.",
+    "meaning": "나는 이 수업이 재미있다고 느껴.",
+    "original": "* N를 @하게 생각한다. I find this class enjoyable.",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I find this class enjoyable.",
+    "proposedKorean": "나는 이 수업이 재미있다고 느껴.",
+    "sourceIds": [
+      "ON03164"
+    ],
+    "lessons": [
+      "[Korean Drama]"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "find 목적어 보어.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON03224-review-1",
+    "expression": "You'll be challenged, inspired, motivated and humbled.",
+    "meaning": "도전을 받고 영감과 동기를 얻고 겸손해지는 경험도 하게 될 거예요.",
+    "original": "767) you’ll be challenged, inspired, motivated and humbled.    / humble v.겸손하게 만들다 라는 동사형이 있음. @겸손한",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "You'll be challenged, inspired, motivated and humbled.",
+    "proposedKorean": "도전을 받고 영감과 동기를 얻고 겸손해지는 경험도 하게 될 거예요.",
+    "sourceIds": [
+      "ON03224"
+    ],
+    "lessons": [
+      "[SOM 770] – Best gift."
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "humbled는 겸손해지다.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON03314-review-1",
+    "expression": "I learned many great lessons from my father, not the least of which was that you can fail at what you don’t want, so you might as well take a chance on doing what you love.",
+    "meaning": "아버지에게서 많은 귀중한 교훈을 얻었어요. 그중 특히 중요한 하나는 원하지 않는 일에서도 실패할 수 있으니 차라리 좋아하는 일에 도전해 보라는 것이었죠.",
+    "original": "863) I learned many great lessons from my father, (not the least of which=그 중 가장 중요한 것은) was that you can fail at what you don’t want, so you\n(might as well+v : v하는 편이 낫다) take a chance on doing what you love.",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I learned many great lessons from my father, not the least of which was that you can fail at what you don’t want, so you might as well take a chance on doing what you love.",
+    "proposedKorean": "아버지에게서 많은 귀중한 교훈을 얻었어요. 그중 특히 중요한 하나는 원하지 않는 일에서도 실패할 수 있으니 차라리 좋아하는 일에 도전해 보라는 것이었죠.",
+    "sourceIds": [
+      "ON03314"
+    ],
+    "lessons": [
+      "[SOM 870 – 짐캐리]"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "not the least는 중요한 하나이며 반드시 가장 중요한 것은 아님. 괄호 어휘 메모 제외.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON03318-review-1",
+    "expression": "It wasn't long before I started acting up.",
+    "meaning": "얼마 지나지 않아 나는 말썽을 피우기 시작했어.",
+    "original": "* 머지않아 나는 사고 치기 시작했다 It wasn’t long before I started acting up.                 // act up : 1. 버릇없게 행동하다           2. 사고치다",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "It wasn't long before I started acting up.",
+    "proposedKorean": "얼마 지나지 않아 나는 말썽을 피우기 시작했어.",
+    "sourceIds": [
+      "ON03318"
+    ],
+    "lessons": [
+      "[SOM 870 – 짐캐리]"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "act up은 사람의 말썽 또는 기계 오작동.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON03362-review-1",
+    "expression": "I'm not cut out for this.",
+    "meaning": "난 이 일에 적성이 안 맞아.",
+    "original": "** 내 적성에 안 맞는 일이야. : I’m not cut out for this.             / cut out : 조각하다",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I'm not cut out for this.",
+    "proposedKorean": "난 이 일에 적성이 안 맞아.",
+    "sourceIds": [
+      "ON03362"
+    ],
+    "lessons": [
+      "[SOM 920 –Twin Sisters]"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "cut out의 문자적 뜻과 분리.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON03406-review-1",
+    "expression": "We like the same kind of movies.",
+    "meaning": "우리 영화 취향이 비슷하네.",
+    "original": "*We like the same kind of movies. : n취향이 같네",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "We like the same kind of movies.",
+    "proposedKorean": "우리 영화 취향이 비슷하네.",
+    "sourceIds": [
+      "ON03406"
+    ],
+    "lessons": [
+      "[We bare bears]"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "영화 종류에 한정.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON03498-review-1",
+    "expression": "We were more like friends.",
+    "meaning": "우리는 오히려 친구에 더 가까웠어.",
+    "original": "● N에 더 가깝지 We were more like + N // We were more like friends.",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": {
+      "english": "We were more like friends.",
+      "korean": "우린 연인보다는 친구에 가까웠어."
+    },
+    "proposedEnglish": "We were more like friends.",
+    "proposedKorean": "우리는 오히려 친구에 더 가까웠어.",
+    "sourceIds": [
+      "ON03498"
+    ],
+    "lessons": [
+      "[SOM 130] - Grit"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "more like는 비교.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON03583-review-1",
+    "expression": "I kept it a secret.",
+    "meaning": "그걸 비밀로 했어.",
+    "original": "● N을 비밀로 하다 I kept it a secret",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I kept it a secret.",
+    "proposedKorean": "그걸 비밀로 했어.",
+    "sourceIds": [
+      "ON03583"
+    ],
+    "lessons": [
+      "[SOM 612] - Kevin Hart"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "과거 시제.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON03589-review-1",
+    "expression": "I guess that's why the dog is not with us anymore.",
+    "meaning": "그래서 그 개가 이제 우리 곁에 없는 거구나 싶어.",
+    "original": "● 그래서 S+V했던거 였구나 I guess that’s why the dog is not with us anymore.",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I guess that's why the dog is not with us anymore.",
+    "proposedKorean": "그래서 그 개가 이제 우리 곁에 없는 거구나 싶어.",
+    "sourceIds": [
+      "ON03589"
+    ],
+    "lessons": [
+      "[SOM 612] - Kevin Hart"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "죽음인지 떠남인지 확정하지 않음.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON03823-review-1",
+    "expression": "I feel so strongly that the reason I'm here is I dreamed big dreams.",
+    "meaning": "제가 지금 여기 있는 이유는 큰 꿈을 꾸었기 때문이라고 굳게 믿어요.",
+    "original": "● 나는 확신합니다 ~ : I feel so strongly that the reason I’m here is I dreamed big dreams.",
+    "originalGloss": "나는 확신합니다 ~ :",
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I feel so strongly that the reason I'm here is I dreamed big dreams.",
+    "proposedKorean": "제가 지금 여기 있는 이유는 큰 꿈을 꾸었기 때문이라고 굳게 믿어요.",
+    "sourceIds": [
+      "ON03823"
+    ],
+    "lessons": [
+      "[StarBucks]"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "전체 예문 유지.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON03878-review-1",
+    "expression": "We're gonna need a foolproof plan.",
+    "meaning": "실수할 여지가 거의 없는 확실한 계획이 필요해.",
+    "original": "● We’re gonna need a foolproof plan. 실 수 없는 계획 / 완벽한 계획",
+    "originalGloss": "실 수 없는 계획 / 완벽한 계획",
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "We're gonna need a foolproof plan.",
+    "proposedKorean": "실수할 여지가 거의 없는 확실한 계획이 필요해.",
+    "sourceIds": [
+      "ON03878"
+    ],
+    "lessons": [
+      "[Paddington2]"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "foolproof는 실패·실수를 방지하도록 설계된.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON03948-review-1",
+    "expression": "I'm gonna put them back on.",
+    "meaning": "그거 다시 쓸게.",
+    "original": "● (headphones) 다시 써야겠다 : I’m gonna put them back on.",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I'm gonna put them back on.",
+    "proposedKorean": "그거 다시 쓸게.",
+    "sourceIds": [
+      "ON03948"
+    ],
+    "lessons": [
+      "[Weir things Korean do]"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "헤드폰 문맥. 착용하다.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON04085-review-1",
+    "expression": "I've got a lot on my plate.",
+    "meaning": "해야 할 일이 너무 많아요.",
+    "original": "** 손이 열 개라도 모자라요 : I’ve got a lot on my plate. (내접시에 더 담을 수 없다)",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I've got a lot on my plate.",
+    "proposedKorean": "해야 할 일이 너무 많아요.",
+    "sourceIds": [
+      "ON04085"
+    ],
+    "lessons": [
+      "[Bibigo Mandu]"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "부담·책임이 많음.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON04363-review-1",
+    "expression": "I've never done anything like this. So, hopefully you guys think this is as cool as I do. I think this is really different, and weird and awesome.",
+    "meaning": "이런 건 처음 해 봐. 그러니까 여러분도 나만큼 멋지다고 생각했으면 좋겠어. 정말 색다르고 이상하면서도 멋진 것 같아.",
+    "original": "● 나도 처음이야 : I’ve never done anything like this. So, hopefully you guys think this is as cool as I do. I think this is really different, and weird and\n   awesome.",
+    "originalGloss": "나도 처음이야 :",
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I've never done anything like this. So, hopefully you guys think this is as cool as I do. I think this is really different, and weird and awesome.",
+    "proposedKorean": "이런 건 처음 해 봐. 그러니까 여러분도 나만큼 멋지다고 생각했으면 좋겠어. 정말 색다르고 이상하면서도 멋진 것 같아.",
+    "sourceIds": [
+      "ON04363"
+    ],
+    "lessons": [
+      "[행복을 찾아서]"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "세 문장 전체 번역. 구어체 반복 유지.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON04646-review-1",
+    "expression": "He's not breathing. Can anyone do CPR?",
+    "meaning": "숨을 안 쉬어요. 심폐소생술 할 줄 아시는 분 계세요?",
+    "original": "** 숨을 쉬지 않아요, 누구 CPR 할 줄 아는 분 없으세요? : He’s not breathing. Can anyone do CPR?",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "He's not breathing. Can anyone do CPR?",
+    "proposedKorean": "숨을 안 쉬어요. 심폐소생술 할 줄 아시는 분 계세요?",
+    "sourceIds": [
+      "ON04646"
+    ],
+    "lessons": [
+      "[Laurel or Yanny?]"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "긴급 상황 대사 번역만; 의료 절차 교육 아님.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON05050-review-1",
+    "expression": "I would kill for a spicy tuna roll around about now.",
+    "meaning": "지금 매운 참치롤이 너무 먹고 싶어.",
+    "original": "● I would kill for a spicy tuna roll around about now : 지금 매운참치롤이 너무 먹고 싶어",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "I would kill for a spicy tuna roll around about now.",
+    "proposedKorean": "지금 매운 참치롤이 너무 먹고 싶어.",
+    "sourceIds": [
+      "ON05050"
+    ],
+    "lessons": [
+      "[The boss baby]"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "would kill for는 간절한 욕구를 강조하는 과장 관용구.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON05069-review-1",
+    "expression": "What do you even know about this guy?",
+    "meaning": "이 남자에 대해 제대로 아는 게 있기나 해?",
+    "original": "● N에 대해 제대로 아는 거나 있어? What do you even know about this guy?",
+    "originalGloss": null,
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null,
+    "proposedEnglish": "What do you even know about this guy?",
+    "proposedKorean": "이 남자에 대해 제대로 아는 게 있기나 해?",
+    "sourceIds": [
+      "ON05069"
+    ],
+    "lessons": [
+      "[hot in cleveland]"
+    ],
+    "primaryGroupId": null,
+    "groupCandidates": [],
+    "reviewDecision": "ready",
+    "reviewNote": "even의 질책 강조.",
+    "approval": "approved",
+    "approvedForQuiz": true
+  },
+  {
+    "id": "ON00004-01",
+    "expression": "Now, previously in my life, I proved that living alone can be genuine fun.",
+    "meaning": "예전에 나는 혼자 사는 것도 정말 즐거울 수 있다는 걸 몸소 증명했어.",
+    "original": "Now, previously in my life, I proved that living alone can be genuine fun.",
+    "originalEnglish": "Now, previously in my life, I proved that living alone can be genuine fun.",
+    "originalGloss": "601) 예전에, 나는 혼자 사는 것이 진짜 즐거움이라는 것을 증명했다.",
+    "proposedEnglish": "Now, previously in my life, I proved that living alone can be genuine fun.",
+    "proposedKorean": "예전에 나는 혼자 사는 것도 정말 즐거울 수 있다는 걸 몸소 증명했어.",
+    "sourceIds": [
+      "ON00004",
+      "ON00003"
+    ],
+    "sourceRefs": [
+      {
+        "id": "ON00004",
+        "page": 1
+      },
+      {
+        "id": "ON00003",
+        "page": 1
+      }
+    ],
+    "lessons": [
+      "[SOM 610]-Miranda"
+    ],
+    "primaryGroupId": null,
+    "approval": "approved",
+    "approvedForQuiz": true,
+    "reviewDecision": "revise",
+    "reviewNote": "can be 가능성 유지; 단정형 한국어 대신 가능성을 명시. Now는 담화 표지.",
+    "groupCandidates": [],
+    "duplicateCandidates": [],
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null
+  },
+  {
+    "id": "ON00011-01",
+    "expression": "You are acting like an annoyed wife who won’t tell her husband why she is angry.",
+    "meaning": "왜 화가 났는지 남편에게 말해 주지 않으려는 짜증 난 아내처럼 행동하고 있잖아요.",
+    "original": "You are acting like an annoyed wife who won’t tell her husband why she is angry.",
+    "originalEnglish": "You are acting like an annoyed wife who won’t tell her husband why she is angry.",
+    "originalGloss": "604) 당신은 본인이 왜 화가 났는지 남편한테 말 안 해주려는 화난 아내처럼 행동하고 있잖아요!",
+    "proposedEnglish": "You are acting like an annoyed wife who won’t tell her husband why she is angry.",
+    "proposedKorean": "왜 화가 났는지 남편에게 말해 주지 않으려는 짜증 난 아내처럼 행동하고 있잖아요.",
+    "sourceIds": [
+      "ON00011",
+      "ON00010"
+    ],
+    "sourceRefs": [
+      {
+        "id": "ON00011",
+        "page": 1
+      },
+      {
+        "id": "ON00010",
+        "page": 1
+      }
+    ],
+    "lessons": [
+      "[SOM 610]-Miranda"
+    ],
+    "primaryGroupId": null,
+    "approval": "approved",
+    "approvedForQuiz": true,
+    "reviewDecision": "ready",
+    "reviewNote": "비유 발화이며 일반화 아님. annoyed의 뉘앙스 반영.",
+    "groupCandidates": [],
+    "duplicateCandidates": [],
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null
+  },
+  {
+    "id": "ON00048-01",
+    "expression": "This is not what I plan on doing with my life, but I work really hard and I definitely don’t take it for granted.",
+    "meaning": "평생 이 일을 할 생각은 없지만 정말 열심히 일하고, 이걸 절대 당연하게 여기지는 않아요.",
+    "original": "This is not what I plan on doing with my life, but I work really hard and I definitely don’t take it for granted.",
+    "originalEnglish": "This is not what I plan on doing with my life, but I work really hard and I definitely don’t take it for granted.",
+    "originalGloss": "612) 이것은 내가 내 인생에서 하기로 계획한 것이 아닙니다. 그러나 나는 정말 열심히 일하고, 그리고 나는 완전히 그걸 당연하게 받아드리지 않습니다.",
+    "proposedEnglish": "This is not what I plan on doing with my life, but I work really hard and I definitely don’t take it for granted.",
+    "proposedKorean": "평생 이 일을 할 생각은 없지만 정말 열심히 일하고, 이걸 절대 당연하게 여기지는 않아요.",
+    "sourceIds": [
+      "ON00048",
+      "ON00047"
+    ],
+    "sourceRefs": [
+      {
+        "id": "ON00048",
+        "page": 2
+      },
+      {
+        "id": "ON00047",
+        "page": 2
+      }
+    ],
+    "lessons": [
+      "[SOM 620]- Meet the undocumented immigrant."
+    ],
+    "primaryGroupId": null,
+    "approval": "approved",
+    "approvedForQuiz": true,
+    "reviewDecision": "revise",
+    "reviewNote": "plan on doing with my life는 장기 진로; definitely 부정 강조; it은 문맥 의존.",
+    "groupCandidates": [
+      "G14",
+      "G35"
+    ],
+    "duplicateCandidates": [],
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null
+  },
+  {
+    "id": "ON00053-01",
+    "expression": "It’s something that I’ve always had an eye for and that I think I’m really good at. I’m very passionate about it.",
+    "meaning": "예전부터 감각이 있었고 제가 정말 잘한다고 생각하는 일이에요. 그 일에 정말 열정이 있어요.",
+    "original": "It’s something that I’ve always had an eye for and that I think I’m really good at. I’m very passionate about it.",
+    "originalEnglish": "It’s something that I’ve always had an eye for and that I think I’m really good at. I’m very passionate about it.",
+    "originalGloss": "614) 이것은 내가 언제나 안목이 있었던 것이고 나는 이거에 소질이 있다고 생각하고 나는 이것(사진찍기)에 매우 열정적입니다.",
+    "proposedEnglish": "It’s something that I’ve always had an eye for and that I think I’m really good at. I’m very passionate about it.",
+    "proposedKorean": "늘 안목이 있었고 스스로 정말 잘한다고 생각하는 일이에요. 그 일에 정말 열정이 있어요.",
+    "sourceIds": [
+      "ON00053",
+      "ON00052"
+    ],
+    "sourceRefs": [
+      {
+        "id": "ON00053",
+        "page": 2
+      },
+      {
+        "id": "ON00052",
+        "page": 2
+      }
+    ],
+    "lessons": [
+      "[SOM 620]- Meet the undocumented immigrant."
+    ],
+    "primaryGroupId": null,
+    "approval": "approved",
+    "approvedForQuiz": true,
+    "reviewDecision": "ready",
+    "reviewNote": "have an eye for는 감각/안목. 사진이라는 구체 대상은 기존 메모에만 유지.",
+    "groupCandidates": [
+      "G45"
+    ],
+    "duplicateCandidates": [],
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null
+  },
+  {
+    "id": "ON00061-01",
+    "expression": "I don’t think the rest of America feels the same way that he does.",
+    "meaning": "미국의 다른 사람들도 그와 같은 생각을 한다고는 생각하지 않아요.",
+    "original": "I don’t think the rest of America feels the same way that he does.",
+    "originalEnglish": "I don’t think the rest of America feels the same way that he does.",
+    "originalGloss": "617) 저는 아메리카의 나머지 사람들이 그(트럼프)가 생각하는 것 처럼 생각하지 않을꺼라 생각합니다.",
+    "proposedEnglish": "I don’t think the rest of America feels the same way that he does.",
+    "proposedKorean": "미국의 다른 사람들도 그와 같은 생각을 한다고는 생각하지 않아요.",
+    "sourceIds": [
+      "ON00061",
+      "ON00060"
+    ],
+    "sourceRefs": [
+      {
+        "id": "ON00061",
+        "page": 2
+      },
+      {
+        "id": "ON00060",
+        "page": 2
+      }
+    ],
+    "lessons": [
+      "[SOM 620]- Meet the undocumented immigrant."
+    ],
+    "primaryGroupId": null,
+    "approval": "approved",
+    "approvedForQuiz": true,
+    "reviewDecision": "ready",
+    "reviewNote": "현재 의견의 부정이지 미래 예측 아님; he는 문맥 의존, 현재 여론 사실로 취급하지 않음.",
+    "groupCandidates": [],
+    "duplicateCandidates": [],
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null
+  },
+  {
+    "id": "ON00080-01",
+    "expression": "That’s why you won’t go out with her again?",
+    "meaning": "그게 네가 그 여자랑 다시 데이트하지 않겠다는 이유야?",
+    "original": "That’s why you won’t go out with her again?",
+    "originalEnglish": "That’s why you won’t go out with her again?",
+    "originalGloss": "*그게 니가 그녀와 다시 데이트 안 하겠다는 이유야?",
+    "proposedEnglish": "That’s why you won’t go out with her again?",
+    "proposedKorean": "그게 네가 그 여자랑 다시 데이트하지 않겠다는 이유야?",
+    "sourceIds": [
+      "ON00080",
+      "ON00079"
+    ],
+    "sourceRefs": [
+      {
+        "id": "ON00080",
+        "page": 3
+      },
+      {
+        "id": "ON00079",
+        "page": 3
+      }
+    ],
+    "lessons": [
+      "[SOM 630]-Joey doesn’t share food."
+    ],
+    "primaryGroupId": null,
+    "approval": "approved",
+    "approvedForQuiz": true,
+    "reviewDecision": "ready",
+    "reviewNote": "won't의 의지와 go out with의 데이트 의미 유지.",
+    "groupCandidates": [],
+    "duplicateCandidates": [],
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null
+  },
+  {
+    "id": "ON00113-01",
+    "expression": "She got me into this whole thing.",
+    "meaning": "그 사람이 계기가 돼서 내가 이 모든 일을 하게 됐어.",
+    "original": "She got me into this whole thing.",
+    "originalEnglish": "She got me into this whole thing.",
+    "originalGloss": "630) 결국 누나 때문에 이 모든 것을 하게 되었죠.",
+    "proposedEnglish": "She got me into this whole thing.",
+    "proposedKorean": "그 사람 때문에 내가 이 모든 일을 하게 됐어.",
+    "sourceIds": [
+      "ON00113",
+      "ON00112"
+    ],
+    "sourceRefs": [
+      {
+        "id": "ON00113",
+        "page": 3
+      },
+      {
+        "id": "ON00112",
+        "page": 3
+      }
+    ],
+    "lessons": [
+      "[SOM 630]-Joey doesn’t share food."
+    ],
+    "primaryGroupId": null,
+    "approval": "approved",
+    "approvedForQuiz": true,
+    "reviewDecision": "ready",
+    "reviewNote": "get someone into는 관여하게 하다/관심 갖게 하다. 누나라는 관계는 기존 문맥 메모로 유지.",
+    "groupCandidates": [],
+    "duplicateCandidates": [],
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null
+  },
+  {
+    "id": "ON00122-01",
+    "expression": "And people’s hopes and dreams made me laugh out loud, tear up, and they consoled me during my own tough times.",
+    "meaning": "사람들의 희망과 꿈은 나를 소리 내어 웃게 하고 눈물짓게 했으며, 내가 힘든 시간을 보낼 때 위로해 주었어요.",
+    "original": "And people’s hopes and dreams made me laugh out loud, tear up, and they consoled me during my own tough times.",
+    "originalEnglish": "And people’s hopes and dreams made me laugh out loud, tear up, and they consoled me during my own tough times.",
+    "originalGloss": "634) 사람들의 희망들과 꿈들이 저를 웃게 했고, 울게 했고, 그것들은 제 힘든 시기 동안 저를 위로했습니다.",
+    "proposedEnglish": "And people’s hopes and dreams made me laugh out loud, tear up, and they consoled me during my own tough times.",
+    "proposedKorean": "사람들의 희망과 꿈은 나를 소리 내어 웃게 하고 눈물짓게 했으며, 내가 힘든 시간을 보낼 때 위로해 주었어요.",
+    "sourceIds": [
+      "ON00122",
+      "ON00121"
+    ],
+    "sourceRefs": [
+      {
+        "id": "ON00122",
+        "page": 4
+      },
+      {
+        "id": "ON00121",
+        "page": 4
+      }
+    ],
+    "lessons": [
+      "[SOM 640]- Before I die I want to. (TED)"
+    ],
+    "primaryGroupId": null,
+    "approval": "approved",
+    "approvedForQuiz": true,
+    "reviewDecision": "revise",
+    "reviewNote": "tear up은 눈물이 고이다/울컥하다, 반드시 울음을 터뜨리다는 뜻은 아님.",
+    "groupCandidates": [],
+    "duplicateCandidates": [],
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null
+  },
+  {
+    "id": "ON00124-01",
+    "expression": "I made this last year, and started receiving hundreds of messages from passionate people who wanted to make a wall with their community.",
+    "meaning": "작년에 이걸 만들었고, 지역사회 사람들과 함께 벽을 만들고 싶어 하는 열정적인 사람들에게서 수백 통의 메시지를 받기 시작했어요.",
+    "original": "I made this last year, and started receiving hundreds of messages from passionate people who wanted to make a wall with their community.",
+    "originalEnglish": "I made this last year, and started receiving hundreds of messages from passionate people who wanted to make a wall with their community.",
+    "originalGloss": "635) 저는 이것을 작년에 만들었고, 그들의 사회와 함께 벽을 만들기 원했던 열정적인 사람들로부터 수백건의 메시지를 받기 시작했습니다.",
+    "proposedEnglish": "I made this last year, and started receiving hundreds of messages from passionate people who wanted to make a wall with their community.",
+    "proposedKorean": "작년에 이걸 만들었고, 지역사회 사람들과 함께 벽을 만들고 싶어 하는 열정적인 사람들에게서 수백 통의 메시지를 받기 시작했어요.",
+    "sourceIds": [
+      "ON00124",
+      "ON00123"
+    ],
+    "sourceRefs": [
+      {
+        "id": "ON00124",
+        "page": 4
+      },
+      {
+        "id": "ON00123",
+        "page": 4
+      }
+    ],
+    "lessons": [
+      "[SOM 640]- Before I die I want to. (TED)"
+    ],
+    "primaryGroupId": null,
+    "approval": "approved",
+    "approvedForQuiz": true,
+    "reviewDecision": "revise",
+    "reviewNote": "community는 지역사회/공동체; this는 문맥 의존.",
+    "groupCandidates": [],
+    "duplicateCandidates": [],
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null
+  },
+  {
+    "id": "ON00129-01",
+    "expression": "Two of the most valuable things we have are time and our relationships with other people.",
+    "meaning": "우리가 가진 가장 소중한 것들 중 두 가지는 시간과 다른 사람들과의 관계예요.",
+    "original": "Two of the most valuable things we have are time and our relationships with other people.",
+    "originalEnglish": "Two of the most valuable things we have are time and our relationships with other people.",
+    "originalGloss": "636) 우리가 가진 가장 가치 있는 것 중 2 가지는 시간과 다른 사람들과의 관계입니다.",
+    "proposedEnglish": "Two of the most valuable things we have are time and our relationships with other people.",
+    "proposedKorean": "우리가 가진 가장 소중한 것들 중 두 가지는 시간과 다른 사람들과의 관계예요.",
+    "sourceIds": [
+      "ON00129",
+      "ON00128"
+    ],
+    "sourceRefs": [
+      {
+        "id": "ON00129",
+        "page": 4
+      },
+      {
+        "id": "ON00128",
+        "page": 4
+      }
+    ],
+    "lessons": [
+      "[SOM 640]- Before I die I want to. (TED)"
+    ],
+    "primaryGroupId": null,
+    "approval": "approved",
+    "approvedForQuiz": true,
+    "reviewDecision": "ready",
+    "reviewNote": "최상급과 two of 의미 일치.",
+    "groupCandidates": [],
+    "duplicateCandidates": [],
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null
+  },
+  {
+    "id": "ON00141-01",
+    "expression": "But this morning a city I’ve never been to felt like one I already knew.",
+    "meaning": "그런데 오늘 아침에는 한 번도 가 본 적 없는 도시가 이미 알던 곳처럼 느껴졌어요.",
+    "original": "But this morning a city I’ve never been to felt like one I already knew.",
+    "originalEnglish": "But this morning a city I’ve never been to felt like one I already knew.",
+    "originalGloss": "638) 그러나 오늘 아침 한번도 가본 적 없는 도시가 내가 이미 알고 있던 곳 처럼 느껴졌습니다.",
+    "proposedEnglish": "But this morning a city I’ve never been to felt like one I already knew.",
+    "proposedKorean": "그런데 오늘 아침에는 한 번도 가 본 적 없는 도시가 이미 알던 곳처럼 느껴졌어요.",
+    "sourceIds": [
+      "ON00141",
+      "ON00140"
+    ],
+    "sourceRefs": [
+      {
+        "id": "ON00141",
+        "page": 4
+      },
+      {
+        "id": "ON00140",
+        "page": 4
+      }
+    ],
+    "lessons": [
+      "[SOM 640]- Before I die I want to. (TED)"
+    ],
+    "primaryGroupId": null,
+    "approval": "approved",
+    "approvedForQuiz": true,
+    "reviewDecision": "ready",
+    "reviewNote": "현재완료와 felt 과거의 원문 유지. 문맥 없이 had never로 강제 변경하지 않음.",
+    "groupCandidates": [],
+    "duplicateCandidates": [],
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null
+  },
+  {
+    "id": "ON00150-01",
+    "expression": "All right, well, could you at least give her a message?",
+    "meaning": "좋아요, 그럼 적어도 그분에게 메시지 하나 전달해 주실 수 있나요?",
+    "original": "All right, well, could you at least give her a message?",
+    "originalEnglish": "All right, well, could you at least give her a message?",
+    "originalGloss": "641) 좋아, 적어도 그녀에게 내 메시지 전달해줄 수 있을까?",
+    "proposedEnglish": "All right, well, could you at least give her a message?",
+    "proposedKorean": "좋아요, 그럼 적어도 그분에게 메시지 하나 전달해 주실 수 있나요?",
+    "sourceIds": [
+      "ON00150",
+      "ON00149"
+    ],
+    "sourceRefs": [
+      {
+        "id": "ON00150",
+        "page": 4
+      },
+      {
+        "id": "ON00149",
+        "page": 4
+      }
+    ],
+    "lessons": [
+      "[SOM 650]-Howard’s sweetest apology."
+    ],
+    "primaryGroupId": null,
+    "approval": "approved",
+    "approvedForQuiz": true,
+    "reviewDecision": "ready",
+    "reviewNote": "could you의 공손한 부탁; my를 원문에 없는 필수 정보로 넣지 않음.",
+    "groupCandidates": [],
+    "duplicateCandidates": [],
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null
+  },
+  {
+    "id": "ON00183-01",
+    "expression": "All I had been told before the sketch was to get friendly with this other woman, Chloe.",
+    "meaning": "스케치 전에 들은 말은 클로이라는 다른 여성과 친해지라는 것뿐이었어요.",
+    "original": "All I had been told before the sketch was to get friendly with this other woman, Chloe.",
+    "originalEnglish": "All I had been told before the sketch was to get friendly with this other woman, Chloe.",
+    "originalGloss": "653) 스케치 전에 제가 오직 들었던 것은 클로이라는 다른 여성분과 친하게 지내라는 것이었습니다.",
+    "proposedEnglish": "All I had been told before the sketch was to get friendly with this other woman, Chloe.",
+    "proposedKorean": "스케치 전에 들은 말은 클로이라는 다른 여성과 친해지라는 것뿐이었어요.",
+    "sourceIds": [
+      "ON00183",
+      "ON00182"
+    ],
+    "sourceRefs": [
+      {
+        "id": "ON00183",
+        "page": 5
+      },
+      {
+        "id": "ON00182",
+        "page": 5
+      }
+    ],
+    "lessons": [
+      "[SOM 660]-Dove."
+    ],
+    "primaryGroupId": null,
+    "approval": "approved",
+    "approvedForQuiz": true,
+    "reviewDecision": "ready",
+    "reviewNote": "all ... was의 유일성 및 과거완료 수동 보존.",
+    "groupCandidates": [],
+    "duplicateCandidates": [],
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null
+  },
+  {
+    "id": "ON00185-01",
+    "expression": "She was thin, so you can see her cheekbones and her chin. It was a nice, thin chin.",
+    "meaning": "그녀는 날씬해서 광대뼈와 턱이 잘 보여요. 보기 좋은 갸름한 턱이었어요.",
+    "original": "She was thin, so you can see her cheekbones and her chin.. it was a nice, thin chin.",
+    "originalEnglish": "She was thin, so you can see her cheekbones and her chin.. it was a nice, thin chin.",
+    "originalGloss": "654) 그려는 날씬하고, 그래서 당신은 그녀의 광대와 턱을 볼 수 있어요 매우 예쁘고 날씬한 턱이죠.",
+    "proposedEnglish": "She was thin, so you can see her cheekbones and her chin. It was a nice, thin chin.",
+    "proposedKorean": "그녀는 날씬해서 광대뼈와 턱이 잘 보여요. 보기 좋은 갸름한 턱이었어요.",
+    "sourceIds": [
+      "ON00185",
+      "ON00184"
+    ],
+    "sourceRefs": [
+      {
+        "id": "ON00185",
+        "page": 5
+      },
+      {
+        "id": "ON00184",
+        "page": 5
+      }
+    ],
+    "lessons": [
+      "[SOM 660]-Dove."
+    ],
+    "primaryGroupId": null,
+    "approval": "approved",
+    "approvedForQuiz": true,
+    "reviewDecision": "revise",
+    "reviewNote": "말하는 시점의 you can see 가능; 원문 시제 혼용 유지, 문장부호만 정리.",
+    "groupCandidates": [],
+    "duplicateCandidates": [],
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null
+  },
+  {
+    "id": "ON00231-01",
+    "expression": "I don’t know what else I can do because if I do something right, it’s unacknowledged.",
+    "meaning": "제가 더 뭘 할 수 있을지 모르겠어요. 뭔가를 잘해도 인정받지 못하거든요.",
+    "original": "I don’t know what else I can do because if I do something right, it’s unacknowledged.",
+    "originalEnglish": "I don’t know what else I can do because if I do something right, it’s unacknowledged.",
+    "originalGloss": "661) 제가 뭘 할 수 있을 지 잘 모르겠어요. 왜냐면 제가 뭔가를 잘해도 인정이 안돼요.",
+    "proposedEnglish": "I don’t know what else I can do because if I do something right, it’s unacknowledged.",
+    "proposedKorean": "제가 더 뭘 할 수 있을지 모르겠어요. 뭔가를 잘해도 인정받지 못하거든요.",
+    "sourceIds": [
+      "ON00231",
+      "ON00230"
+    ],
+    "sourceRefs": [
+      {
+        "id": "ON00231",
+        "page": 6
+      },
+      {
+        "id": "ON00230",
+        "page": 6
+      }
+    ],
+    "lessons": [
+      "[SOM 670]- The devil wears Prada."
+    ],
+    "primaryGroupId": null,
+    "approval": "approved",
+    "approvedForQuiz": true,
+    "reviewDecision": "ready",
+    "reviewNote": "else와 unacknowledged 의미 보존.",
+    "groupCandidates": [],
+    "duplicateCandidates": [],
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null
+  },
+  {
+    "id": "ON00247-01",
+    "expression": "You have no idea how many legends have walked these halls, and what’s worse, you don’t care.",
+    "meaning": "얼마나 많은 전설적인 인물들이 이 복도를 지나갔는지 넌 전혀 모르잖아. 더 심각한 건 관심조차 없다는 거야.",
+    "original": "You have no idea how many legends have walked these halls and what’s worse, you don’t care.",
+    "originalEnglish": "You have no idea how many legends have walked these halls and what’s worse, you don’t care.",
+    "originalGloss": "666) 얼마나 많은 전설들이 이 복도를 걸었는지 너는 아무것도 몰라. 더 심각한 건, 너는 관심도 없어.",
+    "proposedEnglish": "You have no idea how many legends have walked these halls, and what’s worse, you don’t care.",
+    "proposedKorean": "얼마나 많은 전설적인 인물들이 이 복도를 지나갔는지 넌 전혀 모르잖아. 더 심각한 건 관심조차 없다는 거야.",
+    "sourceIds": [
+      "ON00247",
+      "ON00246"
+    ],
+    "sourceRefs": [
+      {
+        "id": "ON00247",
+        "page": 7
+      },
+      {
+        "id": "ON00246",
+        "page": 7
+      }
+    ],
+    "lessons": [
+      "[SOM 670]- The devil wears Prada."
+    ],
+    "primaryGroupId": null,
+    "approval": "approved",
+    "approvedForQuiz": true,
+    "reviewDecision": "revise",
+    "reviewNote": "legends는 전설적 인물; 현재완료의 경험 의미.",
+    "groupCandidates": [],
+    "duplicateCandidates": [],
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null
+  },
+  {
+    "id": "ON00269-01",
+    "expression": "And a cowboy happened to be in the right place at the right time.",
+    "meaning": "그리고 한 카우보이가 마침 적절한 때에 적절한 장소에 있었어요.",
+    "original": "And a cowboy happened to be in the right place at the right time.",
+    "originalEnglish": "And a cowboy happened to be in the right place at the right time.",
+    "originalGloss": "668) 그리고 카우보이가 우연치 않게 적시적소에 그곳에 있었습니다.",
+    "proposedEnglish": "And a cowboy happened to be in the right place at the right time.",
+    "proposedKorean": "그리고 한 카우보이가 마침 적절한 때에 적절한 장소에 있었어요.",
+    "sourceIds": [
+      "ON00269",
+      "ON00268"
+    ],
+    "sourceRefs": [
+      {
+        "id": "ON00269",
+        "page": 7
+      },
+      {
+        "id": "ON00268",
+        "page": 7
+      }
+    ],
+    "lessons": [
+      "[SOM 670]- The devil wears Prada."
+    ],
+    "primaryGroupId": null,
+    "approval": "approved",
+    "approvedForQuiz": true,
+    "reviewDecision": "revise",
+    "reviewNote": "happened to는 우연히/마침; 기존 우연치 않게 표현의 오해 제거.",
+    "groupCandidates": [],
+    "duplicateCandidates": [],
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null
+  },
+  {
+    "id": "ON00279-01",
+    "expression": "I know, I agree. But at the time, you know, you feel like you are missing out.",
+    "meaning": "알아요, 동의해요. 하지만 그때는 뭔가를 놓치고 있는 것 같은 기분이 들잖아요.",
+    "original": "I know, I agree. But at the time you know you feel like you are missing out.",
+    "originalEnglish": "I know, I agree. But at the time you know you feel like you are missing out.",
+    "originalGloss": "672) 저도 동의합니다. 그러나 그 당시에는 여러분도 많은 것을 놓치고 있다고 느낄 겁니다.",
+    "proposedEnglish": "I know, I agree. But at the time, you know, you feel like you are missing out.",
+    "proposedKorean": "알아요, 동의해요. 하지만 그때는 뭔가를 놓치고 있는 것 같은 기분이 들잖아요.",
+    "sourceIds": [
+      "ON00279",
+      "ON00278"
+    ],
+    "sourceRefs": [
+      {
+        "id": "ON00279",
+        "page": 8
+      },
+      {
+        "id": "ON00278",
+        "page": 8
+      }
+    ],
+    "lessons": [
+      "[SOM 680]- Beyonce."
+    ],
+    "primaryGroupId": null,
+    "approval": "approved",
+    "approvedForQuiz": true,
+    "reviewDecision": "revise",
+    "reviewNote": "missing out은 기회나 경험을 놓친다고 느끼는 것; 많은 것은 원문에 없는 강조.",
+    "groupCandidates": [],
+    "duplicateCandidates": [],
+    "previousTranslationDraft": null,
+    "previousPartialTranslationDraft": null
+  }
+]

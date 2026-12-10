@@ -1,3 +1,4 @@
+import approvedQuiz from '../../docs/onv2-02/quiz-approved.json'
 import { backupFixture, restoreFixture } from '../../src/v2/fixture-storage'
 
 type Snapshot = Awaited<ReturnType<typeof backupFixture>>
@@ -37,9 +38,9 @@ export async function readFixtureBackup(file: Blob, expectedFormat = 'orange-not
       !(expectedFormat === 'orange-notebook-v2-fixture' && data.format === 'orange-note-v2-fixture')) || data.schemaVersion !== 1 || !object(data.snapshot)) {
     throw new Error('Unsupported fixture backup')
   }
-  const snapshot: Snapshot = { recordings: [], progress: [], learning: [] }
-  for (const name of ['recordings', 'progress', 'learning'] as const) {
-    const rows = data.snapshot[name]
+  const snapshot: Snapshot = { recordings: [], progress: [], learning: [], attempts: [], rewards: [] }
+  for (const name of ['recordings', 'progress', 'learning', 'attempts', 'rewards'] as const) {
+    const rows = data.snapshot[name] ?? (name === 'attempts' || name === 'rewards' ? [] : undefined)
     if (!Array.isArray(rows)) throw new Error('Missing fixture store')
     const keys = new Set<string>()
     for (const row of rows) {
@@ -61,6 +62,11 @@ export async function readFixtureBackup(file: Blob, expectedFormat = 'orange-not
             !Number.isSafeInteger(value.stage) || !Number.isSafeInteger(value.revision) ||
             !(value.nextReview === null || typeof value.nextReview === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value.nextReview)))) {
           throw new Error('Invalid fixture learning progress')
+        }
+        if ((name === 'attempts' || name === 'rewards') &&
+            (value.id !== row.key || typeof value.cardId !== 'string' || !(expectedFormat === 'orange-notebook-v2-fixture' ? value.cardId.startsWith('FIX-') :
+              approvedQuiz.some(card=>card.approvedForQuiz && card.id===value.cardId)))) {
+          throw new Error('Invalid fixture history')
         }
         snapshot[name].push({ key: row.key, value })
       }
